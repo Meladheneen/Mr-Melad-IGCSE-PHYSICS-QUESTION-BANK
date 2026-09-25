@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- PDF QUIZ ENGINE VERSION: V8 -->
+<!-- QUESTION BANK ENGINE VERSION: V11 -->
 <title>Mr. Milad Physics Lab — Physics Lesson Generator</title>
 <style>
 :root{--bg:#050b16;--panel:#0d1b2e;--panel2:#112842;--ink:#f3f8ff;--muted:#a9bdd3;--cyan:#55dcff;--purple:#a78bfa;--green:#45e0a2;--orange:#ffc36b;--red:#ff7082;--blue:#5ea7ff}
@@ -109,7 +109,7 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 </div>
 
 <div class="panel section" id="pdfPanel">
-<h3>📄 Upload a PDF → Generate a Physics Lesson <span style="font-size:12px;opacity:.8">[PDF Engine V8]</span></h3>
+<h3>📄 Upload a PDF → Generate a Physics Lesson <span style="font-size:12px;opacity:.8">[Question Bank V11 • PDF Engine V8]</span></h3>
 <p class="sub">Upload a Physics worksheet or lesson. The Lab extracts readable text, uses OCR for scanned pages when needed, creates a lesson summary, and builds an evidence-based quiz from the uploaded content.</p>
 <div class="uploadZone">
   <label for="pdfInput"><button type="button" onclick="document.getElementById('pdfInput').click()">📄 Choose Physics PDF</button></label>
@@ -303,6 +303,22 @@ function shuffleArray(arr){
   const a=[...arr];
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
   return a;
+}
+
+// Clean the secure bank before a session starts. This is a second safety layer
+// in case an old/incorrect Worker version ever returns duplicate questions.
+function prepareQuestionBank(bank){
+  const seen=new Set();
+  const clean=[];
+  for(const raw of (Array.isArray(bank)?bank:[])){
+    const x=normalizeQuestion(raw);
+    const key=String(x.q||'').replace(/\s+/g,' ').trim().toLowerCase();
+    if(!key || seen.has(key)) continue;
+    if(!Array.isArray(x.a) || x.a.length<2 || !x.c) continue;
+    seen.add(key);
+    clean.push(x);
+  }
+  return shuffleArray(clean);
 }
 
 function renderTutor(){
@@ -837,7 +853,8 @@ async function startSecureTopic(topic,unitName){
   try{
     setAccessStatus('📚 Loading questions for '+topic+'…');
     const bank=await loadSecureTopic(topic);
-    qs=bank.map(normalizeQuestion);
+    qs=prepareQuestionBank(bank);
+    if(qs.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
     currentTopic=topic; currentUnit=unitName; qi=0; earnedMarks=0;
     totalMarks=qs.reduce((sum,item)=>sum+(item.marks||1),0);
     document.getElementById('qtitle').textContent=`🎯 ${topic} — Practice Session`;
@@ -852,39 +869,8 @@ async function startSecureTopic(topic,unitName){
   }
 }
 
-function getQuestionsForTopic(topic) {
-  // بنك أسئلة موسع لكل وحدة ودرس لضمان تغطية شاملة
-  if (topic.includes("1.1 Making measurements")) {
-    return [
-      {q: "What is the most suitable instrument to measure the internal diameter of a small pipe accurately?", a: ["Metre rule", "Micrometer screw gauge", "Measuring tape", "Top-pan balance"], c: "Micrometer screw gauge", e: "A micrometer screw gauge is designed for high-precision measurements of small thicknesses or diameters.", marks: 1},
-      {q: "What is the time period of a simple pendulum making 20 oscillations in 40 seconds?", a: ["0.5 s", "2.0 s", "20 s", "800 s"], c: "2.0 s", e: "Time period T = total time ÷ number of oscillations = 40 ÷ 20 = 2.0 s.", marks: 1},
-      {q: "Which instrument should be used to measure the thickness of a single sheet of paper?", a: ["Metre rule", "Micrometer screw gauge", "Measuring tape", "Trundle wheel"], c: "Micrometer screw gauge", e: "A micrometer is ideal for measuring very small thicknesses down to hundredths of a millimetre.", marks: 1},
-      {q: "When measuring the volume of an irregular solid using a measuring cylinder, what error should be avoided?", a: ["Parallax error", "Zero error", "Random error", "Systematic error"], c: "Parallax error", e: "You must view the bottom of the meniscus at eye level to avoid parallax error.", marks: 1},
-      {q: "What is the SI unit for length?", a: ["Centimetre", "Kilometre", "Metre", "Millimetre"], c: "Metre", e: "The base SI unit for length is the metre (m).", marks: 1}
-    ];
-  } else if (topic.includes("2.1 Mass and weight")) {
-    return [
-      {q: "What is the definition of weight?", a: ["The amount of matter in an object", "The gravitational force acting on an object", "The mass divided by volume", "The product of mass and speed"], c: "The gravitational force acting on an object", e: "Weight is defined as the gravitational pull acting on an object's mass.", marks: 1},
-      {q: "An astronaut has a mass of 70 kg on Earth. What is their mass on the Moon where gravity is weaker?", a: ["11.6 kg", "70 kg", "700 kg", "Zero"], c: "70 kg", e: "Mass is the quantity of matter in a body and remains constant regardless of location.", marks: 1},
-      {q: "Which instrument is used to measure mass directly in a laboratory?", a: ["Spring balance", "Top-pan balance", "Newton meter", "Barometer"], c: "Top-pan balance", e: "A electronic top-pan balance or beam balance measures mass, while spring balances measure weight.", marks: 1},
-      {q: "What is the formula linking weight (W), mass (m), and gravitational field strength (g)?", a: ["W = m × g", "W = m ÷ g", "W = g ÷ m", "W = m + g"], c: "W = m × g", e: "Weight is calculated by multiplying mass by the gravitational field strength (W = mg).", marks: 1}
-    ];
-  } else if (topic.includes("2.2 Density")) {
-    return [
-      {q: "What is the formula for calculating density?", a: ["Density = mass × volume", "Density = mass ÷ volume", "Density = volume ÷ mass", "Density = force ÷ area"], c: "Density = mass ÷ volume", e: "Density is defined as mass per unit volume.", marks: 1},
-      {q: "A solid block has a mass of 200 g and a volume of 50 cm³. What is its density?", a: ["0.25 g/cm³", "4.0 g/cm³", "100 g/cm³", "150 g/cm³"], c: "4.0 g/cm³", e: "Density = mass ÷ volume = 200 ÷ 50 = 4.0 g/cm³.", marks: 1},
-      {q: "Why does ice float on liquid water?", a: ["Ice has a higher density than water", "Ice has a lower density than water", "Ice has zero mass", "Water exerts an upward magnetic force"], c: "Ice has a lower density than water", e: "Objects with a lower density than the surrounding fluid will float.", marks: 1}
-    ];
-  }
+// Legacy local question fallback removed. All topic questions now come only from the secure Worker API.
 
-  // توليد مجموعة أسئلة افتراضية ديناميكية وغنية لأي درس آخر في المنهج
-  return [
-    {q: `What is a primary principle evaluated in ${topic}?`, a: ["Quantitative measurement and proportional laws", "Unregulated random variables", "Constant unchanging states", "Non-physical parameters"], c: "Quantitative measurement and proportional laws", e: `In ${topic}, physical concepts rely on precise mathematical definitions and core laws.`, marks: 1},
-    {q: `Which units are standard for calculating quantities in ${topic}?`, a: ["SI units", "Arbitrary units", "Imperial units only", "Dimensionless values"], c: "SI units", e: "Standard International (SI) units are universally used for accurate physics equations.", marks: 1},
-    {q: `How is experimental data best analyzed when studying ${topic}?`, a: ["Through plotted graphs and calculated gradients", "By ignoring anomalies", "Using random estimation", "Assuming constant zero values"], c: "Through plotted graphs and calculated gradients", e: "Graphical analysis helps reveal relationships and gradients representing physical rates or constants.", marks: 1},
-    {q: `Which factor is most critical to control during an experiment on ${topic}?`, a: ["Independent variables and constants", "Room decoration", "The time of day", "The brand of equipment"], c: "Independent variables and constants", e: "Controlling variables ensures a fair test and reliable scientific conclusions.", marks: 1}
-  ];
-}
 async function startTopic(topic, unitName){
   const ok=await ensureAuth();
   if(!ok)return;
@@ -893,7 +879,8 @@ async function startTopic(topic, unitName){
 
   try{
     setAccessStatus('📚 Loading secure questions for '+topic+'…');
-    qs=await loadSecureTopic(topic);
+    qs=prepareQuestionBank(await loadSecureTopic(topic));
+    if(qs.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
   }catch(e){
     setAccessStatus('❌ Could not load this topic: '+e.message,'err');
     alert('Secure question server unavailable.\\n\\n'+e.message);
