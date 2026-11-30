@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- QUESTION BANK ENGINE VERSION: V11 -->
-<title>Mr. Milad Physics Lab — Physics Lesson Generator</title>
+<title>Mr. Melad Physics Lab — IGCSE & O Level Interactive Physics</title>
+<meta name="description" content="Mr. Melad Physics Lab: an interactive IGCSE & O Level physics lab. Explore all 16 Cambridge Essential Physics units, practice with tutor-led quizzes, simulators, and download quiz worksheets.">
+<meta property="og:title" content="Mr. Melad Physics Lab — IGCSE & O Level Interactive Physics">
+<meta property="og:description" content="See it, hear it, interact with it: tutor-led practice for all 16 Cambridge Essential Physics units, plus simulators and a downloadable quiz library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://meladheneen.github.io/Mr-Melad-IGCSE-PHYSICS-QUESTION-BANK/">
 <style>
 :root{--bg:#050b16;--panel:#0d1b2e;--panel2:#112842;--ink:#f3f8ff;--muted:#a9bdd3;--cyan:#55dcff;--purple:#a78bfa;--green:#45e0a2;--orange:#ffc36b;--red:#ff7082;--blue:#5ea7ff}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 15% 5%,#16365c 0,#071221 35%,#030711 100%);min-height:100vh;overflow-x:hidden}
@@ -14,6 +19,7 @@ header{position:sticky;top:0;z-index:20;padding:16px 5%;display:flex;align-items
 main{max-width:1180px;margin:auto;padding:36px 20px 80px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;min-height:560px}
 .kicker{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(43px,7vw,78px);line-height:.94;letter-spacing:-3px;margin:13px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.lead{color:var(--muted);font-size:19px;line-height:1.65;max-width:680px}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 17px;cursor:pointer;color:#04101b;background:linear-gradient(135deg,var(--cyan),#b7f2ff);box-shadow:0 10px 30px #55dcff22;transition:.2s}button:hover{transform:translateY(-2px)}button.secondary{background:#ffffff0b;color:var(--ink);border:1px solid #ffffff1c;box-shadow:none}.small{padding:9px 12px;font-size:13px}
+.actions a.quizlink{display:inline-block;font:inherit;font-weight:800;border-radius:14px;padding:13px 17px;color:var(--ink);background:#ffffff0b;border:1px solid #ffffff1c;text-decoration:none;transition:.2s}.actions a.quizlink:hover{transform:translateY(-2px);border-color:#55dcff66}
 .lab3d{height:430px;display:grid;place-items:center;perspective:1000px;position:relative}.atom{width:205px;height:205px;border-radius:50%;position:relative;transform-style:preserve-3d;animation:atomFloat 5s ease-in-out infinite;background:radial-gradient(circle at 35% 28%,#fff 0 4%,#55dcff 12%,#2673b2 34%,#0a1830 70%);box-shadow:0 0 100px #55dcff45,inset -28px -25px 50px #000b}.nucleus{position:absolute;width:72px;height:72px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff,#a78bfa 22%,#6244b9 58%,#1a123b);box-shadow:0 0 45px #a78bfa88;animation:pulse 2s ease-in-out infinite}.orbit{position:absolute;left:50%;top:50%;width:315px;height:115px;margin:-57px 0 0 -157px;border:1px solid #55dcff66;border-radius:50%;transform-style:preserve-3d}.o1{transform:rotateX(68deg) rotateZ(15deg);animation:orbit1 7s linear infinite}.o2{transform:rotateX(68deg) rotateZ(75deg);animation:orbit2 9s linear infinite;border-color:#a78bfa66}.o3{transform:rotateX(68deg) rotateZ(135deg);animation:orbit3 11s linear infinite;border-color:#45e0a266}.e{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 20px var(--cyan);left:50%;top:50%;transform-origin:0 0}.o1 .e{transform:rotate(0deg) translateX(157px)}.o2 .e{transform:rotate(130deg) translateX(157px);background:#d9cfff}.o3 .e{transform:rotate(250deg) translateX(157px);background:#bfffe7}
 @keyframes pulse{50%{transform:scale(1.08)}}
 @keyframes atomFloat{50%{transform:translateY(-14px) rotateY(12deg)}}@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.1)}}@keyframes orbit1{to{transform:rotateX(68deg) rotateZ(375deg)}}@keyframes orbit2{to{transform:rotateX(68deg) rotateZ(435deg)}}@keyframes orbit3{to{transform:rotateX(68deg) rotateZ(495deg)}}
@@ -26,6 +32,7 @@ canvas{width:100%;height:315px;background:#040c17;border-radius:15px;display:blo
 .toast{position:fixed;left:50%;top:90px;transform:translateX(-50%) translateY(-15px);opacity:0;pointer-events:none;background:#10243c;border:1px solid #55dcff55;padding:11px 16px;border-radius:13px;transition:.3s;z-index:50}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 footer{text-align:center;color:#7189a4;padding:35px}
 @media(max-width:850px){.hero,.labgrid{grid-template-columns:1fr}.cards,.glossary{grid-template-columns:1fr}.hero{min-height:auto}.lab3d{height:350px}}
+@media(max-width:600px){header{padding:12px 4%}header .pill{font-size:10px;padding:5px 9px}main{padding:24px 14px 70px}.hero h1{letter-spacing:-2px}.lead{font-size:16px}.section h2{font-size:26px}.actions button,.actions a.quizlink{width:100%;text-align:center}canvas{height:230px}.resultScore{font-size:46px}.medal{font-size:48px}.soundbar{left:10px;right:10px;bottom:10px;justify-content:center;flex-wrap:wrap}.unitLibrary{grid-template-columns:1fr}.atom{width:150px;height:150px}.orbit{width:230px;height:84px;margin:-42px 0 0 -115px}.o1 .e{transform:rotate(0deg) translateX(115px)}.o2 .e{transform:rotate(130deg) translateX(115px)}.o3 .e{transform:rotate(250deg) translateX(115px)}}
 
 .unitLibrary{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}.unitCard{background:linear-gradient(145deg,#ffffff0b,#ffffff03);border:1px solid #ffffff15;border-radius:18px;padding:15px}.unitCard h3{margin:0 0 10px;color:var(--cyan);font-size:18px}.topicBtn{width:100%;text-align:left;background:#ffffff07;color:var(--ink);border:1px solid #ffffff13;box-shadow:none;margin:4px 0;padding:9px 10px;font-size:13px}.topicBtn:hover{border-color:#55dcff66}.sourceNote{color:var(--muted);font-size:12px;margin-top:12px}
 </style>
@@ -46,27 +53,28 @@ footer{text-align:center;color:#7189a4;padding:35px}
 body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right:12px;bottom:10px;z-index:9999;opacity:.62;font-size:11px;letter-spacing:.4px;pointer-events:none;background:#071321cc;border:1px solid #6ee7ff33;border-radius:8px;padding:6px 9px;color:#bfefff}.licenseBox{margin:18px auto;max-width:1100px;padding:16px;border:1px solid #6ee7ff22;border-radius:14px;background:#071321aa;color:#b8cada}.licenseBox strong{color:#fff}.tamperWarn{display:none;margin:12px 0;padding:12px;border-radius:10px;background:#3a0f16;color:#ffd8de;border:1px solid #ff6b7d66}
 @media print{body{display:none!important}}
 </style>
-<meta name="owner" content="Mr. Milad Physics Lab — Copyright © 2026">
+<meta name="owner" content="Mr. Melad Physics Lab — Copyright © 2026">
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
-<div class="licenseBox"><strong>© Mr. Milad Physics Lab</strong> — Cambridge Essential Physics Tutor Build.<br>Licensed for authorized educational use only. The question database, tutor logic, interface text, branding and scoring system are protected original work. Do not redistribute, rebrand, resell, edit and publish, or claim authorship without written permission.<div id="tamperWarn" class="tamperWarn">⚠️ This copy failed the integrity check. Please use the original authorized build.</div></div>
-<div class="ownerStamp">© Mr. Milad Physics Lab • Authorized Build</div>
+<div class="licenseBox"><strong>© Mr. Melad Physics Lab</strong> — Cambridge Essential Physics Tutor Build.<br>Licensed for authorized educational use only. The question database, tutor logic, interface text, branding and scoring system are protected original work. Do not redistribute, rebrand, resell, edit and publish, or claim authorship without written permission.<div id="tamperWarn" class="tamperWarn">⚠️ This copy failed the integrity check. Please use the original authorized build.</div></div>
+<div class="ownerStamp">© Mr. Melad Physics Lab • Authorized Build</div>
 
-<header><div class="logo">⚛️ <span>Mr. Milad</span> Physics Lab</div><div class="pill">IGCSE & O LEVEL • TUTOR MODE</div></header>
+<header><div class="logo">⚛️ <span>Mr. Melad</span> Physics Lab</div><div class="pill">IGCSE & O LEVEL • TUTOR MODE</div></header>
 <main>
 <section class="hero">
 <div>
 <div class="kicker">WELCOME • EXPLORE • DISCOVER</div>
-<h1>Welcome to <em>Mr. Milad</em> Physics Lab</h1>
+<h1>Welcome to <em>Mr. Melad</em> Physics Lab</h1>
 <p class="lead">A visual, interactive Physics Lab where you can <b>see</b> the physics, <b>hear</b> the lesson, and <b>test</b> your understanding. Upload a lesson, explore the Physics, and build a quiz from your own PDF.</p>
 <div class="actions">
 <button onclick="startLab()">🔐 Activate & Enter the Lab</button>
 <button class="secondary" onclick="playIntro()">🔊 Play Voice Introduction</button>
 <button class="secondary" onclick="toggleSound()">🔊 Sound Effects: <span id="soundState">ON</span></button>
+<a class="quizlink" href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener">📥 Quiz Library — Word & PDF downloads</a>
 </div>
 <div id="accessStatus">🔐 The Lab is protected. Press Enter the Lab and enter your license key.</div>
-<p class="sub" style="margin-top:16px;font-size:13px">Tip: browser voice starts after you press a button. If your computer has no English voice installed, Chrome/Edge may use the system default voice.</p>
+<p class="sub" style="margin-top:16px;font-size:13px">Tip: browser voice starts after you press a button. An English voice is chosen automatically when available; you can change it anytime from the voice menu in the Lab audio bar (bottom corner).</p>
 </div>
 <div class="lab3d" aria-label="3D animated atom">
 <div class="atom"><div class="nucleus"></div></div>
@@ -137,18 +145,19 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 </div>
 </section>
 </main>
-<footer>Mr. Milad Physics Lab • Learn it. See it. Hear it. Interact with it. 🚀</footer>
+<footer>Mr. Melad Physics Lab • Learn it. See it. Hear it. Interact with it. 🚀</footer>
 
-<div class="soundbar"><label>Lab audio</label><button class="small secondary" onclick="playTone('correct')">♪ Test Sound</button><button class="small secondary" onclick="stopVoice()">■ Stop Voice</button></div>
+<div class="soundbar"><label>Lab audio</label><button class="small secondary" onclick="playTone('correct')">♪ Test Sound</button><button class="small secondary" onclick="stopVoice()">■ Stop Voice</button><select id="voicePicker" onchange="pickVoice(this.value)" title="Voice" style="max-width:170px;background:#0d1b2e;color:var(--ink);border:1px solid #ffffff22;border-radius:9px;padding:6px;font-size:12px"><option value="">Voice: Auto (English)</option></select></div>
 <div class="toast" id="toast"></div>
 
 <div id="voiceWelcome" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle,#102b4d,#030711 70%);transition:opacity .7s">
   <div style="text-align:center;padding:30px;max-width:720px">
     <div style="font-size:58px;animation:pulse 1.8s infinite">⚛️</div>
-    <div style="color:#55dcff;font-size:13px;font-weight:900;letter-spacing:3px;margin:12px">MR. MILAD PHYSICS LAB</div>
-    <div style="font-size:clamp(36px,7vw,70px);font-weight:900;letter-spacing:-3px">Welcome to<br><span style="color:#55dcff">Mr. Milad Physics Lab</span></div>
+    <div style="color:#55dcff;font-size:13px;font-weight:900;letter-spacing:3px;margin:12px">MR. MELAD PHYSICS LAB</div>
+    <div style="font-size:clamp(36px,7vw,70px);font-weight:900;letter-spacing:-3px">Welcome to<br><span style="color:#55dcff">Mr. Melad Physics Lab</span></div>
     <div id="voiceStatus" style="color:#a9bdd3;margin:18px 0">🔊 Click Start Lab once to enable voice and enter the lab.</div>
     <button onclick="startIntroFromOverlay()">▶ Start Lab</button>
+    <div style="margin-top:16px"><a href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">📥 Looking for the quiz worksheets? Open the Quiz Library ↗</a></div>
   </div>
 </div>
 
@@ -182,7 +191,7 @@ async function activateSecureLab(){
   if(authBusy) return false;
   authBusy=true;
   try{
-    const license=prompt('Enter your Mr. Milad Physics Lab license key:');
+    const license=prompt('Enter your Mr. Melad Physics Lab license key:');
     if(!license || !license.trim()){
       setAccessStatus('🔑 License key required to enter the Lab.','err');
       return false;
@@ -202,7 +211,7 @@ async function activateSecureLab(){
     AUTH_TOKEN='';
     localStorage.removeItem('milad_lab_token');
     setAccessStatus('❌ Activation failed: '+e.message,'err');
-    alert('Mr. Milad Physics Lab could not be activated.\n\n'+e.message);
+    alert('Mr. Melad Physics Lab could not be activated.\n\n'+e.message);
     return false;
   }finally{authBusy=false;}
 }
@@ -238,6 +247,19 @@ function tone(freq,dur=.12,type='sine',gain=.035,delay=0){if(!soundOn)return;con
 function playTone(kind){if(kind==='correct'){tone(660,.12);tone(880,.18,'sine',.035,.13)}else if(kind==='wrong'){tone(180,.2,'sawtooth',.025)}else{tone(440,.08);tone(660,.08,'sine',.025,.09)}}
 function toggleSound(){soundOn=!soundOn;document.getElementById('soundState').textContent=soundOn?'ON':'OFF';if(soundOn)playTone('next')}
 
+let LAB_VOICES=[],LAB_VOICE=null;
+function loadLabVoices(){
+  if(!('speechSynthesis' in window))return;
+  LAB_VOICES=speechSynthesis.getVoices();
+  const sel=document.getElementById('voicePicker');
+  if(sel&&LAB_VOICES.length&&sel.options.length<=1){
+    const ens=LAB_VOICES.filter(v=>/^en([-_]|$)/i.test(v.lang));
+    (ens.length?ens:LAB_VOICES).forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name.replace('Microsoft ','').replace('Google ','').slice(0,28)+' ('+v.lang+')';sel.appendChild(o)});
+  }
+  if(!LAB_VOICE){const en=LAB_VOICES.find(v=>/^en([-_]|$)/i.test(v.lang));if(en)LAB_VOICE=en}
+}
+function pickVoice(name){const v=LAB_VOICES.find(x=>x.name===name);LAB_VOICE=v||LAB_VOICES.find(x=>/^en([-_]|$)/i.test(x.lang))||null}
+if('speechSynthesis' in window){loadLabVoices();speechSynthesis.onvoiceschanged=loadLabVoices}
 function speak(text,cb){
   if(!text){if(cb)cb();return}
   if(!('speechSynthesis' in window)){if(cb)cb();return}
@@ -245,12 +267,13 @@ function speak(text,cb){
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(String(text));
     u.lang='en-US';u.rate=.9;u.pitch=1.02;
+    if(LAB_VOICE)u.voice=LAB_VOICE;
     u.onend=()=>{if(cb)cb()};u.onerror=()=>{if(cb)cb()};
     speechSynthesis.speak(u);
   }catch(e){if(cb)cb()}
 }
 function playIntro(cb){
-  const text="Welcome to Mr. Milad Physics Lab. Choose a lesson, upload a Physics PDF, learn, practice, and test yourself. Are you ready? Let's begin!";
+  const text="Welcome to Mr. Melad Physics Lab. Choose a lesson, upload a Physics PDF, learn, practice, and test yourself. Are you ready? Let's begin!";
   playTone('next');speak(text,cb);
 }
 async function startIntroFromOverlay(){
@@ -408,7 +431,7 @@ function sendResult(){
 function copyResult(){
   const name=document.getElementById('studentName')?.value||'Student';
   const pct=Math.round(earnedMarks/totalMarks*100);
-  const text=`Mr. Milad Physics Lab Result\nStudent: ${name}\nTopic: ${currentTopic}\nScore: ${earnedMarks}/${totalMarks} (${pct}%)`;
+  const text=`Mr. Melad Physics Lab Result\nStudent: ${name}\nTopic: ${currentTopic}\nScore: ${earnedMarks}/${totalMarks} (${pct}%)`;
   navigator.clipboard?.writeText(text);
   document.getElementById('sendStatus').textContent='✅ Result copied to clipboard!';
 }
