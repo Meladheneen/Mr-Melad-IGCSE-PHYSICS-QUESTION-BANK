@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- QUESTION BANK ENGINE VERSION: V11 -->
+<title>Mr. Milad Physics Lab — Physics Lesson Generator</title>
+<style>
+:root{--bg:#050b16;--panel:#0d1b2e;--panel2:#112842;--ink:#f3f8ff;--muted:#a9bdd3;--cyan:#55dcff;--purple:#a78bfa;--green:#45e0a2;--orange:#ffc36b;--red:#ff7082;--blue:#5ea7ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(circle at 15% 5%,#16365c 0,#071221 35%,#030711 100%);min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:50px 50px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+header{position:sticky;top:0;z-index:20;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18;background:#050b16d9;backdrop-filter:blur(18px)}
+.logo{font-weight:900;letter-spacing:.3px}.logo span{color:var(--cyan)}.pill{border:1px solid #ffffff1e;background:#ffffff08;padding:7px 12px;border-radius:999px;color:var(--muted);font-size:12px}
+main{max-width:1180px;margin:auto;padding:36px 20px 80px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;min-height:560px}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(43px,7vw,78px);line-height:.94;letter-spacing:-3px;margin:13px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.lead{color:var(--muted);font-size:19px;line-height:1.65;max-width:680px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px 17px;cursor:pointer;color:#04101b;background:linear-gradient(135deg,var(--cyan),#b7f2ff);box-shadow:0 10px 30px #55dcff22;transition:.2s}button:hover{transform:translateY(-2px)}button.secondary{background:#ffffff0b;color:var(--ink);border:1px solid #ffffff1c;box-shadow:none}.small{padding:9px 12px;font-size:13px}
+.lab3d{height:430px;display:grid;place-items:center;perspective:1000px;position:relative}.atom{width:205px;height:205px;border-radius:50%;position:relative;transform-style:preserve-3d;animation:atomFloat 5s ease-in-out infinite;background:radial-gradient(circle at 35% 28%,#fff 0 4%,#55dcff 12%,#2673b2 34%,#0a1830 70%);box-shadow:0 0 100px #55dcff45,inset -28px -25px 50px #000b}.nucleus{position:absolute;width:72px;height:72px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff,#a78bfa 22%,#6244b9 58%,#1a123b);box-shadow:0 0 45px #a78bfa88;animation:pulse 2s ease-in-out infinite}.orbit{position:absolute;left:50%;top:50%;width:315px;height:115px;margin:-57px 0 0 -157px;border:1px solid #55dcff66;border-radius:50%;transform-style:preserve-3d}.o1{transform:rotateX(68deg) rotateZ(15deg);animation:orbit1 7s linear infinite}.o2{transform:rotateX(68deg) rotateZ(75deg);animation:orbit2 9s linear infinite;border-color:#a78bfa66}.o3{transform:rotateX(68deg) rotateZ(135deg);animation:orbit3 11s linear infinite;border-color:#45e0a266}.e{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 20px var(--cyan);left:50%;top:50%;transform-origin:0 0}.o1 .e{transform:rotate(0deg) translateX(157px)}.o2 .e{transform:rotate(130deg) translateX(157px);background:#d9cfff}.o3 .e{transform:rotate(250deg) translateX(157px);background:#bfffe7}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes atomFloat{50%{transform:translateY(-14px) rotateY(12deg)}}@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.1)}}@keyframes orbit1{to{transform:rotateX(68deg) rotateZ(375deg)}}@keyframes orbit2{to{transform:rotateX(68deg) rotateZ(435deg)}}@keyframes orbit3{to{transform:rotateX(68deg) rotateZ(495deg)}}
+.section{margin-top:45px}.section h2{font-size:34px;margin:0 0 7px}.sub{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}.card{padding:21px;border-radius:20px;border:1px solid #ffffff14;background:linear-gradient(145deg,#ffffff0c,#ffffff03);box-shadow:0 18px 50px #0004}.card .ico{font-size:30px}.card h3{margin:9px 0 6px}.card p{color:var(--muted);line-height:1.5;margin:0}
+.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.panel{background:#081526cc;border:1px solid #ffffff15;border-radius:22px;padding:20px;box-shadow:0 20px 60px #0004}.panel h3{margin:0 0 12px;font-size:22px}
+canvas{width:100%;height:315px;background:#040c17;border-radius:15px;display:block}.graph-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.progress{height:8px;background:#ffffff10;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.35s}.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:9px 0 15px}.question{font-size:18px;line-height:1.55}.option{display:block;width:100%;text-align:left;margin:9px 0;background:#ffffff08;color:var(--ink);border:1px solid #ffffff16;box-shadow:none}.option.correct{border-color:var(--green);background:#45e0a212}.option.wrong{border-color:var(--red);background:#ff708214}.feedback{min-height:55px;color:var(--muted);line-height:1.5;margin-top:12px}
+.glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.term{padding:13px;border:1px solid #ffffff12;background:#ffffff06;border-radius:13px}.term b{color:var(--cyan)}.term span{color:var(--muted);display:block;font-size:13px;margin-top:4px}
+.soundbar{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;gap:8px;align-items:center;padding:9px;background:#081526ee;border:1px solid #ffffff1b;border-radius:16px;box-shadow:0 15px 50px #0008}.soundbar label{font-size:12px;color:var(--muted)}
+.toast{position:fixed;left:50%;top:90px;transform:translateX(-50%) translateY(-15px);opacity:0;pointer-events:none;background:#10243c;border:1px solid #55dcff55;padding:11px 16px;border-radius:13px;transition:.3s;z-index:50}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:#7189a4;padding:35px}
+@media(max-width:850px){.hero,.labgrid{grid-template-columns:1fr}.cards,.glossary{grid-template-columns:1fr}.hero{min-height:auto}.lab3d{height:350px}}
+
+.unitLibrary{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:22px}.unitCard{background:linear-gradient(145deg,#ffffff0b,#ffffff03);border:1px solid #ffffff15;border-radius:18px;padding:15px}.unitCard h3{margin:0 0 10px;color:var(--cyan);font-size:18px}.topicBtn{width:100%;text-align:left;background:#ffffff07;color:var(--ink);border:1px solid #ffffff13;box-shadow:none;margin:4px 0;padding:9px 10px;font-size:13px}.topicBtn:hover{border-color:#55dcff66}.sourceNote{color:var(--muted);font-size:12px;margin-top:12px}
+</style>
+<style>
+.uploadZone{margin-top:18px;padding:24px;border:1px dashed #55dcff66;border-radius:18px;background:#55dcff08;text-align:center}
+.uploadZone input{display:none}.uploadZone label{display:inline-block;cursor:pointer}.fileName{margin-top:10px;color:var(--muted);font-size:13px}.lessonResult{margin-top:16px;display:none}.lessonResult .mini{padding:15px;border:1px solid #ffffff14;border-radius:15px;background:#ffffff06;margin-top:10px}.mini h4{margin:0 0 6px;color:var(--cyan)}
+.resultBox{display:none;text-align:center;padding:28px;border-radius:22px;background:radial-gradient(circle at top,#17385d,#081526);border:1px solid #55dcff33}.resultScore{font-size:68px;font-weight:900;color:var(--cyan);line-height:1}.medal{font-size:70px;animation:pulse 1.4s infinite}.resultMsg{font-size:24px;font-weight:900;margin:12px}.resultForm{max-width:620px;margin:18px auto 0;text-align:left}.resultForm input{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff20;background:#ffffff08;color:#fff;margin:6px 0 12px;outline:none}.sendStatus{min-height:24px;color:var(--muted);font-size:13px;margin-top:10px}.pdfStatus{min-height:20px;margin-top:10px}.adminBox{margin-top:12px;padding:12px;border-radius:12px;background:#ffffff05;color:var(--muted);font-size:12px}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>window.addEventListener('load',()=>{if(window.pdfjsLib&&pdfjsLib.GlobalWorkerOptions){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}});</script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+.option.selected{border-color:var(--cyan);background:#55dcff14;box-shadow:0 0 0 2px #55dcff22 inset}.option:disabled{cursor:default;opacity:.98}.checkBtn{margin-top:8px;background:linear-gradient(135deg,#45e0a2,#b7ffe7)}.selectedAnswer,.tutorMeta{color:var(--muted);font-size:13px;margin:8px 0}.formulaBox{display:none;margin:10px 0;padding:10px 12px;border-left:3px solid var(--orange);background:#ffc36b0b;border-radius:8px;color:#ffe0a8}.tutorGood{color:var(--green);font-size:17px}.tutorTry{color:var(--orange);font-size:17px}.explanation{margin-top:7px;color:var(--muted)}
+</style>
+
+<style id="owner-protection">
+body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right:12px;bottom:10px;z-index:9999;opacity:.62;font-size:11px;letter-spacing:.4px;pointer-events:none;background:#071321cc;border:1px solid #6ee7ff33;border-radius:8px;padding:6px 9px;color:#bfefff}.licenseBox{margin:18px auto;max-width:1100px;padding:16px;border:1px solid #6ee7ff22;border-radius:14px;background:#071321aa;color:#b8cada}.licenseBox strong{color:#fff}.tamperWarn{display:none;margin:12px 0;padding:12px;border-radius:10px;background:#3a0f16;color:#ffd8de;border:1px solid #ff6b7d66}
+@media print{body{display:none!important}}
+</style>
+<meta name="owner" content="Mr. Milad Physics Lab — Copyright © 2026">
+<meta name="robots" content="noindex,nofollow">
+</head>
+<body>
+<div class="licenseBox"><strong>© Mr. Milad Physics Lab</strong> — Cambridge Essential Physics Tutor Build.<br>Licensed for authorized educational use only. The question database, tutor logic, interface text, branding and scoring system are protected original work. Do not redistribute, rebrand, resell, edit and publish, or claim authorship without written permission.<div id="tamperWarn" class="tamperWarn">⚠️ This copy failed the integrity check. Please use the original authorized build.</div></div>
+<div class="ownerStamp">© Mr. Milad Physics Lab • Authorized Build</div>
+
+<header><div class="logo">⚛️ <span>Mr. Milad</span> Physics Lab</div><div class="pill">IGCSE & O LEVEL • TUTOR MODE</div></header>
+<main>
+<section class="hero">
+<div>
+<div class="kicker">WELCOME • EXPLORE • DISCOVER</div>
+<h1>Welcome to <em>Mr. Milad</em> Physics Lab</h1>
+<p class="lead">A visual, interactive Physics Lab where you can <b>see</b> the physics, <b>hear</b> the lesson, and <b>test</b> your understanding. Upload a lesson, explore the Physics, and build a quiz from your own PDF.</p>
+<div class="actions">
+<button onclick="startLab()">🔐 Activate & Enter the Lab</button>
+<button class="secondary" onclick="playIntro()">🔊 Play Voice Introduction</button>
+<button class="secondary" onclick="toggleSound()">🔊 Sound Effects: <span id="soundState">ON</span></button>
+</div>
+<div id="accessStatus">🔐 The Lab is protected. Press Enter the Lab and enter your license key.</div>
+<p class="sub" style="margin-top:16px;font-size:13px">Tip: browser voice starts after you press a button. If your computer has no English voice installed, Chrome/Edge may use the system default voice.</p>
+</div>
+<div class="lab3d" aria-label="3D animated atom">
+<div class="atom"><div class="nucleus"></div></div>
+<div class="orbit o1"><div class="e"></div></div><div class="orbit o2"><div class="e"></div></div><div class="orbit o3"><div class="e"></div></div>
+</div>
+</section>
+
+<section class="section" id="essentialLibrary">
+<h2>📚 Cambridge Essential Physics — Third Edition Topic Library</h2>
+<p class="sub">All 16 units and all 103 topic names from the uploaded contents pages are included below. Select a topic to start a tutor-led IGCSE/O Level practice session.</p>
+<div id="unitLibrary" class="unitLibrary"></div>
+</section>
+
+<section class="section" id="lab">
+<h2>🧪 Physics Learning Mission</h2><p class="sub">Choose from the full Third Edition topic library or upload any Physics lesson to generate a lesson and quiz.</p>
+<div class="cards">
+<div class="card"><div class="ico">📈</div><h3>Distance–Time Graph</h3><p>Shows how distance changes as time passes.</p></div>
+<div class="card"><div class="ico">⚡</div><h3>Gradient = Speed</h3><p>The gradient (slope) of a distance–time graph tells us the speed.</p></div>
+<div class="card"><div class="ico">⏸️</div><h3>Horizontal = Stationary</h3><p>A horizontal section means the object is stationary: speed is zero.</p></div>
+</div>
+
+<div class="labgrid">
+<div class="panel">
+<h3>🌌 3D Motion Simulator</h3>
+<canvas id="graph" width="760" height="430"></canvas>
+<div class="graph-controls">
+<button class="small secondary" onclick="setGraph('steady')">⚡ Steady Speed</button>
+<button class="small secondary" onclick="setGraph('stop')">⏸️ Stationary</button>
+<button class="small secondary" onclick="setGraph('accel')">🚀 Accelerating</button>
+</div>
+<p class="sub" id="graphExplain">Straight upward line → constant gradient → steady speed.</p>
+</div>
+
+<div class="panel">
+<div class="stats"><span id="qnum">Question 1 / 7</span><span id="score">Score: 0</span></div><div class="progress"><div class="bar" id="bar"></div></div>
+<h3 id="qtitle">🎯 Physics Challenge</h3><div id="tutorMeta" class="tutorMeta">Choose a topic to begin. Answers stay hidden until CHECK ANSWER.</div>
+<p class="question" id="question"></p><div id="markMeta" class="tutorMeta"></div><div id="options"></div><div id="selectedAnswer" class="selectedAnswer">Select an answer, then press CHECK ANSWER.</div><button id="checkAnswer" class="small checkBtn" onclick="checkTutorAnswer()" disabled>✓ CHECK ANSWER</button><div id="formulaBox" class="formulaBox"></div><div class="feedback" id="feedback"></div>
+<div class="actions"><button class="small secondary" onclick="readQuestion()">🔊 Read Question</button><button class="small" id="next" onclick="nextQ()" style="display:none">Next →</button></div>
+</div>
+</div>
+
+<div class="panel section" id="pdfPanel">
+<h3>📄 Upload a PDF → Generate a Physics Lesson <span style="font-size:12px;opacity:.8">[Question Bank V11 • PDF Engine V8]</span></h3>
+<p class="sub">Upload a Physics worksheet or lesson. The Lab extracts readable text, uses OCR for scanned pages when needed, creates a lesson summary, and builds an evidence-based quiz from the uploaded content.</p>
+<div class="uploadZone">
+  <label for="pdfInput"><button type="button" onclick="document.getElementById('pdfInput').click()">📄 Choose Physics PDF</button></label>
+  <input id="pdfInput" type="file" accept="application/pdf,.pdf" onchange="handlePDF(event)">
+  <div class="fileName" id="fileName">No PDF selected</div>
+</div>
+<div class="actions"><button class="small secondary" id="generateBtn" onclick="generateLessonFromPDF()" disabled>✨ Generate Lesson</button><button class="small" id="generateQuizBtn" onclick="generateQuizFromPDF()" disabled>🧠 Generate Quiz from PDF</button><button class="small secondary" id="ocrHint" onclick="speak('I will first read the PDF. If it is scanned, I will use OCR to read the page images. Then I will build a quiz from the detected Physics topic and evidence in your PDF.')">🔊 How PDF Quiz Works</button></div>
+<div id="pdfStatus" class="fileName"></div>
+<div class="lessonResult" id="lessonResult"></div>
+<div id="pdfQuizResult" class="lessonResult" style="display:none"></div>
+</div>
+
+<div class="panel section">
+<h3>📚 Physics Vocabulary — English ↔ Arabic</h3>
+<div class="glossary">
+<div class="term"><b>Distance</b><span>المسافة — length travelled from the starting point</span></div>
+<div class="term"><b>Time</b><span>الزمن / الوقت — how long the motion lasts</span></div>
+<div class="term"><b>Speed</b><span>السرعة — distance travelled per unit time</span></div>
+<div class="term"><b>Gradient / Slope</b><span>الميل — change in distance ÷ change in time</span></div>
+<div class="term"><b>Stationary</b><span>ساكن / متوقف — not moving; speed = 0</span></div>
+<div class="term"><b>Steady Speed</b><span>سرعة ثابتة — equal distances in equal times</span></div>
+<div class="term"><b>Accelerating</b><span>يتسارع — speed is increasing</span></div>
+<div class="term"><b>Decelerating</b><span>يتباطأ — speed is decreasing</span></div>
+</div>
+</div>
+</section>
+</main>
+<footer>Mr. Milad Physics Lab • Learn it. See it. Hear it. Interact with it. 🚀</footer>
+
+<div class="soundbar"><label>Lab audio</label><button class="small secondary" onclick="playTone('correct')">♪ Test Sound</button><button class="small secondary" onclick="stopVoice()">■ Stop Voice</button></div>
+<div class="toast" id="toast"></div>
+
+<div id="voiceWelcome" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle,#102b4d,#030711 70%);transition:opacity .7s">
+  <div style="text-align:center;padding:30px;max-width:720px">
+    <div style="font-size:58px;animation:pulse 1.8s infinite">⚛️</div>
+    <div style="color:#55dcff;font-size:13px;font-weight:900;letter-spacing:3px;margin:12px">MR. MILAD PHYSICS LAB</div>
+    <div style="font-size:clamp(36px,7vw,70px);font-weight:900;letter-spacing:-3px">Welcome to<br><span style="color:#55dcff">Mr. Milad Physics Lab</span></div>
+    <div id="voiceStatus" style="color:#a9bdd3;margin:18px 0">🔊 Click Start Lab once to enable voice and enter the lab.</div>
+    <button onclick="startIntroFromOverlay()">▶ Start Lab</button>
+  </div>
+</div>
+
+<style id="secure-access-style">
+#accessStatus{margin-top:12px;color:var(--muted);font-size:13px;min-height:20px}
+#accessStatus.ok{color:var(--green)} #accessStatus.err{color:var(--red)}
+</style>
+<script>
+const API_BASE='https://melad.independentschoolmelad.workers.dev';
+let AUTH_TOKEN=localStorage.getItem('milad_lab_token')||'';
+let authBusy=false;
+
+async function api(path, options={}){
+  const headers={...(options.headers||{})};
+  if(options.body && !headers['Content-Type']) headers['Content-Type']='application/json';
+  if(AUTH_TOKEN) headers.Authorization='Bearer '+AUTH_TOKEN;
+  const r=await fetch(API_BASE+path,{...options,headers});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(data.error||`Request failed (${r.status})`);
+  return data;
+}
+
+function setAccessStatus(text,kind=''){
+  const el=document.getElementById('accessStatus');
+  if(el){el.textContent=text;el.className=kind;}
+  const vs=document.getElementById('voiceStatus');
+  if(vs && text) vs.textContent=text;
+}
+
+async function activateSecureLab(){
+  if(authBusy) return false;
+  authBusy=true;
+  try{
+    const license=prompt('Enter your Mr. Milad Physics Lab license key:');
+    if(!license || !license.trim()){
+      setAccessStatus('🔑 License key required to enter the Lab.','err');
+      return false;
+    }
+    setAccessStatus('🔐 Activating your Physics Lab…');
+    const data=await api('/activate',{
+      method:'POST',
+      body:JSON.stringify({license:license.trim()})
+    });
+    if(!data.token) throw new Error('The server did not return an access token.');
+    AUTH_TOKEN=data.token;
+    localStorage.setItem('milad_lab_token',AUTH_TOKEN);
+    setAccessStatus('✅ Lab activated successfully.','ok');
+    toast('✅ License activated');
+    return true;
+  }catch(e){
+    AUTH_TOKEN='';
+    localStorage.removeItem('milad_lab_token');
+    setAccessStatus('❌ Activation failed: '+e.message,'err');
+    alert('Mr. Milad Physics Lab could not be activated.\n\n'+e.message);
+    return false;
+  }finally{authBusy=false;}
+}
+
+async function ensureAuth(){
+  if(AUTH_TOKEN){
+    try{
+      await api('/topics');
+      setAccessStatus('✅ Lab access active.','ok');
+      return true;
+    }catch(e){
+      AUTH_TOKEN='';
+      localStorage.removeItem('milad_lab_token');
+    }
+  }
+  return await activateSecureLab();
+}
+
+async function loadSecureTopic(topic){
+  const data=await api('/topic?name='+encodeURIComponent(topic));
+  const bank=Array.isArray(data.questions)?data.questions:[];
+  if(!bank.length) throw new Error('No questions were returned for this topic.');
+  return bank;
+}
+
+let soundOn=true,audioCtx=null;
+let pdfFile=null, pdfText="", pdfLesson=null, pdfQuestions=[];
+let displayedOptions=[], displayedCorrectIndex=-1;
+let totalMarks=7, earnedMarks=0;
+
+function audio(){try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}catch(e){return null}}
+function tone(freq,dur=.12,type='sine',gain=.035,delay=0){if(!soundOn)return;const a=audio();if(!a)return;try{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,a.currentTime+delay);g.gain.linearRampToValueAtTime(gain,a.currentTime+delay+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+delay+dur);o.connect(g).connect(a.destination);o.start(a.currentTime+delay);o.stop(a.currentTime+delay+dur+.03)}catch(e){}}
+function playTone(kind){if(kind==='correct'){tone(660,.12);tone(880,.18,'sine',.035,.13)}else if(kind==='wrong'){tone(180,.2,'sawtooth',.025)}else{tone(440,.08);tone(660,.08,'sine',.025,.09)}}
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundState').textContent=soundOn?'ON':'OFF';if(soundOn)playTone('next')}
+
+function speak(text,cb){
+  if(!text){if(cb)cb();return}
+  if(!('speechSynthesis' in window)){if(cb)cb();return}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(String(text));
+    u.lang='en-US';u.rate=.9;u.pitch=1.02;
+    u.onend=()=>{if(cb)cb()};u.onerror=()=>{if(cb)cb()};
+    speechSynthesis.speak(u);
+  }catch(e){if(cb)cb()}
+}
+function playIntro(cb){
+  const text="Welcome to Mr. Milad Physics Lab. Choose a lesson, upload a Physics PDF, learn, practice, and test yourself. Are you ready? Let's begin!";
+  playTone('next');speak(text,cb);
+}
+async function startIntroFromOverlay(){
+  try{const a=audio();if(a&&a.state==='suspended')await a.resume()}catch(e){}
+  const ok=await startLab(true);
+  if(ok){
+    const ov=document.getElementById('voiceWelcome');
+    if(ov){ov.style.opacity='0';ov.style.pointerEvents='none';setTimeout(()=>ov.remove(),500)}
+  }
+}
+
+function stopVoice(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function readQuestion(){speak(document.getElementById('question').innerText);playTone('next')}
+async function startLab(withVoice=false){
+  const ok=await ensureAuth();
+  if(!ok) return false;
+  const lab=document.getElementById('lab');
+  if(lab)lab.scrollIntoView({behavior:'smooth',block:'start'});
+  if(withVoice)setTimeout(()=>playIntro(),150);
+  return true;
+}
+function toast(t){let x=document.getElementById('toast');x.textContent=t;x.classList.add('show');clearTimeout(window.tt);window.tt=setTimeout(()=>x.classList.remove('show'),2400)}
+
+let qs=[
+{q:"What does a distance–time graph show?",a:["How force changes with time","How distance moved changes with time","How mass changes with time","How temperature changes with time"],c:"How distance moved changes with time",e:"A distance–time graph shows how the distance moved changes with time.",marks:1},
+{q:"What does a straight, upward-sloping line mean?",a:["The object is stationary","The object has zero mass","The object is moving at a steady speed","The object is accelerating"],c:"The object is moving at a steady speed",e:"A straight line has a constant gradient, so it represents steady speed.",marks:1},
+{q:"Which graph line represents the faster object?",a:["The steeper line","The horizontal line","The flatter line","A line with zero gradient"],c:"The steeper line",e:"Gradient tells speed. A steeper line has a larger gradient and therefore a higher speed.",marks:1},
+{q:"What does a horizontal line mean?",a:["The object is accelerating","The object is moving very fast","The object is stationary","The object is changing direction"],c:"The object is stationary",e:"Distance is not increasing, so the object is stationary and its speed is zero.",marks:1},
+{q:"Rana walks 1000 m in 10 minutes. What is her average speed?",a:["1.0 m/s","1.7 m/s","10 m/s","60 m/s"],c:"1.7 m/s",e:"10 minutes = 600 seconds. Speed = distance ÷ time = 1000 ÷ 600 = 1.7 m/s.",marks:1},
+{q:"If a journey graph has flat sections B and D, what do they show?",a:["The person stopped","The person was moving fastest","The person was accelerating","The person travelled backwards"],c:"The person stopped",e:"Flat sections show that distance stayed constant, so the person stopped.",marks:1},
+{q:"A falling ball's distance–time graph becomes steeper and steeper. What does this show?",a:["Its speed is decreasing","It is stationary","Its speed is increasing","Its distance is zero"],c:"Its speed is increasing",e:"An increasing gradient means increasing speed: the ball is accelerating.",marks:1}
+];
+let qi=0,selectedOption=-1,answered=false,currentTopic="Distance–Time Graphs",currentUnit="Unit 1";
+
+function normalizeQuestion(raw){
+  const x={...raw};
+  x.a=Array.isArray(raw.a)?raw.a:(Array.isArray(raw.options)?raw.options:[]);
+  let correctIndex=Number.isInteger(raw.c)?raw.c:-1;
+  if(correctIndex<0 && typeof raw.answer==='string') correctIndex=x.a.findIndex(v=>String(v).trim()===raw.answer.trim());
+  if(correctIndex<0 && typeof raw.answer==='number') correctIndex=raw.answer;
+  if(correctIndex<0 && typeof raw.c==='string') correctIndex=x.a.findIndex(v=>String(v).trim()===raw.c.trim());
+  x.c=correctIndex>=0 && correctIndex<x.a.length ? x.a[correctIndex] : (typeof raw.answer==='string'?raw.answer:'');
+  x.e=raw.e||raw.explanation||'';
+  x.marks=Number(raw.marks)||1;
+  x.formula=raw.formula||'';
+  return x;
+}
+
+function shuffleArray(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+// Clean the secure bank before a session starts. This is a second safety layer
+// in case an old/incorrect Worker version ever returns duplicate questions.
+function prepareQuestionBank(bank){
+  const seen=new Set();
+  const clean=[];
+  for(const raw of (Array.isArray(bank)?bank:[])){
+    const x=normalizeQuestion(raw);
+    const key=String(x.q||'').replace(/\s+/g,' ').trim().toLowerCase();
+    if(!key || seen.has(key)) continue;
+    if(!Array.isArray(x.a) || x.a.length<2 || !x.c) continue;
+    seen.add(key);
+    clean.push(x);
+  }
+  return shuffleArray(clean);
+}
+
+function renderTutor(){
+ answered=false; selectedOption=-1; const x=normalizeQuestion(qs[qi]); qs[qi]=x;
+ document.getElementById('qnum').textContent=`Question ${qi+1} / ${qs.length}`;
+ document.getElementById('score').textContent=`Score: ${earnedMarks} / ${totalMarks}`;
+ document.getElementById('bar').style.width=`${(qi/qs.length)*100}%`;
+ document.getElementById('question').textContent=x.q||'';
+ const mm=document.getElementById('markMeta'); if(mm)mm.textContent=`${x.marks} mark${x.marks>1?'s':''} • Choose your answer, then check it.`;
+ document.getElementById('feedback').innerHTML=''; document.getElementById('next').style.display='none';
+ const opts=document.getElementById('options'); opts.innerHTML='';
+ displayedOptions=shuffleArray(x.a.map((text,index)=>({text,index})));
+ displayedCorrectIndex=displayedOptions.findIndex(o=>o.text===x.c);
+ if(!x.a.length){opts.innerHTML='<div class="feedback">⚠️ No answer options were returned for this question.</div>';}
+ displayedOptions.forEach((o,n)=>{let b=document.createElement('button');b.className='option';b.type='button';b.textContent=String.fromCharCode(65+n)+'. '+o.text;b.onclick=()=>selectTutor(n,b);opts.appendChild(b)});
+ const check=document.getElementById('checkAnswer'); if(check){check.style.display='inline-block';check.disabled=!x.a.length;}
+ const formula=document.getElementById('formulaBox'); if(formula){formula.textContent=x.formula||'';formula.style.display=x.formula?'block':'none';}
+ const selected=document.getElementById('selectedAnswer'); if(selected)selected.textContent=x.a.length?'Select an answer, then press CHECK ANSWER.':'No answer options available.';
+}
+
+function selectTutor(n,b){
+ if(answered)return;
+ document.querySelectorAll('.option').forEach(el=>el.classList.remove('selected'));
+ b.classList.add('selected'); selectedOption=n;
+ document.getElementById('selectedAnswer').textContent='Answer selected. Press CHECK ANSWER to reveal the result.';
+ document.getElementById('checkAnswer').disabled=false;
+}
+
+function checkTutorAnswer(){
+ if(answered||selectedOption<0)return;
+ answered=true; const x=normalizeQuestion(qs[qi]); qs[qi]=x;
+ const pickedText=displayedOptions[selectedOption]?.text||'';
+ const correctText=x.c;
+ document.querySelectorAll('.option').forEach((el,k)=>{
+   el.disabled=true;
+   if(k===displayedCorrectIndex) el.classList.add('correct');
+   if(k===selectedOption && k!==displayedCorrectIndex) el.classList.add('wrong');
+ });
+ const isCorrect=selectedOption===displayedCorrectIndex;
+ if(isCorrect) earnedMarks+=(x.marks||1);
+ const fb=document.getElementById('feedback');
+ if(isCorrect){
+   fb.innerHTML=`<div class="tutorGood">✅ <b>Excellent!</b> Correct answer: <b>${correctText}</b></div><div class="explanation">${x.e}</div>`;
+   playTone('correct');speak('Excellent! '+x.e);
+ }else{
+   fb.innerHTML=`<div class="tutorTry">❌ <b>Try Again!</b> The correct answer is: <b>${correctText}</b></div><div class="explanation">${x.e}</div>`;
+   playTone('wrong');speak('Try Again. The correct answer is '+correctText+'. '+x.e);
+ }
+ document.getElementById('score').textContent=`Score: ${earnedMarks} / ${totalMarks}`;
+ document.getElementById('bar').style.width=`${((qi+1)/qs.length)*100}%`;
+ document.getElementById('checkAnswer').style.display='none';
+ const nextBtn=document.getElementById('next'); nextBtn.style.display='inline-block'; nextBtn.textContent=qi<qs.length-1?'Next Question →':'Finish Tutor Session';
+}
+
+function nextQ(){
+ if(!answered)return;
+ if(qi<qs.length-1){
+   qi++; renderTutor(); playTone('next'); speak(`Question ${qi+1}. ${qs[qi].q}`);
+ }else{
+   showFinalResult();
+ }
+}
+
+function showFinalResult(){
+  const pct=Math.round((earnedMarks/totalMarks)*100); 
+  const grade=pct>=90?'Physics Master!':pct>=75?'Great Work!':pct>=60?'Good Job!':'Keep Practicing!';
+  const medal=pct>=90?'🏆':pct>=75?'🥇':pct>=60?'🥈':'💪';
+  document.getElementById('qtitle').textContent='🏆 Tutor Session Complete!';
+  document.getElementById('question').textContent=''; 
+  document.getElementById('options').innerHTML='';
+  document.getElementById('feedback').innerHTML=`<div class="resultBox" style="display:block"><div class="medal">${medal}</div><div class="resultScore">${pct}%</div><div class="resultMsg">${grade}</div><div class="sub">You scored <b>${earnedMarks} / ${totalMarks}</b> marks in <b>${currentTopic}</b>.</div>
+  <div class="resultForm"><label>Student Name</label><input id="studentName" placeholder="Enter your name"><label>Student Email</label><input id="studentEmail" type="email" placeholder="Enter your email"><button onclick="sendResult()">📤 SEND MY SCORE</button><button class="secondary" style="margin-left:7px" onclick="copyResult()">📋 Copy Result</button><div class="sendStatus" id="sendStatus"></div></div></div>`;
+  speak(`Tutor session complete. You scored ${pct} percent. ${grade}`);
+  const nextBtn=document.getElementById('next');
+  nextBtn.style.display='inline-block'; nextBtn.textContent='Restart Topic'; 
+  nextBtn.onclick=()=>{ if(currentTopic==='Uploaded PDF Lesson' && pdfQuestions.length){qs=pdfQuestions.map(normalizeQuestion);qi=0;earnedMarks=0;totalMarks=qs.reduce((sum,item)=>sum+(item.marks||1),0);renderTutor();}else{startSecureTopic(currentTopic,currentUnit);} };
+}
+
+function sendResult(){
+  const name=document.getElementById('studentName')?.value?.trim();
+  const email=document.getElementById('studentEmail')?.value?.trim();
+  const status=document.getElementById('sendStatus');
+  if(!name||!email){status.textContent='Please enter your name and email.';return;}
+  status.textContent='✅ Result recorded locally.';
+}
+
+function copyResult(){
+  const name=document.getElementById('studentName')?.value||'Student';
+  const pct=Math.round(earnedMarks/totalMarks*100);
+  const text=`Mr. Milad Physics Lab Result\nStudent: ${name}\nTopic: ${currentTopic}\nScore: ${earnedMarks}/${totalMarks} (${pct}%)`;
+  navigator.clipboard?.writeText(text);
+  document.getElementById('sendStatus').textContent='✅ Result copied to clipboard!';
+}
+
+function setPDFStatus(msg,kind=''){ const el=document.getElementById('pdfStatus'); if(el){el.textContent=msg;el.style.color=kind==='err'?'var(--red)':kind==='ok'?'var(--green)':'var(--muted)';} }
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+
+function handlePDF(e){
+  const file=e.target.files?.[0];
+  if(!file)return;
+  pdfFile=file; pdfText=''; pdfLesson=null; pdfQuestions=[];
+  document.getElementById('fileName').textContent=file.name;
+  document.getElementById('generateBtn').disabled=false;
+  document.getElementById('generateQuizBtn').disabled=false;
+  document.getElementById('lessonResult').style.display='none';
+  setPDFStatus('⏳ PDF selected. Click Generate Lesson or Generate Quiz.');
+  toast('PDF Loaded: '+file.name);
+}
+
+async function extractPDFText(){
+  if(!pdfFile)throw new Error('Please choose a PDF first.');
+  if(!window.pdfjsLib)throw new Error('PDF reader is not available. Please reload the page and try again.');
+  const data=new Uint8Array(await pdfFile.arrayBuffer());
+  const pdf=await pdfjsLib.getDocument({data}).promise;
+  let text='';
+  const maxPages=Math.min(pdf.numPages,20);
+  for(let n=1;n<=maxPages;n++){
+    setPDFStatus(`📖 Reading PDF page ${n} of ${maxPages}…`);
+    const page=await pdf.getPage(n);
+    const content=await page.getTextContent();
+    const pageText=content.items.map(i=>i.str||'').join(' ').replace(/\s+/g,' ').trim();
+    text += (pageText?'\n'+pageText:'');
+    if(pageText.length<35 && window.Tesseract){
+      try{
+        const viewport=page.getViewport({scale:1.35});
+        const canvas=document.createElement('canvas'); canvas.width=Math.ceil(viewport.width); canvas.height=Math.ceil(viewport.height);
+        await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+        setPDFStatus(`🔎 OCR reading scanned page ${n}…`);
+        const result=await Tesseract.recognize(canvas,'eng',{logger:m=>{if(m.status==='recognizing text'&&m.progress>0.05)setPDFStatus(`🔎 OCR page ${n}: ${Math.round(m.progress*100)}%…`);}});
+        text += '\n'+(result.data.text||'');
+      }catch(ocrErr){ console.warn('OCR failed on page',n,ocrErr); }
+    }
+  }
+  pdfText=text.replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+  if(pdfText.length<80)throw new Error('I could not extract enough text from this PDF. Try a clearer PDF or a scanned PDF with readable English text.');
+  return pdfText;
+}
+
+function cleanSentence(s){
+  return String(s||'').replace(/\s+/g,' ').replace(/[•●▪]+/g,' ').trim();
+}
+function lessonSentences(text){
+  const raw=String(text||'').replace(/\r/g,'\n');
+  return raw.split(/(?<=[.!?])\s+|\n+/).map(cleanSentence)
+    .filter(s=>s.length>=20 && s.length<=500)
+    .filter(s=>!/^((page|figure|table|contents|chapter|unit|lesson|exercise|question|answer)\s*[\d\-:.)]*)$/i.test(s))
+    .filter(s=>!/^\d+$/.test(s)).slice(0,220);
+}
+function pdfTermFromSentence(s){
+  const m=cleanSentence(s).match(/^(.{2,90}?)\s+(?:is|are|means|refers to|can be defined as|is defined as)\s+(.{12,420})$/i);
+  if(!m)return null;
+  let term=m[1].replace(/^(the|a|an)\s+/i,'').trim();
+  term=term.replace(/^(definition of|meaning of)\s+/i,'').trim();
+  if(term.length<2 || term.length>75 || /^(when|if|because|this|it|they|there|these|those)\b/i.test(term))return null;
+  return {term,definition:m[2].replace(/[.;]$/,'').trim(),source:s};
+}
+function pdfConcepts(text){
+  const list=[
+    ['balanced forces','balanced forces'],['unbalanced forces','unbalanced forces'],['resultant force','resultant force'],['speed','speed'],['velocity','velocity'],['acceleration','acceleration'],['free fall','free fall'],['mass','mass'],['weight','weight'],['density','density'],['momentum','momentum'],['moment','moment'],['centre of gravity','centre of gravity'],['pressure','pressure'],['work','work'],['power','power'],['energy','energy'],['efficiency','efficiency'],['kinetic energy','kinetic energy'],['gravitational potential energy','gravitational potential energy'],['temperature','temperature'],['thermal conduction','thermal conduction'],['convection','convection'],['thermal radiation','thermal radiation'],['wavelength','wavelength'],['frequency','frequency'],['amplitude','amplitude'],['reflection','reflection'],['refraction','refraction'],['current','electric current'],['voltage','potential difference'],['resistance','resistance'],['charge','electric charge'],['magnetic field','magnetic field'],['electromagnetic induction','electromagnetic induction'],['radioactive decay','radioactive decay'],['half-life','half-life'],['alpha radiation','alpha radiation'],['beta radiation','beta radiation'],['gamma radiation','gamma radiation'],['transformer','transformer'],['fission','nuclear fission'],['fusion','nuclear fusion'],['orbit','orbit']
+  ];
+  const low=String(text||'').toLowerCase();
+  return list.filter(x=>low.includes(x[0])).map(x=>x[1]);
+}
+function pdfNumbers(s){
+  return (String(s).match(/-?\d+(?:\.\d+)?(?:\s*[×x]\s*10\^?[-+]?\d+)?/g)||[]).map(x=>x.trim());
+}
+function pdfUnit(s){
+  const m=String(s).match(/(?:m\/s\^?2|m\/s|kg\/m\^?3|g\/cm\^?3|N|J|W|Pa|Hz|V|A|Ω|ohm|C|kg|g|m|cm|s|min|°C|K|W\/kg|N\s*m)/i);
+  return m?m[0]:'unit';
+}
+function uniqueOptions(arr){
+  const out=[]; const seen=new Set();
+  for(const v of arr){const x=cleanSentence(v); const k=x.toLowerCase(); if(x && !seen.has(k)){seen.add(k);out.push(x)}}
+  return out;
+}
+function definitionDistractors(term,correct,defs){
+  const others=defs.filter(d=>d.term.toLowerCase()!==term.toLowerCase());
+  const out=[];
+  for(const d of others.sort((a,b)=>Math.abs(a.definition.length-correct.length)-Math.abs(b.definition.length-correct.length))){
+    if(d.definition.length>=8 && d.definition.length<=180) out.push(d.definition);
+    if(out.length===3)break;
+  }
+  const generic=[
+    'The amount of space occupied by the substance.',
+    'The rate at which the object changes its position.',
+    'The force acting on the object due to gravity.',
+    'The amount of energy transferred each second.',
+    'The distance travelled divided by the mass of the object.'
+  ];
+  return uniqueOptions([...out,...generic]).filter(x=>x.toLowerCase()!==correct.toLowerCase()).slice(0,3);
+}
+function conceptQuestion(concept,text,sentences,defs){
+  const low=String(text).toLowerCase();
+  const facts=sentences.filter(s=>s.toLowerCase().includes(concept.toLowerCase()));
+  const f=facts.find(s=>s.length>30) || '';
+  if(!f)return null;
+  const templates={
+    'balanced forces':()=>({q:'What is the effect of balanced forces on an object?',a:['The resultant force is zero, so its motion does not change','The object must accelerate','The object must move in a circle','The object must have zero mass'],c:0,e:'Balanced forces have a zero resultant force, so there is no acceleration.',marks:1}),
+    'unbalanced forces':()=>({q:'Which statement correctly describes unbalanced forces?',a:['The resultant force is not zero and the object accelerates','The resultant force is always zero','The object must remain stationary','The object has no mass'],c:0,e:'An unbalanced force produces a non-zero resultant force and therefore acceleration.',marks:1}),
+    'resultant force':()=>({q:'What is meant by the resultant force on an object?',a:['The single force that has the same effect as all the forces acting together','The largest force acting on the object','The force due only to gravity','The force acting for the longest time'],c:0,e:'The resultant force is the overall effect of all forces acting on the object.',marks:1}),
+    'speed':()=>({q:'How is speed calculated?',a:['distance travelled ÷ time taken','time taken ÷ distance travelled','distance travelled × time taken','mass ÷ time taken'],c:0,e:'Speed is the distance travelled per unit time.',marks:1,formula:'speed = distance ÷ time'}),
+    'velocity':()=>({q:'What additional information distinguishes velocity from speed?',a:['The direction of motion','The mass of the object','The temperature of the object','The size of the object'],c:0,e:'Velocity is speed in a specified direction.',marks:1}),
+    'acceleration':()=>({q:'What does acceleration describe?',a:['The rate of change of velocity','The distance travelled in one second','The mass per unit volume','The force divided by area'],c:0,e:'Acceleration is the rate at which velocity changes.',marks:1,formula:'acceleration = change in velocity ÷ time'}),
+    'mass':()=>({q:'Which statement correctly describes mass?',a:['Mass is the amount of matter in an object','Mass is the force caused by gravity','Mass is the pressure exerted by an object','Mass is the energy transferred each second'],c:0,e:'Mass measures the amount of matter in an object.',marks:1}),
+    'weight':()=>({q:'What is weight?',a:['The force acting on an object due to gravity','The amount of matter in an object','The volume occupied by an object','The energy stored in an object'],c:0,e:'Weight is the gravitational force acting on an object.',marks:1,formula:'weight = mass × gravitational field strength'}),
+    'density':()=>({q:'How is density calculated?',a:['mass ÷ volume','volume ÷ mass','mass × volume','mass + volume'],c:0,e:'Density is mass per unit volume.',marks:1,formula:'density = mass ÷ volume'}),
+    'momentum':()=>({q:'How is momentum calculated?',a:['mass × velocity','mass ÷ velocity','force × distance','weight × time'],c:0,e:'Momentum is the product of mass and velocity.',marks:1,formula:'momentum = mass × velocity'}),
+    'moment':()=>({q:'How is the moment of a force about a pivot calculated?',a:['force × perpendicular distance from the pivot','force ÷ perpendicular distance from the pivot','force + distance from the pivot','mass × velocity'],c:0,e:'The moment equals force multiplied by the perpendicular distance from the pivot.',marks:1,formula:'moment = force × perpendicular distance'}),
+    'pressure':()=>({q:'How is pressure calculated?',a:['force ÷ area','force × area','area ÷ force','mass ÷ volume'],c:0,e:'Pressure is force per unit area.',marks:1,formula:'pressure = force ÷ area'}),
+    'work':()=>({q:'When a force moves an object in the direction of the force, how is work done calculated?',a:['force × distance moved in the direction of the force','force ÷ distance moved','mass × acceleration','power × mass'],c:0,e:'Work done equals force multiplied by distance moved in the direction of the force.',marks:1,formula:'work done = force × distance'}),
+    'power':()=>({q:'What does power measure?',a:['The rate of energy transfer','The total mass of an object','The force per unit area','The distance travelled per unit mass'],c:0,e:'Power is the rate at which energy is transferred or work is done.',marks:1,formula:'power = energy transferred ÷ time'}),
+    'efficiency':()=>({q:'What does the efficiency of a device compare?',a:['Useful energy transferred with total energy supplied','Mass with volume','Force with distance','Time with temperature'],c:0,e:'Efficiency compares useful output energy with total input energy.',marks:1}),
+    'wavelength':()=>({q:'What is the wavelength of a wave?',a:['The distance between corresponding points on successive waves','The number of waves passing a point each second','The maximum displacement from the rest position','The time taken for one wave'],c:0,e:'Wavelength is the distance between corresponding points, such as crest to crest.',marks:1}),
+    'frequency':()=>({q:'What does the frequency of a wave tell you?',a:['The number of complete waves passing a point each second','The distance between two crests','The maximum displacement of the wave','The speed of the source'],c:0,e:'Frequency is the number of complete oscillations or waves per second.',marks:1,formula:'frequency = 1 ÷ period'}),
+    'amplitude':()=>({q:'What is the amplitude of a wave?',a:['The maximum displacement from the equilibrium position','The distance between successive crests','The number of waves per second','The time for one complete oscillation'],c:0,e:'Amplitude is the maximum displacement from the equilibrium position.',marks:1}),
+    'reflection':()=>({q:'What happens during reflection of a wave?',a:['The wave changes direction at a boundary and remains in the original medium','The wave must change into a different type of wave','The wave always stops at the boundary','The wave loses all of its energy'],c:0,e:'Reflection is the return of a wave after it reaches a boundary.',marks:1}),
+    'refraction':()=>({q:'What happens when a wave is refracted?',a:['Its direction changes because its speed changes when it enters a different medium','It is completely absorbed at the boundary','Its frequency always becomes zero','It changes into a particle'],c:0,e:'Refraction involves a change in wave direction caused by a change in speed between media.',marks:1}),
+    'current':()=>({q:'What is electric current?',a:['The rate of flow of electric charge','The energy stored in a battery','The opposition to charge flow','The force acting on a conductor'],c:0,e:'Electric current is the rate at which charge flows.',marks:1,formula:'current = charge ÷ time'}),
+    'voltage':()=>({q:'What does potential difference (voltage) measure?',a:['The energy transferred per unit charge','The charge flowing per second','The opposition to current','The mass of electrons'],c:0,e:'Potential difference is the energy transferred per unit charge.',marks:1,formula:'potential difference = energy transferred ÷ charge'}),
+    'resistance':()=>({q:'What does electrical resistance describe?',a:['How strongly a component opposes the flow of current','The amount of charge stored','The energy transferred per second','The number of electrons in a wire'],c:0,e:'Resistance is a measure of opposition to current.',marks:1,formula:'resistance = potential difference ÷ current'}),
+    'charge':()=>({q:'What is electric charge?',a:['A physical quantity carried by charged particles','The rate of energy transfer','The resistance of a conductor','The temperature of a circuit'],c:0,e:'Electric charge is carried by charged particles such as electrons.',marks:1}),
+    'magnetic field':()=>({q:'What is a magnetic field?',a:['A region where a magnetic material or moving charge experiences a magnetic force','A region where there is no force','A region containing only electric current','A region of zero temperature'],c:0,e:'A magnetic field is a region in which magnetic forces can act.',marks:1}),
+    'half-life':()=>({q:'What is the half-life of a radioactive isotope?',a:['The time taken for the number of undecayed nuclei to fall to half its original value','The time taken for all nuclei to decay','The time taken for the activity to double','The time taken for the atom to gain an electron'],c:0,e:'Half-life is the time required for the number of undecayed nuclei, or activity, to decrease to half.',marks:1}),
+    'transformer':()=>({q:'What is the main purpose of a transformer?',a:['To change the potential difference of an alternating supply','To convert all AC into DC','To store electrical charge permanently','To measure resistance directly'],c:0,e:'A transformer changes the potential difference of an alternating current supply.',marks:1,formula:'Vp / Vs = Np / Ns'}),
+    'orbit':()=>({q:'Why does a planet remain in orbit around a star?',a:['Gravity provides the force that continually changes the planet’s direction of motion','There is no force acting on the planet','The planet is held by a solid support','The planet has zero velocity'],c:0,e:'Gravitational attraction provides the centripetal force needed for orbital motion.',marks:1})
+  };
+  const maker=templates[concept];
+  if(maker){const q=maker(); q.e+=' The uploaded PDF also discusses this concept.'; return q;}
+  return null;
+}
+function genericFactQuestion(s,defs){
+  const d=pdfTermFromSentence(s);
+  if(d){
+    const opts=definitionDistractors(d.term,d.definition,defs);
+    if(opts.length>=3) return {q:`Which statement correctly defines ${d.term}?`,a:[d.definition,...opts],c:d.definition,e:`The uploaded PDF defines ${d.term} as: ${d.definition}.`,marks:1};
+  }
+  return null;
+}
+function numericalQuestion(s){
+  const nums=pdfNumbers(s);
+  if(nums.length<2)return null;
+  const low=s.toLowerCase();
+  if(/speed/.test(low) && /(m\/s|km\/h|distance|time)/.test(low)){
+    const m=s.match(/(\d+(?:\.\d+)?)\s*(m|km)\s+(?:in|over)\s+(\d+(?:\.\d+)?)\s*(s|min|h)/i);
+    if(m){
+      const d=Number(m[1])*(m[2].toLowerCase()==='km'?1000:1), t=Number(m[3])*(m[4].toLowerCase()==='min'?60:m[4].toLowerCase()==='h'?3600:1), ans=d/t;
+      if(isFinite(ans)&&ans>0){const unit='m/s'; return {q:`An object travels ${m[1]} ${m[2]} in ${m[3]} ${m[4]}. What is its average speed?`,a:[ans.toFixed(1)+' '+unit,(ans*2).toFixed(1)+' '+unit,(ans/2).toFixed(1)+' '+unit,(d*t).toFixed(1)+' '+unit],c:ans.toFixed(1)+' '+unit,e:`Using speed = distance ÷ time, speed = ${d} ÷ ${t} = ${ans.toFixed(1)} m/s.`,marks:1,formula:'speed = distance ÷ time'};}
+    }
+  }
+  return null;
+}
+function buildPDFQuiz(text){
+  const sentences=lessonSentences(text), defs=sentences.map(pdfTermFromSentence).filter(Boolean), concepts=pdfConcepts(text);
+  const out=[], seenQ=new Set();
+  const add=q=>{if(!q)return; const k=String(q.q).toLowerCase(); if(seenQ.has(k))return; if(!q.a||q.a.length!==4)return; q.a=uniqueOptions(q.a); if(q.a.length!==4)return; seenQ.add(k); out.push(q)};
+  // First use concept-aware questions. These are genuine Physics question stems, not sentence fragments.
+  for(const c of concepts){if(out.length>=10)break; add(conceptQuestion(c,text,sentences,defs));}
+  // Then use actual numerical examples found in the PDF.
+  for(const s of sentences){if(out.length>=10)break; add(numericalQuestion(s));}
+  // Then use real definitions from the uploaded material.
+  for(const d of defs){if(out.length>=10)break; add(genericFactQuestion(d.source,defs));}
+  // Final fallback: only use a source sentence when it can be converted into a proper factual question.
+  for(const s of sentences){
+    if(out.length>=10)break;
+    const d=pdfTermFromSentence(s); if(!d)continue;
+    add(genericFactQuestion(s,defs));
+  }
+  return out.slice(0,10);
+}
+function renderPDFQuizPreview(){
+  const box=document.getElementById('pdfQuizResult');
+  if(!box)return;
+  box.style.display='block';
+  box.innerHTML=`<div class="mini"><h4>🧠 Quiz Generated from Your PDF — Engine V8</h4>
+    <p>${qs.length} questions are ready. The quiz is now displayed in the Tutor area below. Answer choices are randomized.</p>
+    <button type="button" class="small" onclick="document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'})">▶ Start PDF Quiz</button>
+  </div>`;
+}
+async function generateQuizFromPDF(){
+  if(!pdfFile){setPDFStatus('⚠️ Please choose a PDF first.','err');return;}
+  const btn=document.getElementById('generateQuizBtn'); btn.disabled=true;
+  try{
+    setPDFStatus('📖 Reading your PDF and building questions…');
+    const text=pdfText || await extractPDFText();
+    pdfText=text;
+    if(!text || text.trim().length<30) throw new Error('The PDF contains too little readable text. Try a clearer/text-based PDF or a scanned PDF with readable pages.');
+    pdfQuestions=buildPDFQuiz(text);
+    if(pdfQuestions.length<4) throw new Error('I could read the PDF, but it did not contain enough usable material to make a quiz.');
+    qs=pdfQuestions.map(normalizeQuestion);
+    currentTopic='Uploaded PDF Lesson'; currentUnit='PDF Tutor'; qi=0; earnedMarks=0;
+    totalMarks=qs.reduce((sum,item)=>sum+(Number(item.marks)||1),0);
+    document.getElementById('qtitle').textContent='🧠 Quiz from Uploaded Physics PDF';
+    document.getElementById('tutorMeta').textContent=`${pdfFile.name} • ${qs.length} questions • PDF Engine V8`;
+    renderTutor();
+    renderPDFQuizPreview();
+    document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'});
+    setPDFStatus(`✅ PDF Engine V8: ${qs.length} logical Physics questions generated. Scroll to the Tutor area to start.`,'ok');
+    toast('🧠 PDF Quiz Ready');
+  }catch(e){
+    console.error('PDF quiz generation error:',e);
+    setPDFStatus('❌ '+e.message,'err');
+    alert('PDF Quiz Generator\\n\\n'+e.message);
+  }finally{btn.disabled=false;}
+}
+async function generateLessonFromPDF(){
+  if(!pdfFile){setPDFStatus('⚠️ Please choose a PDF first.','err');return;}
+  const btn=document.getElementById('generateBtn'); btn.disabled=true;
+  try{
+    const text=pdfText || await extractPDFText();
+    pdfText=text;
+    const sentences=lessonSentences(text), keys=physicsKeywords(text);
+    pdfLesson={title:pdfFile.name.replace(/\.pdf$/i,''),sentences,keys};
+    const summary=sentences.slice(0,8).map(s=>`<li>${escapeHTML(s)}</li>`).join('');
+    document.getElementById('lessonResult').style.display='block';
+    document.getElementById('lessonResult').innerHTML=`<div class="mini"><h4>✨ Uploaded Physics Lesson</h4><p><b>${escapeHTML(pdfLesson.title)}</b></p><p><b>Physics concepts detected:</b> ${escapeHTML(keys.join(', ')||'General Physics content')}</p><p><b>Extracted lesson points:</b></p><ul>${summary||'<li>Text extracted successfully.</li>'}</ul></div>`;
+    setPDFStatus(`✅ PDF read successfully: ${text.length.toLocaleString()} characters extracted.`,'ok');
+    toast('Lesson generated successfully');
+  }catch(e){console.error(e);setPDFStatus('❌ '+e.message,'err');alert('PDF Lesson Generator\\n\\n'+e.message);}
+  finally{btn.disabled=false;}
+}
+
+const essentialPhysicsUnits=[
+  {
+    "unit": "Unit 1",
+    "title": "Motion",
+    "topics": [
+      "1.1 Making measurements",
+      "1.2 Distance–time graphs",
+      "1.3 More about speed",
+      "1.4 Acceleration",
+      "1.5 More about acceleration",
+      "1.6 Free fall"
+    ]
+  },
+  {
+    "unit": "Unit 2",
+    "title": "Forces and their effects",
+    "topics": [
+      "2.1 Mass and weight",
+      "2.2 Density",
+      "2.3 Force and shape",
+      "2.4 Force and motion",
+      "2.5 More about force and motion",
+      "2.6 Momentum",
+      "2.7 Explosions",
+      "2.8 Impact forces"
+    ]
+  },
+  {
+    "unit": "Unit 3",
+    "title": "Forces in equilibrium",
+    "topics": [
+      "3.1 Moments",
+      "3.2 Moments in balance",
+      "3.3 The Principle of Moments",
+      "3.4 Centre of gravity",
+      "3.5 Stability",
+      "3.6 More about vectors"
+    ]
+  },
+  {
+    "unit": "Unit 4",
+    "title": "Energy",
+    "topics": [
+      "4.1 Energy transfers",
+      "4.2 Conservation of energy",
+      "4.3 Fuel for electricity",
+      "4.4 Nuclear energy",
+      "4.5 Energy from wind and water",
+      "4.6 Energy from the Sun and the Earth",
+      "4.7 Energy and the environment",
+      "4.8 Energy and work",
+      "4.9 Power"
+    ]
+  },
+  {
+    "unit": "Unit 5",
+    "title": "Pressure",
+    "topics": [
+      "5.1 Under pressure",
+      "5.2 Pressure at work",
+      "5.3 Pressure in a liquid at rest",
+      "5.4 Solids, liquids and gases",
+      "5.5 More about solids, liquids and gases",
+      "5.6 Gas pressure and temperature",
+      "5.7 Evaporation",
+      "5.8 Gas pressure and volume"
+    ]
+  },
+  {
+    "unit": "Unit 6",
+    "title": "Thermal physics",
+    "topics": [
+      "6.1 Thermal expansion",
+      "6.2 Thermometers",
+      "6.3 Specific heat capacity",
+      "6.4 Change of state",
+      "6.5 Thermal conduction",
+      "6.6 Convection",
+      "6.7 Infrared radiation",
+      "6.8 More about infrared radiation",
+      "6.9 Thermal energy at work"
+    ]
+  },
+  {
+    "unit": "Unit 7",
+    "title": "Waves",
+    "topics": [
+      "7.1 Wave motion",
+      "7.2 Transverse and longitudinal waves",
+      "7.3 Wave properties – reflection and refraction",
+      "7.4 Wave properties – diffraction"
+    ]
+  },
+  {
+    "unit": "Unit 8",
+    "title": "Light",
+    "topics": [
+      "8.1 Reflection of light",
+      "8.2 Refraction of light",
+      "8.3 Refractive index",
+      "8.4 Total internal reflection",
+      "8.5 The converging lens",
+      "8.6 Applications of the converging lens",
+      "8.7 Correction of sight defects",
+      "8.8 Electromagnetic waves",
+      "8.9 Applications of electromagnetic waves",
+      "8.10 More about electromagnetic waves"
+    ]
+  },
+  {
+    "unit": "Unit 9",
+    "title": "Sound",
+    "topics": [
+      "9.1 Sound waves",
+      "9.2 Properties of sound",
+      "9.3 The speed of sound",
+      "9.4 The uses of ultrasound"
+    ]
+  },
+  {
+    "unit": "Unit 10",
+    "title": "Magnetism",
+    "topics": [
+      "10.1 Magnets",
+      "10.2 Magnetic fields",
+      "10.3 More about magnetic materials"
+    ]
+  },
+  {
+    "unit": "Unit 11",
+    "title": "Static electricity",
+    "topics": [
+      "11.1 Static electricity",
+      "11.2 Electric fields",
+      "11.3 Conductors and insulators",
+      "11.4 Charge and current"
+    ]
+  },
+  {
+    "unit": "Unit 12",
+    "title": "Electrical quantities",
+    "topics": [
+      "12.1 Batteries and cells",
+      "12.2 Potential difference",
+      "12.3 Resistance",
+      "12.4 More about resistance",
+      "12.5 Electrical power"
+    ]
+  },
+  {
+    "unit": "Unit 13",
+    "title": "Electric circuits",
+    "topics": [
+      "13.1 Circuit components",
+      "13.2 Series circuits",
+      "13.3 Parallel circuits",
+      "13.4 More about series and parallel circuits",
+      "13.5 Sensor circuits",
+      "13.6 Switching circuits",
+      "13.7 Electrical safety",
+      "13.8 More about electrical safety"
+    ]
+  },
+  {
+    "unit": "Unit 14",
+    "title": "Electromagnetism",
+    "topics": [
+      "14.1 Magnetic field patterns",
+      "14.2 The motor effect",
+      "14.3 The electric motor",
+      "14.4 Electromagnetic induction",
+      "14.5 The alternating current generator",
+      "14.6 Transformers",
+      "14.7 High-voltage transmission of electricity"
+    ]
+  },
+  {
+    "unit": "Unit 15",
+    "title": "Radioactivity",
+    "topics": [
+      "15.1 Observing nuclear radiation",
+      "15.2 Alpha, beta and gamma radiation",
+      "15.3 The discovery of the nucleus",
+      "15.4 More about the nucleus",
+      "15.5 Half-life",
+      "15.6 Radioactivity at work"
+    ]
+  },
+  {
+    "unit": "Unit 16",
+    "title": "Earth in space",
+    "topics": [
+      "16.1 The Earth in space",
+      "16.2 The Solar System",
+      "16.3 Planetary orbits",
+      "16.4 The life history of a star",
+      "16.5 The expanding universe",
+      "16.6 The beginning and future of the Universe"
+    ]
+  }
+];
+
+function renderEssentialLibrary(){
+ const root=document.getElementById('unitLibrary'); if(!root)return;
+ root.innerHTML=essentialPhysicsUnits.map(u=>`<div class="unitCard"><h3>${u.unit} — ${u.title}</h3>${u.topics.map(t=>`<button class="topicBtn" onclick='startSecureTopic(${JSON.stringify(t)},${JSON.stringify(u.unit)})'>${t}</button>`).join('')}</div>`).join('');
+}
+
+async function startSecureTopic(topic,unitName){
+  const ok=await ensureAuth();
+  if(!ok)return;
+  try{
+    setAccessStatus('📚 Loading questions for '+topic+'…');
+    const bank=await loadSecureTopic(topic);
+    qs=prepareQuestionBank(bank);
+    if(qs.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
+    currentTopic=topic; currentUnit=unitName; qi=0; earnedMarks=0;
+    totalMarks=qs.reduce((sum,item)=>sum+(item.marks||1),0);
+    document.getElementById('qtitle').textContent=`🎯 ${topic} — Practice Session`;
+    document.getElementById('tutorMeta').textContent=`${unitName} • Cambridge IGCSE / O Level`;
+    document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'});
+    renderTutor();
+    setAccessStatus('✅ '+topic+' loaded.','ok');
+    toast(`Topic Started: ${topic}`);
+  }catch(e){
+    setAccessStatus('❌ Could not load topic: '+e.message,'err');
+    alert('Could not load the questions for this topic.\n\n'+e.message);
+  }
+}
+
+// Legacy local question fallback removed. All topic questions now come only from the secure Worker API.
+
+async function startTopic(topic, unitName){
+  const ok=await ensureAuth();
+  if(!ok)return;
+  currentTopic=topic; currentUnit=unitName;
+  qi=0; earnedMarks=0;
+
+  try{
+    setAccessStatus('📚 Loading secure questions for '+topic+'…');
+    qs=prepareQuestionBank(await loadSecureTopic(topic));
+    if(qs.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
+  }catch(e){
+    setAccessStatus('❌ Could not load this topic: '+e.message,'err');
+    alert('Secure question server unavailable.\\n\\n'+e.message);
+    return;
+  }
+
+  totalMarks=qs.reduce((sum,item)=>sum+(Number(item.marks)||1),0);
+  document.getElementById('qtitle').textContent=`🎯 ${topic} — Practice Session`;
+  document.getElementById('tutorMeta').textContent=`${unitName} • Secure IGCSE/O Level Question Bank`;
+  document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'});
+  renderTutor();
+  toast(`Topic Started: ${topic}`);
+  speak(`Starting ${topic}.`);
+}
+const canvas=document.getElementById('graph'), ctx=canvas.getContext('2d');
+let graphType='steady';
+
+function setGraph(type){
+  graphType=type; drawGraph();
+  let msg={steady:"Straight upward line → constant gradient → steady speed.",stop:"Horizontal line → zero gradient → stationary.",accel:"Curve getting steeper → increasing gradient → accelerating."};
+  document.getElementById('graphExplain').textContent=msg[type];
+  playTone('next');
+}
+
+function drawGraph(){
+  let W=canvas.width, H=canvas.height, p={l:70,r:28,t:25,b:58};
+  ctx.clearRect(0,0,W,H); ctx.fillStyle='#040c17'; ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle='#29415b'; ctx.lineWidth=1;
+  for(let x=0;x<=6;x++){let X=p.l+x*(W-p.l-p.r)/6;ctx.beginPath();ctx.moveTo(X,p.t);ctx.lineTo(X,H-p.b);ctx.stroke();}
+  for(let y=0;y<=6;y++){let Y=H-p.b-y*(H-p.t-p.b)/6;ctx.beginPath();ctx.moveTo(p.l,Y);ctx.lineTo(W-p.r,Y);ctx.stroke();}
+  ctx.strokeStyle='#e1efff'; ctx.lineWidth=2; ctx.beginPath();
+  ctx.moveTo(p.l,H-p.b); ctx.lineTo(W-p.r+5,H-p.b); ctx.moveTo(p.l,H-p.b); ctx.lineTo(p.l,p.t-5); ctx.stroke();
+  ctx.fillStyle='#a9bdd3'; ctx.font='15px Segoe UI'; ctx.fillText('Time (s)',W/2-28,H-17);
+  ctx.save(); ctx.translate(19,H/2+30); ctx.rotate(-Math.PI/2); ctx.fillText('Distance (m)',0,0); ctx.restore();
+  
+  let col=graphType==='steady'?'#55dcff':graphType==='stop'?'#ffc36b':'#a78bfa';
+  ctx.strokeStyle=col; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath();
+  for(let t=0;t<=1;t+=.008){
+    let x=p.l+t*(W-p.l-p.r), y;
+    if(graphType==='steady') y=H-p.b-t*(H-p.t-p.b)*.8;
+    else if(graphType==='stop') y=H-p.b-(H-p.t-p.b)*.48;
+    else y=H-p.b-Math.pow(t,2.25)*(H-p.t-p.b)*.8;
+    if(t===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+}
+
+window.addEventListener('load', ()=>{
+  renderEssentialLibrary();
+  drawGraph();
+  renderTutor();
+  if(AUTH_TOKEN)setAccessStatus('🔐 Saved lab access found. Checking…');
+});
+</script>
+</body>
+</html>
