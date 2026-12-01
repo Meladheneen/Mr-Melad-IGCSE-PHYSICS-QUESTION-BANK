@@ -117,7 +117,7 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 </div>
 
 <div class="panel section" id="pdfPanel">
-<h3>📄 Upload a PDF → Generate a Physics Lesson <span style="font-size:12px;opacity:.8">[Question Bank V11 • PDF Engine V8]</span></h3>
+<h3>📄 Upload a PDF → Generate a Physics Lesson <span style="font-size:12px;opacity:.8">[Question Bank V11 • PDF Engine V9]</span></h3>
 <p class="sub">Upload a Physics worksheet or lesson. The Lab extracts readable text, uses OCR for scanned pages when needed, creates a lesson summary, and builds an evidence-based quiz from the uploaded content.</p>
 <div class="uploadZone">
   <label for="pdfInput"><button type="button" onclick="document.getElementById('pdfInput').click()">📄 Choose Physics PDF</button></label>
@@ -464,9 +464,9 @@ async function extractPDFText(){
     const content=await page.getTextContent();
     const pageText=content.items.map(i=>i.str||'').join(' ').replace(/\s+/g,' ').trim();
     text += (pageText?'\n'+pageText:'');
-    if(pageText.length<35 && window.Tesseract){
+    if(pageText.length<80 && window.Tesseract){
       try{
-        const viewport=page.getViewport({scale:1.35});
+        const viewport=page.getViewport({scale:2.5});
         const canvas=document.createElement('canvas'); canvas.width=Math.ceil(viewport.width); canvas.height=Math.ceil(viewport.height);
         await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
         setPDFStatus(`🔎 OCR reading scanned page ${n}…`);
@@ -491,19 +491,23 @@ function lessonSentences(text){
     .filter(s=>!/^\d+$/.test(s)).slice(0,220);
 }
 function pdfTermFromSentence(s){
-  const m=cleanSentence(s).match(/^(.{2,90}?)\s+(?:is|are|means|refers to|can be defined as|is defined as)\s+(.{12,420})$/i);
+  const cs=cleanSentence(s);
+  const m=cs.match(/^(.{2,90}?)\s+(?:is|are|means|refers to|can be defined as|is defined as|can be described as)\s+(.{12,420})$/i)
+    || (function(){const t=cs.match(/^([A-Za-z][A-Za-z()\/, -]{1,58}?)\s*[:\u2013]\s+(.{12,420})$/); if(t && !/\d|figure|table|page|chapter/i.test(t[1])) return t; return null;})();
   if(!m)return null;
   let term=m[1].replace(/^(the|a|an)\s+/i,'').trim();
   term=term.replace(/^(definition of|meaning of)\s+/i,'').trim();
   if(term.length<2 || term.length>75 || /^(when|if|because|this|it|they|there|these|those)\b/i.test(term))return null;
+  if(term.split(/\s+/).length>5 || /\b(which|that|and|or|but|the|a|an|to|of|in)$/i.test(term))return null;
+  if(/answer|question|figure|table|page|chapter|exercise/i.test(term))return null;
   return {term,definition:m[2].replace(/[.;]$/,'').trim(),source:s};
 }
 function pdfConcepts(text){
   const list=[
-    ['balanced forces','balanced forces'],['unbalanced forces','unbalanced forces'],['resultant force','resultant force'],['speed','speed'],['velocity','velocity'],['acceleration','acceleration'],['free fall','free fall'],['mass','mass'],['weight','weight'],['density','density'],['momentum','momentum'],['moment','moment'],['centre of gravity','centre of gravity'],['pressure','pressure'],['work','work'],['power','power'],['energy','energy'],['efficiency','efficiency'],['kinetic energy','kinetic energy'],['gravitational potential energy','gravitational potential energy'],['temperature','temperature'],['thermal conduction','thermal conduction'],['convection','convection'],['thermal radiation','thermal radiation'],['wavelength','wavelength'],['frequency','frequency'],['amplitude','amplitude'],['reflection','reflection'],['refraction','refraction'],['current','electric current'],['voltage','potential difference'],['resistance','resistance'],['charge','electric charge'],['magnetic field','magnetic field'],['electromagnetic induction','electromagnetic induction'],['radioactive decay','radioactive decay'],['half-life','half-life'],['alpha radiation','alpha radiation'],['beta radiation','beta radiation'],['gamma radiation','gamma radiation'],['transformer','transformer'],['fission','nuclear fission'],['fusion','nuclear fusion'],['orbit','orbit']
+    ['balanced forces','balanced forces'],['unbalanced forces','unbalanced forces'],['resultant force','resultant force'],['speed','speed'],['velocity','velocity'],['acceleration','acceleration'],['free fall','free fall'],['mass','mass'],['weight','weight'],['density','density'],['momentum','momentum'],['moment','moment'],['centre of gravity','centre of gravity'],['pressure','pressure'],['work','work'],['power','power'],['energy','energy'],['efficiency','efficiency'],['kinetic energy','kinetic energy'],['gravitational potential energy','gravitational potential energy'],['temperature','temperature'],['thermal conduction','thermal conduction'],['convection','convection'],['thermal radiation','thermal radiation'],['wavelength','wavelength'],['frequency','frequency'],['amplitude','amplitude'],['reflection','reflection'],['refraction','refraction'],['current','electric current'],['voltage','potential difference'],['resistance','resistance'],['charge','electric charge'],['magnetic field','magnetic field'],['electromagnetic induction','electromagnetic induction'],['radioactive decay','radioactive decay'],['half-life','half-life'],['alpha radiation','alpha radiation'],['beta radiation','beta radiation'],['gamma radiation','gamma radiation'],['transformer','transformer'],['fission','nuclear fission'],['fusion','nuclear fusion'],['orbit','orbit'],['sound','sound'],['echo','echo'],['pitch','pitch'],['loudness','loudness'],['longitudinal wave','longitudinal wave'],['transverse wave','transverse wave'],['compression','compression'],['rarefaction','rarefaction'],['ultrasound','ultrasound'],['speed of sound','speed of sound'],['converging lens','converging lens'],['focal length','focal length'],['spectrum','spectrum'],['electromagnetic wave','electromagnetic wave'],['total internal reflection','total internal reflection'],['critical angle','critical angle'],['refractive index','refractive index'],['diffraction','diffraction']
   ];
   const low=String(text||'').toLowerCase();
-  return list.filter(x=>low.includes(x[0])).map(x=>x[1]);
+  return list.filter(x=>new RegExp('\\b'+x[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(low)).map(x=>x[1]);
 }
 function pdfNumbers(s){
   return (String(s).match(/-?\d+(?:\.\d+)?(?:\s*[×x]\s*10\^?[-+]?\d+)?/g)||[]).map(x=>x.trim());
@@ -566,7 +570,25 @@ function conceptQuestion(concept,text,sentences,defs){
     'magnetic field':()=>({q:'What is a magnetic field?',a:['A region where a magnetic material or moving charge experiences a magnetic force','A region where there is no force','A region containing only electric current','A region of zero temperature'],c:0,e:'A magnetic field is a region in which magnetic forces can act.',marks:1}),
     'half-life':()=>({q:'What is the half-life of a radioactive isotope?',a:['The time taken for the number of undecayed nuclei to fall to half its original value','The time taken for all nuclei to decay','The time taken for the activity to double','The time taken for the atom to gain an electron'],c:0,e:'Half-life is the time required for the number of undecayed nuclei, or activity, to decrease to half.',marks:1}),
     'transformer':()=>({q:'What is the main purpose of a transformer?',a:['To change the potential difference of an alternating supply','To convert all AC into DC','To store electrical charge permanently','To measure resistance directly'],c:0,e:'A transformer changes the potential difference of an alternating current supply.',marks:1,formula:'Vp / Vs = Np / Ns'}),
-    'orbit':()=>({q:'Why does a planet remain in orbit around a star?',a:['Gravity provides the force that continually changes the planet’s direction of motion','There is no force acting on the planet','The planet is held by a solid support','The planet has zero velocity'],c:0,e:'Gravitational attraction provides the centripetal force needed for orbital motion.',marks:1})
+    'orbit':()=>({q:'Why does a planet remain in orbit around a star?',a:['Gravity provides the force that continually changes the planet’s direction of motion','There is no force acting on the planet','The planet is held by a solid support','The planet has zero velocity'],c:0,e:'Gravitational attraction provides the centripetal force needed for orbital motion.',marks:1}),
+    'sound':()=>({q:'How is sound produced?',a:['By objects that are vibrating','By objects that are magnetic','By objects that are hot','By light striking a surface'],c:0,e:'Sound is produced by vibrating objects and travels as a longitudinal wave.',marks:1}),
+    'echo':()=>({q:'What is an echo?',a:['A sound heard after reflection from a surface such as a wall','A sound that is completely absorbed','A sound with a very high pitch','A vibration of light waves'],c:0,e:'An echo is a reflected sound heard separately from the original sound.',marks:1}),
+    'pitch':()=>({q:'What does the pitch of a sound depend on?',a:['The frequency of the sound wave','The amplitude of the sound wave','The speed of the sound wave','The colour of the source'],c:0,e:'Pitch depends on frequency: a higher frequency gives a higher pitch.',marks:1}),
+    'loudness':()=>({q:'What does the loudness of a sound depend on?',a:['The amplitude of the sound wave','The frequency of the sound wave','The wavelength only','The temperature of the air'],c:0,e:'Loudness depends on amplitude: a larger amplitude gives a louder sound.',marks:1}),
+    'longitudinal wave':()=>({q:'In a longitudinal wave, how do the particles of the medium oscillate?',a:['Parallel to the direction in which the wave travels','At right angles to the direction the wave travels','In circles around the source','They do not move at all'],c:0,e:'In a longitudinal wave the oscillations are parallel to the direction of energy transfer.',marks:1}),
+    'transverse wave':()=>({q:'In a transverse wave, how do the particles of the medium oscillate?',a:['At right angles to the direction in which the wave travels','Parallel to the direction the wave travels','Forwards and backwards along the wave','They remain fixed'],c:0,e:'In a transverse wave the oscillations are perpendicular to the direction of energy transfer.',marks:1}),
+    'compression':()=>({q:'In a sound wave, what is a compression?',a:['A region where the particles of the medium are closer together than normal','A region where the particles are far apart','A region with no particles at all','The quietest part of the wave'],c:0,e:'A compression is a region of higher pressure where particles are bunched together.',marks:1}),
+    'rarefaction':()=>({q:'In a sound wave, what is a rarefaction?',a:['A region where the particles of the medium are farther apart than normal','A region where the particles are squeezed together','The loudest part of the wave','A region of very high pressure'],c:0,e:'A rarefaction is a region of lower pressure where particles are spread apart.',marks:1}),
+    'ultrasound':()=>({q:'What is ultrasound?',a:['Sound with a frequency above the range of human hearing (above about 20 000 Hz)','Sound that is too quiet to hear','Light with a very high frequency','Any sound louder than 20 Hz'],c:0,e:'Ultrasound is sound with a frequency higher than the upper limit of human hearing.',marks:1}),
+    'speed of sound':()=>({q:'What is the approximate speed of sound in air?',a:['About 330-350 m/s','About 34 m/s','About 3 000 m/s','About 3 x 10^8 m/s'],c:0,e:'Sound travels at roughly 330-350 m/s in air, much slower than light.',marks:1}),
+    'converging lens':()=>({q:'What does a converging (convex) lens do to parallel rays of light?',a:['It brings them together at the principal focus','It makes them spread out','It reflects them all back','It absorbs them'],c:0,e:'A converging lens focuses parallel rays to its principal focus.',marks:1}),
+    'focal length':()=>({q:'What is the focal length of a converging lens?',a:['The distance from the centre of the lens to its principal focus','The thickness of the lens','The distance from the object to the lens','The diameter of the lens'],c:0,e:'The focal length is the distance from the centre of the lens to the principal focus.',marks:1}),
+    'spectrum':()=>({q:'What is the electromagnetic spectrum?',a:['The complete family of electromagnetic waves arranged by frequency and wavelength','Only the colours visible to the eye','The range of sound frequencies','A list of radioactive isotopes'],c:0,e:'The electromagnetic spectrum runs from radio waves through visible light to gamma rays.',marks:1}),
+    'electromagnetic wave':()=>({q:'Which statement about electromagnetic waves is correct?',a:['They all travel at the same speed in a vacuum','They all need a medium to travel through','They can all be heard','They are all visible'],c:0,e:'All electromagnetic waves travel at 3 x 10^8 m/s in a vacuum and need no medium.',marks:1}),
+    'total internal reflection':()=>({q:'When does total internal reflection occur?',a:['When light inside a more optically dense medium meets the boundary at an angle greater than the critical angle','When light enters glass along the normal','Whenever light hits any surface','Only inside a vacuum'],c:0,e:'Beyond the critical angle, all the light is reflected back inside the denser medium.',marks:1}),
+    'critical angle':()=>({q:'What is the critical angle?',a:['The angle of incidence in the denser medium for which the angle of refraction is 90°','The angle at which all light is absorbed','Always 45° for every material','The angle between the ray and the surface'],c:0,e:'At the critical angle the refracted ray travels along the boundary (angle of refraction 90°).',marks:1}),
+    'refractive index':()=>({q:'How is the refractive index of a medium defined?',a:['sin i divided by sin r, for light entering the medium','sin r divided by sin i','The angle of incidence plus the angle of refraction','The speed of light in the medium divided by the speed in air'],c:0,e:'Refractive index n = sin i / sin r = speed of light in air (or vacuum) / speed in the medium.',marks:1,formula:'n = sin i / sin r'}),
+    'diffraction':()=>({q:'What is diffraction?',a:['The spreading of a wave as it passes through a gap or around an edge','The bouncing of a wave off a flat barrier','The change in speed of a wave in a new medium','The splitting of white light into colours by a lens'],c:0,e:'Diffraction is the spreading of waves through gaps or around obstacles, greatest when the gap is similar in size to the wavelength.',marks:1})
   };
   const maker=templates[concept];
   if(maker){const q=maker(); q.e+=' The uploaded PDF also discusses this concept.'; return q;}
@@ -590,6 +612,26 @@ function numericalQuestion(s){
       const d=Number(m[1])*(m[2].toLowerCase()==='km'?1000:1), t=Number(m[3])*(m[4].toLowerCase()==='min'?60:m[4].toLowerCase()==='h'?3600:1), ans=d/t;
       if(isFinite(ans)&&ans>0){const unit='m/s'; return {q:`An object travels ${m[1]} ${m[2]} in ${m[3]} ${m[4]}. What is its average speed?`,a:[ans.toFixed(1)+' '+unit,(ans*2).toFixed(1)+' '+unit,(ans/2).toFixed(1)+' '+unit,(d*t).toFixed(1)+' '+unit],c:ans.toFixed(1)+' '+unit,e:`Using speed = distance ÷ time, speed = ${d} ÷ ${t} = ${ans.toFixed(1)} m/s.`,marks:1,formula:'speed = distance ÷ time'};}
     }
+  }
+  if(/(frequency|wavelength|wave speed|wave travels)/.test(low)){
+    const mf=s.match(/(\d+(?:\.\d+)?)\s*hz/i), mw=s.match(/(\d+(?:\.\d+)?)\s*m(?:\b|\s)/i);
+    if(mf&&mw){const f=Number(mf[1]), w=Number(mw[1]), v=f*w;
+      if(isFinite(v)&&v>0&&/wavelength/.test(low)&&/frequency/.test(low)){return {q:`A wave has a frequency of ${f} Hz and a wavelength of ${w} m. What is its speed?`,a:[v.toFixed(1)+' m/s',(v*2).toFixed(1)+' m/s',(v/2).toFixed(1)+' m/s',(f+w).toFixed(1)+' m/s'],c:v.toFixed(1)+' m/s',e:`Using v = f x wavelength, v = ${f} x ${w} = ${v.toFixed(1)} m/s.`,marks:1,formula:'v = f x wavelength'};}}
+  }
+  if(/density|mass/.test(low)){
+    const mm=s.match(/mass[^\d]{0,20}(\d+(?:\.\d+)?)\s*(g|kg)\b/i), mv=s.match(/volume[^\d]{0,20}(\d+(?:\.\d+)?)\s*(cm3|cm\^?3|m3|m\^?3)\b/i);
+    if(mm&&mv){let m2=Number(mm[1]), v2=Number(mv[1]); const gUnits=mm[2].toLowerCase()==='g' && /cm/i.test(mv[2]);
+      if(gUnits&&v2>0){const rho=m2/v2; if(isFinite(rho)&&rho>0){return {q:`An object has a mass of ${m2} g and a volume of ${v2} cm³. What is its density?`,a:[rho.toFixed(2)+' g/cm³',(rho*2).toFixed(2)+' g/cm³',(rho/2).toFixed(2)+' g/cm³',(m2*v2).toFixed(2)+' g/cm³'],c:rho.toFixed(2)+' g/cm³',e:`Using density = mass ÷ volume, density = ${m2} ÷ ${v2} = ${rho.toFixed(2)} g/cm³.`,marks:1,formula:'density = mass ÷ volume'};}}}
+  }
+  if(/pivot|moment/.test(low)){
+    const mF=s.match(/(\d+(?:\.\d+)?)\s*n\b/i), mD=s.match(/(\d+(?:\.\d+)?)\s*m\b/i);
+    if(mF&&mD){const F=Number(mF[1]), d2=Number(mD[1]), M=F*d2;
+      if(isFinite(M)&&M>0){return {q:`A force of ${F} N acts at a perpendicular distance of ${d2} m from a pivot. What is the moment of the force?`,a:[M.toFixed(1)+' N m',(M*2).toFixed(1)+' N m',(M/2).toFixed(1)+' N m',(F/d2).toFixed(1)+' N m'],c:M.toFixed(1)+' N m',e:`Using moment = force x perpendicular distance, moment = ${F} x ${d2} = ${M.toFixed(1)} N m.`,marks:1,formula:'moment = force x perpendicular distance'};}}
+  }
+  if(/power|energy/.test(low)){
+    const mE=s.match(/(\d+(?:\.\d+)?)\s*j\b/i), mT=s.match(/(\d+(?:\.\d+)?)\s*s\b/i);
+    if(mE&&mT&&/power/.test(low)){const E=Number(mE[1]), t2=Number(mT[1]), P=E/t2;
+      if(isFinite(P)&&P>0&&t2>0){return {q:`A device transfers ${E} J of energy in ${t2} s. What is its power?`,a:[P.toFixed(1)+' W',(P*2).toFixed(1)+' W',(P/2).toFixed(1)+' W',(E*t2).toFixed(1)+' W'],c:P.toFixed(1)+' W',e:`Using power = energy ÷ time, power = ${E} ÷ ${t2} = ${P.toFixed(1)} W.`,marks:1,formula:'power = energy ÷ time'};}}
   }
   return null;
 }
@@ -615,7 +657,7 @@ function renderPDFQuizPreview(){
   const box=document.getElementById('pdfQuizResult');
   if(!box)return;
   box.style.display='block';
-  box.innerHTML=`<div class="mini"><h4>🧠 Quiz Generated from Your PDF — Engine V8</h4>
+  box.innerHTML=`<div class="mini"><h4>🧠 Quiz Generated from Your PDF — Engine V9</h4>
     <p>${qs.length} questions are ready. The quiz is now displayed in the Tutor area below. Answer choices are randomized.</p>
     <button type="button" class="small" onclick="document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'})">▶ Start PDF Quiz</button>
   </div>`;
@@ -629,16 +671,16 @@ async function generateQuizFromPDF(){
     pdfText=text;
     if(!text || text.trim().length<30) throw new Error('The PDF contains too little readable text. Try a clearer/text-based PDF or a scanned PDF with readable pages.');
     pdfQuestions=buildPDFQuiz(text);
-    if(pdfQuestions.length<4) throw new Error('I could read the PDF, but it did not contain enough usable material to make a quiz.');
+    if(pdfQuestions.length<4) throw new Error('I read '+text.length.toLocaleString()+' characters from the PDF, but could build only '+pdfQuestions.length+' questions (need at least 4). The text may not contain enough definition-style sentences or recognised Physics terms. Try Generate Lesson instead, or a text-based chapter PDF.');
     qs=pdfQuestions.map(normalizeQuestion);
     currentTopic='Uploaded PDF Lesson'; currentUnit='PDF Tutor'; qi=0; earnedMarks=0;
     totalMarks=qs.reduce((sum,item)=>sum+(Number(item.marks)||1),0);
     document.getElementById('qtitle').textContent='🧠 Quiz from Uploaded Physics PDF';
-    document.getElementById('tutorMeta').textContent=`${pdfFile.name} • ${qs.length} questions • PDF Engine V8`;
+    document.getElementById('tutorMeta').textContent=`${pdfFile.name} • ${qs.length} questions • PDF Engine V9`;
     renderTutor();
     renderPDFQuizPreview();
     document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'});
-    setPDFStatus(`✅ PDF Engine V8: ${qs.length} logical Physics questions generated. Scroll to the Tutor area to start.`,'ok');
+    setPDFStatus(`✅ PDF Engine V9: ${qs.length} logical Physics questions generated. Scroll to the Tutor area to start.`,'ok');
     toast('🧠 PDF Quiz Ready');
   }catch(e){
     console.error('PDF quiz generation error:',e);
