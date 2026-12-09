@@ -28,6 +28,8 @@ body{background:linear-gradient(135deg,#0f2b5b,#1b4f9c 60%,#2a7de1)}
 .center p{font-size:3.2vh;opacity:.85;margin:0 0 5vh}
 .prog{height:1.2vh;background:rgba(255,255,255,.2);border-radius:1vh;margin-top:1vh}.prog i{display:block;height:100%;background:#ffcc33;border-radius:1vh;transition:width .3s}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+#bg{z-index:0}.slide{z-index:1}.opt,.btn{position:relative}
+.q{min-height:13vh!important;font-size:4.4vh!important;margin:2vh 0!important}.opt{min-height:11vh!important;padding:1.4vh 1.5vw!important;font-size:3.3vh!important}.opts{gap:2vh 2vw!important;flex:0 0 auto!important}.bar{margin-top:1vh!important}.opt b{flex:0 0 6vh!important;height:6vh!important;font-size:3.4vh!important}
 </style></head><body>
 <div class="slide center on" id="s0"><h1>Grade 9 Physics Quiz</h1><h2>Sound</h2><p>Come to the board, pick your answer, and listen for the music!</p><button class="btn" onclick="start()">Start</button></div>
 <div class="slide" id="sq">
@@ -38,7 +40,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
  <div class="msg" id="msg"></div>
 </div>
 <div class="slide center" id="se"><h1>Well done, everyone!</h1><h2 id="sc"></h2><button class="btn" onclick="restart()">Play again</button></div>
-<canvas id="cv"></canvas>
+<canvas id="bg"></canvas><canvas id="cv"></canvas>
 <script>
 const Q=[{"q": "Which statement about how sound is produced is correct?", "o": ["Sound is produced by a vibrating object", "Sound is produced by an object that is perfectly still", "Sound is produced only by moving air", "Sound is produced only by electric currents"], "a": 0}, {"q": "Why can sound not travel through a vacuum?", "o": ["Sound travels too slowly to cross a vacuum", "The particles in a vacuum are too far from each other to move", "There are no particles to vibrate and pass on the energy", "A vacuum absorbs all sound energy"], "a": 2}, {"q": "A sound wave travels through air from left to right. In which direction do the air particles vibrate?", "o": ["They do not vibrate at all", "In circles around the source", "Left and right, parallel to the wave direction", "Up and down, at right angles to the wave direction"], "a": 2}, {"q": "In a sound wave, what is a rarefaction?", "o": ["The maximum displacement of a particle", "The distance between two compressions", "A region where the particles are further apart and the pressure is lower", "A region where the particles are closer together and the pressure is higher"], "a": 2}, {"q": "The distance between the centres of two neighbouring compressions in a sound wave is called the:", "o": ["Wavelength", "Frequency", "Amplitude", "Period"], "a": 0}, {"q": "A drummer hits a drum harder, so the note gets louder but the pitch stays the same. Which change has happened to the sound wave?", "o": ["The amplitude increases, the frequency stays the same", "Both the frequency and the amplitude increase", "The frequency increases, the amplitude stays the same", "The wavelength decreases, the amplitude stays the same"], "a": 0}, {"q": "A guitar string is tightened so that it vibrates faster. What happens to the sound?", "o": ["The speed of sound in air is higher", "The loudness is lower", "The pitch is lower", "The pitch is higher"], "a": 3}, {"q": "What is the normal range of frequencies that a healthy young person can hear?", "o": ["20 000 Hz to 200 000 Hz", "2 Hz to 2000 Hz", "200 Hz to 200 000 Hz", "20 Hz to 20 000 Hz"], "a": 3}, {"q": "A sound wave in air has a frequency of 250 Hz and a wavelength of 1.32 m. What is the speed of the wave?", "o": ["330 m/s", "189 m/s", "1.32 m/s", "3300 m/s"], "a": 0}, {"q": "Sound is travelling through air, water and steel. In which of these does it travel fastest?", "o": ["Water", "It travels at the same speed in all of them", "Air", "Steel"], "a": 3}, {"q": "A girl claps near a tall wall and hears the echo 0.60 s later. The speed of sound in air is 330 m/s. How far away is the wall?", "o": ["396 m", "99 m", "198 m", "550 m"], "a": 1}, {"q": "A sound wave passes from air into water. Which row describes what happens?", "o": ["Frequency stays the same, speed increases, wavelength increases", "Frequency stays the same, speed decreases, wavelength decreases", "Frequency decreases, speed stays the same, wavelength increases", "Frequency increases, speed increases, wavelength stays the same"], "a": 0}, {"q": "Doctors use ultrasound rather than X-rays to scan an unborn baby. What is the main reason?", "o": ["Ultrasound travels faster than X-rays", "Ultrasound passes through bone easily", "Ultrasound gives a much brighter image", "Ultrasound does not damage living cells like X-rays can"], "a": 3}, {"q": "A ship sends an ultrasound pulse down to the sea bed and detects the reflected pulse 0.80 s later. The speed of sound in sea water is 1500 m/s. How deep is the water?", "o": ["2400 m", "1875 m", "600 m", "1200 m"], "a": 2}, {"q": "What is an echo?", "o": ["Sound that travels faster than normal", "Sound that has been reflected from a surface", "Sound that has been absorbed by a surface", "Sound with a very high frequency"], "a": 1}, {"q": "A student stands 85 m from a cliff and shouts. The speed of sound in air is 340 m/s. After how long does she hear the echo?", "o": ["1.0 s", "0.50 s", "0.125 s", "0.25 s"], "a": 1}, {"q": "Why can you usually not hear a separate echo in a small room?", "o": ["The reflected sound returns so quickly that it blends with the original sound", "Sound travels too slowly in a room", "The walls absorb all of the sound", "Sound cannot reflect from walls inside a room"], "a": 0}, {"q": "A man stands between two cliffs and claps. He hears one echo after 2.0 s and a second echo after 3.0 s. The speed of sound is 330 m/s. How far apart are the cliffs?", "o": ["495 m", "1650 m", "825 m", "165 m"], "a": 2}, {"q": "A sound gets quieter but its pitch stays the same. How does its trace on an oscilloscope change?", "o": ["The waves get shorter and closer together", "The waves get taller and closer together", "The waves get wider apart but the same height", "The waves get shorter but the number of waves stays the same"], "a": 3}, {"q": "A sound wave has a frequency of 500 Hz and travels at 340 m/s in air. What is its wavelength?", "o": ["1.47 m", "170 000 m", "0.0015 m", "0.68 m"], "a": 3}];
 const GOOD=["Bravo!","Excellent!","Great job!","Well done!","Brilliant!","Superb!"];
@@ -72,4 +74,30 @@ const cv=$('cv'),c2=cv.getContext('2d');let P=[],run=false;
 function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
 function confetti(){for(let k=0;k<140;k++)P.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*26,vy:-Math.random()*22-4,s:6+Math.random()*8,c:'hsl('+Math.random()*360+',90%,60%)',l:110});if(!run){run=true;requestAnimationFrame(loop)}}
 function loop(){c2.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.6;p.l--;c2.fillStyle=p.c;c2.fillRect(p.x,p.y,p.s,p.s)});P=P.filter(p=>p.l>0);if(P.length)requestAnimationFrame(loop);else{run=false;c2.clearRect(0,0,cv.width,cv.height)}}
+
+
+const S0=()=>H*.64,S1=()=>H*.97;
+
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');
+let W=0,H=0,boost=0,shake=0,T=0,last=performance.now();
+function sz(){W=bg.width=innerWidth;H=bg.height=innerHeight}sz();addEventListener('resize',sz);
+const _g=good,_b=bad;
+good=function(){boost=1;_g()};bad=function(){shake=1;_b()};
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;boost=Math.max(0,boost-dt*.7);shake=Math.max(0,shake-dt*1.5);
+ bx.clearRect(0,0,W,H);if(!document.hidden)THEME(dt);requestAnimationFrame(frame)}
+requestAnimationFrame(t=>{last=t;frame(t)});
+
+const rip=[];let rt=0;
+function THEME(dt){
+ const s0=S0(),sh=S1()-s0,mid=s0+sh*.5,amp=sh*.22*(1+boost*.9),cols=['rgba(120,230,255,.95)','rgba(200,150,255,.9)','rgba(255,160,210,.85)'];
+ for(let L=0;L<3;L++){bx.strokeStyle=cols[L];bx.lineWidth=11;bx.beginPath();
+  for(let x=0;x<=W;x+=6){const y=mid+(L-1)*sh*.18+Math.sin(x/W*Math.PI*(4+L*2)-T*(2.5+L))*amp*(1-L*.2)*(1+shake*Math.sin(T*30)*.4);x?bx.lineTo(x,y):bx.moveTo(x,y)}bx.stroke()}
+ const sx=W*.5,sy=H*1.0;rt+=dt;if(rt>(boost>0?.25:.8)){rt=0;rip.push({r:20,l:1})}
+ rip.forEach(o=>{o.r+=dt*(300+boost*300);o.l-=dt*.45});for(let k=rip.length-1;k>=0;k--)if(rip[k].l<=0)rip.splice(k,1);
+ rip.forEach(o=>{bx.strokeStyle='rgba(255,255,255,'+(o.l*.8)+')';bx.lineWidth=7;bx.beginPath();bx.arc(sx,sy,o.r,-Math.PI,0);bx.stroke()});
+ const s=1+Math.sin(T*14)*.1*(1+boost*2),R=sh*.3;
+ bx.fillStyle='#fff';bx.beginPath();bx.arc(sx,sy,R*s,0,7);bx.fill();bx.fillStyle='#2a7de1';bx.beginPath();bx.arc(sx,sy,R*.55*s,0,7);bx.fill();
+ for(let k=0;k<12;k++){const h=((Math.sin(T*3+k*.9)+Math.sin(T*5.3+k*1.7)+2)/4)*sh*.7*(1+boost*.5)+8;
+  for(const x0 of [W*.17,W*.64]){bx.fillStyle='hsla('+(190+k*10)+',90%,65%,.9)';bx.fillRect(x0+k*W*.017,H*.97-h,W*.012,h)}}
+}
 </script></body></html>
