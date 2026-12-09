@@ -28,6 +28,8 @@ body{background:linear-gradient(135deg,#0f2b5b,#1b4f9c 60%,#2a7de1)}
 .center p{font-size:3.2vh;opacity:.85;margin:0 0 5vh}
 .prog{height:1.2vh;background:rgba(255,255,255,.2);border-radius:1vh;margin-top:1vh}.prog i{display:block;height:100%;background:#ffcc33;border-radius:1vh;transition:width .3s}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+#bg{z-index:0}.slide{z-index:1}.opt,.btn{position:relative}
+.q{min-height:13vh!important;font-size:4.4vh!important;margin:2vh 0!important}.opt{min-height:11vh!important;padding:1.4vh 1.5vw!important;font-size:3.3vh!important}.opts{gap:2vh 2vw!important;flex:0 0 auto!important}.bar{margin-top:1vh!important}.opt b{flex:0 0 6vh!important;height:6vh!important;font-size:3.4vh!important}
 </style></head><body>
 <div class="slide center on" id="s0"><h1>Grade 7 Physics Quiz</h1><h2>Light and Colour (7.7 to 7.9)</h2><p>Come to the board, pick your answer, and listen for the music!</p><button class="btn" onclick="start()">Start</button></div>
 <div class="slide" id="sq">
@@ -38,7 +40,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
  <div class="msg" id="msg"></div>
 </div>
 <div class="slide center" id="se"><h1>Well done, everyone!</h1><h2 id="sc"></h2><button class="btn" onclick="restart()">Play again</button></div>
-<canvas id="cv"></canvas>
+<canvas id="bg"></canvas><canvas id="cv"></canvas>
 <script>
 const Q=[{"q": "Light from the Sun looks white. This is because it is:", "o": ["A mixture of red and blue only", "Only one very bright colour", "A mixture of all the colours of the spectrum", "Light with no colour at all"], "a": 2}, {"q": "What is the name for the spreading of white light into its colours by a prism?", "o": ["Dispersion", "Absorption", "Diffraction", "Reflection"], "a": 0}, {"q": "Which colour of light is refracted the most when white light passes through a glass prism?", "o": ["Green", "Red", "Yellow", "Violet"], "a": 3}, {"q": "Which colour of light is refracted the least when white light passes through a glass prism?", "o": ["Red", "Green", "Violet", "Blue"], "a": 0}, {"q": "Inside the glass of a prism, which colour of light travels fastest and which travels slowest?", "o": ["Green fastest, red slowest", "Red fastest, violet slowest", "Violet fastest, red slowest", "Blue fastest, violet slowest"], "a": 1}, {"q": "Which list gives the colours between violet and red, from the most refracted to the least refracted?", "o": ["Indigo, blue, green, yellow, orange", "Green, blue, indigo, yellow, orange", "Orange, yellow, green, blue, indigo", "Blue, indigo, green, orange, yellow"], "a": 0}, {"q": "Why does white light spread out into a spectrum when it passes through a prism?", "o": ["Its colours travel at different speeds in glass, so they bend by different amounts", "All the colours bend by the same amount but in different directions", "The prism absorbs the white part of the light", "The prism adds colours to the light"], "a": 0}, {"q": "A rainbow forms when sunlight is dispersed by:", "o": ["Rainbow dust", "Clouds", "The Moon", "Raindrops"], "a": 3}, {"q": "What colour is seen when red light and green light are mixed?", "o": ["Magenta", "Yellow", "Cyan", "White"], "a": 1}, {"q": "What colour is seen when red, green and blue light are mixed in equal amounts?", "o": ["White", "Yellow", "Grey", "Black"], "a": 0}, {"q": "What does a colour filter do to white light?", "o": ["It makes the light brighter", "It absorbs some colours and lets the others pass through", "It adds new colours to the light", "It reflects all the colours back"], "a": 1}, {"q": "Green light shines on a red filter. What happens to the light?", "o": ["It is absorbed, so no light passes through", "It passes through as red", "It turns yellow", "It passes through as green"], "a": 0}, {"q": "White light shines through a cyan filter. Which colours of light pass through?", "o": ["Red only", "Red and blue", "Red and green", "Green and blue"], "a": 3}, {"q": "A green leaf looks green in white light because it:", "o": ["Reflects green light and absorbs most of the other colours", "Reflects all the colours equally", "Absorbs green light and reflects the other colours", "Makes its own green light"], "a": 0}, {"q": "A red apple looks red in white light because it:", "o": ["Absorbs red light and reflects the other colours", "Absorbs all colours", "Reflects all colours equally", "Reflects red light and absorbs the other colours"], "a": 3}, {"q": "A red apple is viewed in green light only. What colour does it look?", "o": ["Red", "Green", "Yellow", "Black"], "a": 3}, {"q": "A sheet of white paper is viewed in blue light only. What colour does it look?", "o": ["White", "Cyan", "Blue", "Black"], "a": 2}, {"q": "A yellow banana is viewed in blue light only. What colour does it look?", "o": ["Green", "Yellow", "Blue", "Black"], "a": 3}, {"q": "A blue shirt is viewed in red light only. What colour does it look?", "o": ["Red", "Blue", "Black", "Purple"], "a": 2}, {"q": "Magenta light shines on a green filter. What do you see after the filter?", "o": ["No light (black)", "Red light", "Blue light", "Green light"], "a": 0}];
 const GOOD=["Bravo!","Excellent!","Great job!","Well done!","Brilliant!","Superb!"];
@@ -72,4 +74,37 @@ const cv=$('cv'),c2=cv.getContext('2d');let P=[],run=false;
 function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
 function confetti(){for(let k=0;k<140;k++)P.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*26,vy:-Math.random()*22-4,s:6+Math.random()*8,c:'hsl('+Math.random()*360+',90%,60%)',l:110});if(!run){run=true;requestAnimationFrame(loop)}}
 function loop(){c2.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.6;p.l--;c2.fillStyle=p.c;c2.fillRect(p.x,p.y,p.s,p.s)});P=P.filter(p=>p.l>0);if(P.length)requestAnimationFrame(loop);else{run=false;c2.clearRect(0,0,cv.width,cv.height)}}
+
+
+const S0=()=>H*.64,S1=()=>H*.97;
+
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');
+let W=0,H=0,boost=0,shake=0,T=0,last=performance.now();
+function sz(){W=bg.width=innerWidth;H=bg.height=innerHeight}sz();addEventListener('resize',sz);
+const _g=good,_b=bad;
+good=function(){boost=1;_g()};bad=function(){shake=1;_b()};
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;boost=Math.max(0,boost-dt*.7);shake=Math.max(0,shake-dt*1.5);
+ bx.clearRect(0,0,W,H);if(!document.hidden)THEME(dt);requestAnimationFrame(frame)}
+requestAnimationFrame(t=>{last=t;frame(t)});
+
+const COL=['#ff3b3b','#ff9a1f','#ffe83b','#3bff6a','#2fd4ff','#4a6bff','#b05cff'],NM=['Red','Orange','Yellow','Green','Cyan','Blue','Violet'];
+const ph=[];for(let k=0;k<90;k++)ph.push({r:Math.floor(Math.random()*7),p:Math.random(),s:.12+Math.random()*.15});
+function THEME(dt){
+ const s0=S0(),sh=S1()-s0,py=s0+sh*.58,px=W*.30,ps=sh*.95,fan=.22+.03*Math.sin(T*.8)+boost*.1,ox=px+ps*.45;
+ const gl=bx.createLinearGradient(0,py,px-ps*.4,py);gl.addColorStop(0,'rgba(255,255,255,0)');gl.addColorStop(1,'rgba(255,255,255,'+(.9)+')');
+ bx.fillStyle=gl;bx.fillRect(0,py-9,px-ps*.4,18);
+ bx.fillStyle='#fff';bx.font='700 '+(H*.03)+'px Segoe UI,Arial';bx.fillText('White light',W*.03,py-H*.03);
+ bx.save();bx.globalCompositeOperation='lighter';
+ for(let k=0;k<7;k++){const a=(k-3)*fan*.2-.0;const x2=ox+Math.cos(a)*W*1.2,y2=py+Math.sin(a)*W*1.2;
+  bx.strokeStyle=COL[k];bx.globalAlpha=.7+boost*.3;bx.lineWidth=13+boost*8;bx.beginPath();bx.moveTo(ox,py);bx.lineTo(x2,y2);bx.stroke()}
+ bx.globalAlpha=1;
+ ph.forEach(o=>{o.p+=o.s*dt*(1+boost*3);if(o.p>1)o.p-=1;const a=(o.r-3)*fan*.2,d=o.p*W*.9;
+  bx.fillStyle='#fff';bx.beginPath();bx.arc(ox+Math.cos(a)*d,py+Math.sin(a)*d,6+Math.sin(T*6+o.r)*2,0,7);bx.fill()});
+ bx.restore();
+ bx.font='700 '+(H*.026)+'px Segoe UI,Arial';
+ for(let k=0;k<7;k++){const a=(k-3)*fan*.2,d=(W*.86-ox)/Math.cos(a);bx.fillStyle=COL[k];bx.fillText(NM[k],ox+Math.cos(a)*d-W*.02,py+Math.sin(a)*d-12)}
+ bx.save();bx.translate(px,py);bx.rotate(Math.sin(T*.5)*.03+shake*Math.sin(T*50)*.08);
+ bx.beginPath();bx.moveTo(0,-ps*.55);bx.lineTo(ps*.5,ps*.4);bx.lineTo(-ps*.5,ps*.4);bx.closePath();
+ bx.fillStyle='rgba(200,235,255,.3)';bx.fill();bx.strokeStyle='#fff';bx.lineWidth=6;bx.stroke();bx.restore();
+}
 </script></body></html>
