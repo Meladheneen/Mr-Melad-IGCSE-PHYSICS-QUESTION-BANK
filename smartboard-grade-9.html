@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grade 9 Physics Quiz</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Segoe UI",Arial,sans-serif;color:#fff;overflow:hidden}
+body{background:linear-gradient(135deg,#0f2b5b,#1b4f9c 60%,#2a7de1)}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:3vh 5vw}
+.slide.on{display:flex}
+.top{display:flex;justify-content:space-between;font-size:2.4vh;opacity:.85}
+.q{font-size:5vh;font-weight:700;line-height:1.25;margin:3vh 0;flex:0 0 auto;min-height:20vh;display:flex;align-items:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:2.5vh 2vw;flex:1;align-content:start}
+.opt{display:flex;align-items:center;gap:1.5vw;background:#fff;color:#12305f;border:none;border-radius:2vh;padding:2.5vh 1.5vw;font-size:3.6vh;font-weight:600;text-align:left;cursor:pointer;box-shadow:0 .6vh 0 #0a1d3d;min-height:14vh;font-family:inherit}
+.opt:active{transform:translateY(.4vh)}
+.opt b{flex:0 0 7vh;height:7vh;border-radius:50%;background:#1b4f9c;color:#fff;display:flex;align-items:center;justify-content:center;font-size:4vh}
+.opt.bad{background:#f3c6c6;color:#7a2a2a;opacity:.6;pointer-events:none}
+.opt.good{background:#2ecc71;color:#fff;box-shadow:0 .6vh 0 #1b8f4b}
+.opt.good b{background:#1b8f4b}
+.opt.dis{pointer-events:none}
+.msg{position:absolute;left:0;right:0;top:79%;transform:translateY(-50%) scale(.6);text-align:center;font-size:8vh;font-weight:800;opacity:0;pointer-events:none;text-shadow:0 .5vh 2vh rgba(0,0,0,.45);transition:all .35s}
+.msg.show{opacity:1;transform:translateY(-50%) scale(1)}
+.msg small{display:block;font-size:3vh;font-weight:600;margin-top:.5vh}
+.msg.g{color:#b8ffd0}.msg.w{color:#ffe29a}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:2vh;min-height:8vh}
+.btn{background:#ffcc33;color:#3a2a00;border:none;border-radius:2vh;font-size:3.4vh;font-weight:700;padding:1.6vh 3vw;cursor:pointer;font-family:inherit}
+.btn.ghost{background:rgba(255,255,255,.18);color:#fff;font-size:2.6vh;padding:1.2vh 1.6vw}
+.center{align-items:center;justify-content:center;text-align:center}
+.center h1{font-size:9vh;margin:0 0 2vh}.center h2{font-size:5vh;font-weight:500;margin:0 0 6vh;opacity:.9}
+.center p{font-size:3.2vh;opacity:.85;margin:0 0 5vh}
+.prog{height:1.2vh;background:rgba(255,255,255,.2);border-radius:1vh;margin-top:1vh}.prog i{display:block;height:100%;background:#ffcc33;border-radius:1vh;transition:width .3s}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style></head><body>
+<div class="slide center on" id="s0"><h1>Grade 9 Physics Quiz</h1><h2>Sound</h2><p>Come to the board, pick your answer, and listen for the music!</p><button class="btn" onclick="start()">Start</button></div>
+<div class="slide" id="sq">
+ <div class="top"><span id="cnt"></span><span><button class="btn ghost" onclick="toggleMusic()" id="mbtn">Music: On</button> <button class="btn ghost" onclick="fs()">Full screen</button></span></div>
+ <div class="prog"><i id="pb"></i></div>
+ <div class="q" id="qt"></div><div class="opts" id="ops"></div>
+ <div class="bar"><button class="btn ghost" onclick="go(-1)">&larr; Back</button><button class="btn" id="nx" onclick="go(1)">Next &rarr;</button></div>
+ <div class="msg" id="msg"></div>
+</div>
+<div class="slide center" id="se"><h1>Well done, everyone!</h1><h2 id="sc"></h2><button class="btn" onclick="restart()">Play again</button></div>
+<canvas id="cv"></canvas>
+<script>
+const Q=[{"q": "Which statement about how sound is produced is correct?", "o": ["Sound is produced by a vibrating object", "Sound is produced by an object that is perfectly still", "Sound is produced only by moving air", "Sound is produced only by electric currents"], "a": 0}, {"q": "Why can sound not travel through a vacuum?", "o": ["Sound travels too slowly to cross a vacuum", "The particles in a vacuum are too far from each other to move", "There are no particles to vibrate and pass on the energy", "A vacuum absorbs all sound energy"], "a": 2}, {"q": "A sound wave travels through air from left to right. In which direction do the air particles vibrate?", "o": ["They do not vibrate at all", "In circles around the source", "Left and right, parallel to the wave direction", "Up and down, at right angles to the wave direction"], "a": 2}, {"q": "In a sound wave, what is a rarefaction?", "o": ["The maximum displacement of a particle", "The distance between two compressions", "A region where the particles are further apart and the pressure is lower", "A region where the particles are closer together and the pressure is higher"], "a": 2}, {"q": "The distance between the centres of two neighbouring compressions in a sound wave is called the:", "o": ["Wavelength", "Frequency", "Amplitude", "Period"], "a": 0}, {"q": "A drummer hits a drum harder, so the note gets louder but the pitch stays the same. Which change has happened to the sound wave?", "o": ["The amplitude increases, the frequency stays the same", "Both the frequency and the amplitude increase", "The frequency increases, the amplitude stays the same", "The wavelength decreases, the amplitude stays the same"], "a": 0}, {"q": "A guitar string is tightened so that it vibrates faster. What happens to the sound?", "o": ["The speed of sound in air is higher", "The loudness is lower", "The pitch is lower", "The pitch is higher"], "a": 3}, {"q": "What is the normal range of frequencies that a healthy young person can hear?", "o": ["20 000 Hz to 200 000 Hz", "2 Hz to 2000 Hz", "200 Hz to 200 000 Hz", "20 Hz to 20 000 Hz"], "a": 3}, {"q": "A sound wave in air has a frequency of 250 Hz and a wavelength of 1.32 m. What is the speed of the wave?", "o": ["330 m/s", "189 m/s", "1.32 m/s", "3300 m/s"], "a": 0}, {"q": "Sound is travelling through air, water and steel. In which of these does it travel fastest?", "o": ["Water", "It travels at the same speed in all of them", "Air", "Steel"], "a": 3}, {"q": "A girl claps near a tall wall and hears the echo 0.60 s later. The speed of sound in air is 330 m/s. How far away is the wall?", "o": ["396 m", "99 m", "198 m", "550 m"], "a": 1}, {"q": "A sound wave passes from air into water. Which row describes what happens?", "o": ["Frequency stays the same, speed increases, wavelength increases", "Frequency stays the same, speed decreases, wavelength decreases", "Frequency decreases, speed stays the same, wavelength increases", "Frequency increases, speed increases, wavelength stays the same"], "a": 0}, {"q": "Doctors use ultrasound rather than X-rays to scan an unborn baby. What is the main reason?", "o": ["Ultrasound travels faster than X-rays", "Ultrasound passes through bone easily", "Ultrasound gives a much brighter image", "Ultrasound does not damage living cells like X-rays can"], "a": 3}, {"q": "A ship sends an ultrasound pulse down to the sea bed and detects the reflected pulse 0.80 s later. The speed of sound in sea water is 1500 m/s. How deep is the water?", "o": ["2400 m", "1875 m", "600 m", "1200 m"], "a": 2}, {"q": "What is an echo?", "o": ["Sound that travels faster than normal", "Sound that has been reflected from a surface", "Sound that has been absorbed by a surface", "Sound with a very high frequency"], "a": 1}, {"q": "A student stands 85 m from a cliff and shouts. The speed of sound in air is 340 m/s. After how long does she hear the echo?", "o": ["1.0 s", "0.50 s", "0.125 s", "0.25 s"], "a": 1}, {"q": "Why can you usually not hear a separate echo in a small room?", "o": ["The reflected sound returns so quickly that it blends with the original sound", "Sound travels too slowly in a room", "The walls absorb all of the sound", "Sound cannot reflect from walls inside a room"], "a": 0}, {"q": "A man stands between two cliffs and claps. He hears one echo after 2.0 s and a second echo after 3.0 s. The speed of sound is 330 m/s. How far apart are the cliffs?", "o": ["495 m", "1650 m", "825 m", "165 m"], "a": 2}, {"q": "A sound gets quieter but its pitch stays the same. How does its trace on an oscilloscope change?", "o": ["The waves get shorter and closer together", "The waves get taller and closer together", "The waves get wider apart but the same height", "The waves get shorter but the number of waves stays the same"], "a": 3}, {"q": "A sound wave has a frequency of 500 Hz and travels at 340 m/s in air. What is its wavelength?", "o": ["1.47 m", "170 000 m", "0.0015 m", "0.68 m"], "a": 3}];
+const GOOD=["Bravo!","Excellent!","Great job!","Well done!","Brilliant!","Superb!"];
+const BAD=["Not quite, you can do it!","Good try! Think again.","Almost! Have another go.","Keep going, try again!"];
+let i=0,first=0,tried=false,done=false,music=true,ac=null,mg=null,mt=null;
+const $=id=>document.getElementById(id);
+function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=.05;mg.connect(ac.destination)}if(ac.state==='suspended')ac.resume();return ac}
+function tone(f,t,d,type,v,dest){const a=ctx(),o=a.createOscillator(),g=a.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||a.destination);o.start(t);o.stop(t+d+.05)}
+function good(){const a=ctx(),t=a.currentTime;[523,659,784,1047].forEach((f,k)=>tone(f,t+k*.11,.35,'triangle',.25));confetti()}
+function bad(){const a=ctx(),t=a.currentTime;tone(330,t,.25,'sine',.25);tone(262,t+.2,.35,'sine',.25)}
+const MEL=[262,330,392,330,294,349,440,349,262,330,392,523,494,392,330,392];
+let step=0;
+function music_tick(){if(!music||!ac)return;const t=ac.currentTime;const f=MEL[step%MEL.length];tone(f,t,.4,'sine',.5,mg);if(step%4==0)tone(f/2,t,.9,'triangle',.5,mg);step++}
+function setMusic(){clearInterval(mt);if(music&&ac)mt=setInterval(music_tick,420)}
+function toggleMusic(){music=!music;$('mbtn').textContent='Music: '+(music?'On':'Off');ctx();setMusic()}
+function start(){ctx();setMusic();show('sq');render()}
+function show(id){document.querySelectorAll('.slide').forEach(s=>s.classList.remove('on'));$(id).classList.add('on')}
+function render(){const q=Q[i];tried=false;done=false;$('cnt').textContent='Question '+(i+1)+' of '+Q.length;$('pb').style.width=(i/Q.length*100)+'%';$('qt').textContent=q.a!==undefined?q.q:'';
+ const o=$('ops');o.innerHTML='';q.o.forEach((t,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<b>'+'ABCD'[k]+'</b><span></span>';b.lastChild.textContent=t;b.onclick=()=>pick(k,b);o.appendChild(b)});
+ $('nx').style.visibility='hidden';$('msg').className='msg'}
+function flash(txt,sub,cls){const m=$('msg');m.innerHTML=txt+(sub?'<small>'+sub+'</small>':'');m.className='msg show '+cls;setTimeout(()=>m.className='msg',cls==='g'?1800:1600)}
+function pick(k,b){if(done)return;const q=Q[i];
+ if(k===q.a){done=true;if(!tried)first++;b.classList.add('good');document.querySelectorAll('.opt').forEach(x=>x.classList.add('dis'));good();flash(GOOD[Math.floor(Math.random()*GOOD.length)],'','g');$('nx').style.visibility='visible';$('nx').textContent=i===Q.length-1?'Finish':'Next →'}
+ else{tried=true;b.classList.add('bad');bad();flash(BAD[Math.floor(Math.random()*BAD.length)],'Pick another answer','w')}}
+function go(d){const n=i+d;if(n<0)return;if(n>=Q.length){$('sc').textContent='First-try correct answers: '+first+' of '+Q.length;show('se');confetti();return}i=n;render()}
+function restart(){i=0;first=0;show('sq');render()}
+function fs(){const e=document.documentElement;if(!document.fullscreenElement)e.requestFullscreen&&e.requestFullscreen();else document.exitFullscreen()}
+document.addEventListener('keydown',e=>{if(!$('sq').classList.contains('on'))return;if(e.key==='ArrowRight'&&done)go(1);if(e.key==='ArrowLeft')go(-1)});
+// confetti
+const cv=$('cv'),c2=cv.getContext('2d');let P=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+function confetti(){for(let k=0;k<140;k++)P.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*26,vy:-Math.random()*22-4,s:6+Math.random()*8,c:'hsl('+Math.random()*360+',90%,60%)',l:110});if(!run){run=true;requestAnimationFrame(loop)}}
+function loop(){c2.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.6;p.l--;c2.fillStyle=p.c;c2.fillRect(p.x,p.y,p.s,p.s)});P=P.filter(p=>p.l>0);if(P.length)requestAnimationFrame(loop);else{run=false;c2.clearRect(0,0,cv.width,cv.height)}}
+</script></body></html>
