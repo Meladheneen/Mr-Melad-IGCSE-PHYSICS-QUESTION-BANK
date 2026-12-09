@@ -28,6 +28,8 @@ body{background:linear-gradient(135deg,#0f2b5b,#1b4f9c 60%,#2a7de1)}
 .center p{font-size:3.2vh;opacity:.85;margin:0 0 5vh}
 .prog{height:1.2vh;background:rgba(255,255,255,.2);border-radius:1vh;margin-top:1vh}.prog i{display:block;height:100%;background:#ffcc33;border-radius:1vh;transition:width .3s}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+#bg{z-index:0}.slide{z-index:1}.opt,.btn{position:relative}
+.q{min-height:13vh!important;font-size:4.4vh!important;margin:2vh 0!important}.opt{min-height:11vh!important;padding:1.4vh 1.5vw!important;font-size:3.3vh!important}.opts{gap:2vh 2vw!important;flex:0 0 auto!important}.bar{margin-top:1vh!important}.opt b{flex:0 0 6vh!important;height:6vh!important;font-size:3.4vh!important}
 </style></head><body>
 <div class="slide center on" id="s0"><h1>Grade 8 Physics Quiz</h1><h2>Energy (4.1 to 4.5)</h2><p>Come to the board, pick your answer, and listen for the music!</p><button class="btn" onclick="start()">Start</button></div>
 <div class="slide" id="sq">
@@ -38,7 +40,7 @@ canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
  <div class="msg" id="msg"></div>
 </div>
 <div class="slide center" id="se"><h1>Well done, everyone!</h1><h2 id="sc"></h2><button class="btn" onclick="restart()">Play again</button></div>
-<canvas id="cv"></canvas>
+<canvas id="bg"></canvas><canvas id="cv"></canvas>
 <script>
 const Q=[{"q": "Which energy store does a stretched spring have?", "o": ["Kinetic", "Thermal", "Nuclear", "Elastic potential"], "a": 3}, {"q": "A ball is held high above the ground. Which energy store does it have?", "o": ["Sound", "Elastic potential", "Gravitational potential", "Chemical"], "a": 2}, {"q": "Food and fuels store energy in which energy store?", "o": ["Gravitational potential", "Chemical", "Elastic potential", "Kinetic"], "a": 1}, {"q": "What does the law of conservation of energy say?", "o": ["Energy cannot be created or destroyed, only transferred from one store to another", "Energy can be made from nothing", "Energy always changes into heat and disappears", "Energy is used up when things move"], "a": 0}, {"q": "A ball falls from a shelf. Ignoring air resistance, what happens as it falls?", "o": ["Gravitational potential energy increases and kinetic energy decreases", "Both stay the same", "Gravitational potential energy decreases and kinetic energy increases", "Both increase"], "a": 2}, {"q": "A swinging pendulum has its maximum kinetic energy:", "o": ["Where it stops for a moment", "At the top of the swing", "At the lowest point of the swing", "It has the same kinetic energy everywhere"], "a": 2}, {"q": "In a filament lamp, most of the electrical energy is wasted as:", "o": ["Thermal energy", "Chemical energy", "Sound energy", "Elastic energy"], "a": 0}, {"q": "Which of these is a fossil fuel?", "o": ["Hydrogen", "Sunlight", "Uranium", "Coal"], "a": 3}, {"q": "Which row shows the correct order of energy transfers in a coal-fired power station?", "o": ["Chemical, electrical, kinetic, thermal", "Kinetic, thermal, chemical, electrical", "Thermal, chemical, kinetic, electrical", "Chemical, thermal, kinetic, electrical"], "a": 3}, {"q": "What is the job of the generator in a power station?", "o": ["To store the electrical energy until it is needed", "To boil water to make steam", "To burn the fuel", "To transfer the kinetic energy of the turbine into electrical energy"], "a": 3}, {"q": "Why is burning fossil fuels a problem for the environment?", "o": ["It releases carbon dioxide, which adds to global warming", "It makes the Moon move closer to Earth", "It stops the wind from blowing", "It uses up all the water on Earth"], "a": 0}, {"q": "Why are fossil fuels called non-renewable energy sources?", "o": ["They are too expensive to burn", "They take millions of years to form, so they are used up faster than they are replaced", "They are only found in one country", "They can only be used once a year"], "a": 1}, {"q": "Where does the energy released in a nuclear power station come from?", "o": ["The burning of uranium in air", "The movement of the Moon", "The splitting of the nuclei of uranium atoms", "The evaporation of water"], "a": 2}, {"q": "What is the main disadvantage of nuclear power?", "o": ["It produces radioactive waste that must be stored safely for a very long time", "It cannot produce enough energy to heat water", "It can only work when the wind blows", "It burns large amounts of coal"], "a": 0}, {"q": "Which of these energy sources is renewable?", "o": ["Oil", "Natural gas", "Uranium", "Tidal energy"], "a": 3}, {"q": "In a hydroelectric power station, which energy store of the water behind the dam is transferred to the turbine?", "o": ["Nuclear energy", "Gravitational potential energy", "Thermal energy", "Chemical energy"], "a": 1}, {"q": "What energy transfer takes place in a wind turbine?", "o": ["Kinetic energy of the moving air is transferred to electrical energy", "Electrical energy is transferred to kinetic energy of the air", "Chemical energy of the air is transferred to kinetic energy", "Thermal energy of the air is transferred to chemical energy"], "a": 0}, {"q": "Which of these is a disadvantage of using wind turbines to generate electricity?", "o": ["They release a lot of carbon dioxide", "They cannot produce electricity when there is little or no wind", "They need a large amount of fuel", "They produce radioactive waste"], "a": 1}, {"q": "What is the main cause of the tides that are used to generate tidal power?", "o": ["The gravitational pull of the Moon on the sea", "Strong winds blowing across the sea", "The Sun heating the surface of the sea", "Hot rocks under the sea bed"], "a": 0}, {"q": "Which of these is a renewable way to generate electricity that does NOT depend on the weather?", "o": ["Burning coal", "Wind turbines", "Tidal power", "Solar cells"], "a": 2}];
 const GOOD=["Bravo!","Excellent!","Great job!","Well done!","Brilliant!","Superb!"];
@@ -72,4 +74,43 @@ const cv=$('cv'),c2=cv.getContext('2d');let P=[],run=false;
 function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
 function confetti(){for(let k=0;k<140;k++)P.push({x:innerWidth/2,y:innerHeight/2,vx:(Math.random()-.5)*26,vy:-Math.random()*22-4,s:6+Math.random()*8,c:'hsl('+Math.random()*360+',90%,60%)',l:110});if(!run){run=true;requestAnimationFrame(loop)}}
 function loop(){c2.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.6;p.l--;c2.fillStyle=p.c;c2.fillRect(p.x,p.y,p.s,p.s)});P=P.filter(p=>p.l>0);if(P.length)requestAnimationFrame(loop);else{run=false;c2.clearRect(0,0,cv.width,cv.height)}}
+
+
+const S0=()=>H*.64,S1=()=>H*.97;
+
+const bg=document.getElementById('bg'),bx=bg.getContext('2d');
+let W=0,H=0,boost=0,shake=0,T=0,last=performance.now();
+function sz(){W=bg.width=innerWidth;H=bg.height=innerHeight}sz();addEventListener('resize',sz);
+const _g=good,_b=bad;
+good=function(){boost=1;_g()};bad=function(){shake=1;_b()};
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;boost=Math.max(0,boost-dt*.7);shake=Math.max(0,shake-dt*1.5);
+ bx.clearRect(0,0,W,H);if(!document.hidden)THEME(dt);requestAnimationFrame(frame)}
+requestAnimationFrame(t=>{last=t;frame(t)});
+
+let cx=0.0,sp=0;const sparks=[];
+function trk(x){const s0=S0(),sh=S1()-s0;return s0+sh*.55-Math.cos(x/W*Math.PI*3)*sh*.28}
+function THEME(dt){
+ const s0=S0(),sh=S1()-s0,ymin=s0+sh*.55-sh*.28,ymax=s0+sh*.55+sh*.28;
+ bx.lineWidth=14;bx.strokeStyle='rgba(255,255,255,.85)';bx.beginPath();for(let x=0;x<=W;x+=10){const y=trk(x);x?bx.lineTo(x,y):bx.moveTo(x,y)}bx.stroke();
+ for(let x=0;x<=W;x+=90){const y=trk(x);bx.strokeStyle='rgba(255,255,255,.35)';bx.lineWidth=5;bx.beginPath();bx.moveTo(x,y);bx.lineTo(x,H);bx.stroke()}
+ const y=trk(cx),hh=(ymax-y)/(ymax-ymin),sp0=1-hh; // sp0: 0 at top(PE max), 1 at bottom
+ const pe=hh,ke=1-hh;
+ sp=(160+900*Math.sqrt(Math.max(.03,ke)))*(1+boost*1.5);cx+=sp*dt;if(cx>W+80)cx=-80;
+ const y2=trk(cx),ang=Math.atan2(trk(cx+4)-trk(cx-4),8);
+ bx.save();bx.translate(cx,y2-34);bx.rotate(ang);bx.scale(1.7,1.7);bx.fillStyle='#ffcc33';bx.shadowColor='#ffcc33';bx.shadowBlur=30;bx.fillRect(-38,-18,76,30);
+ bx.fillStyle='#222';bx.shadowBlur=0;bx.beginPath();bx.arc(-22,16,9,0,7);bx.arc(22,16,9,0,7);bx.fill();bx.restore();
+ for(let k=0;k<3+boost*8;k++)sparks.push({x:cx,y:y2-34,vx:-sp*.2*Math.random()-30,vy:(Math.random()-.5)*160-30,l:1});
+ for(const s of sparks){s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=dt*1.6}
+ for(let k=sparks.length-1;k>=0;k--)if(sparks[k].l<=0)sparks.splice(k,1);
+ bx.save();bx.globalCompositeOperation='lighter';sparks.forEach(s=>{bx.fillStyle='rgba(255,200,60,'+s.l+')';bx.beginPath();bx.arc(s.x,s.y,3+s.l*7,0,7);bx.fill()});bx.restore();
+ // energy bars
+ const bw=W*.035,bxx=W*.86,byy=H*.92,bh=sh*.75;
+ bx.font='700 '+(H*.03)+'px Segoe UI,Arial';bx.fillStyle='#fff';bx.fillText('PE',bxx,byy-bh-14);bx.fillText('KE',bxx+bw*1.8,byy-bh-14);
+ bx.fillStyle='rgba(255,255,255,.2)';bx.fillRect(bxx,byy,bw,-bh);bx.fillRect(bxx+bw*1.8,byy,bw,-bh);
+ bx.fillStyle='#4aa3ff';bx.fillRect(bxx,byy,bw,-bh*pe);bx.fillStyle='#ff7a3b';bx.fillRect(bxx+bw*1.8,byy,bw,-bh*ke);
+ bx.save();bx.globalCompositeOperation='lighter';
+ for(let n=0;n<2;n++){if(Math.sin(T*1.3+n*2.1)>.5-boost){let x=W*(n?.93:.03),y=H*.1;bx.strokeStyle='rgba(180,230,255,.9)';bx.lineWidth=5;bx.shadowColor='#8cf';bx.shadowBlur=25;bx.beginPath();bx.moveTo(x,y);
+  for(let k=0;k<9;k++){x+=(Math.sin(T*40+k*n)*40);y+=H*.05;bx.lineTo(x,y)}bx.stroke()}}
+ bx.restore();
+}
 </script></body></html>
