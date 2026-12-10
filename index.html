@@ -267,7 +267,7 @@ function speak(text,cb){
   if(!('speechSynthesis' in window)){if(cb)cb();return}
   try{
     speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(String(text));
+    const u=new SpeechSynthesisUtterance(String(text).replace(/\bMelad\b/gi,"Meelad"));
     u.lang='en-US';u.rate=.9;u.pitch=1.02;
     if(LAB_VOICE)u.voice=LAB_VOICE;
     u.onend=()=>{if(cb)cb()};u.onerror=()=>{if(cb)cb()};
