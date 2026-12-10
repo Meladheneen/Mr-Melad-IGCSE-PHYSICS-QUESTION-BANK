@@ -24,7 +24,8 @@ main{max-width:1180px;margin:auto;padding:36px 20px 80px}.hero{display:grid;grid
 @keyframes pulse{50%{transform:scale(1.08)}}
 @keyframes atomFloat{50%{transform:translateY(-14px) rotateY(12deg)}}@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.1)}}@keyframes orbit1{to{transform:rotateX(68deg) rotateZ(375deg)}}@keyframes orbit2{to{transform:rotateX(68deg) rotateZ(435deg)}}@keyframes orbit3{to{transform:rotateX(68deg) rotateZ(495deg)}}
 .section{margin-top:45px}.section h2{font-size:34px;margin:0 0 7px}.sub{color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:22px}.card{padding:21px;border-radius:20px;border:1px solid #ffffff14;background:linear-gradient(145deg,#ffffff0c,#ffffff03);box-shadow:0 18px 50px #0004}.card .ico{font-size:30px}.card h3{margin:9px 0 6px}.card p{color:var(--muted);line-height:1.5;margin:0}
-.labgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.panel{background:#081526cc;border:1px solid #ffffff15;border-radius:22px;padding:20px;box-shadow:0 20px 60px #0004}.panel h3{margin:0 0 12px;font-size:22px}
+#lab{scroll-margin-top:75px}#lab [hidden]{display:none}
+.labgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:20px}@media(min-width:851px){.labgrid.has-simulator{grid-template-columns:repeat(2,minmax(0,1fr))}}.panel{background:#081526cc;border:1px solid #ffffff15;border-radius:22px;padding:20px;box-shadow:0 20px 60px #0004}.panel h3{margin:0 0 12px;font-size:22px}
 canvas{width:100%;height:315px;background:#040c17;border-radius:15px;display:block}.graph-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .progress{height:8px;background:#ffffff10;border-radius:99px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:.35s}.stats{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:9px 0 15px}.question{font-size:18px;line-height:1.55}.option{display:block;width:100%;text-align:left;margin:9px 0;background:#ffffff08;color:var(--ink);border:1px solid #ffffff16;box-shadow:none}.option.correct{border-color:var(--green);background:#45e0a212}.option.wrong{border-color:var(--red);background:#ff708214}.feedback{min-height:55px;color:var(--muted);line-height:1.5;margin-top:12px}
 .glossary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.term{padding:13px;border:1px solid #ffffff12;background:#ffffff06;border-radius:13px}.term b{color:var(--cyan)}.term span{color:var(--muted);display:block;font-size:13px;margin-top:4px}
@@ -39,7 +40,7 @@ footer{text-align:center;color:#7189a4;padding:35px}
 <style>
 .uploadZone{margin-top:18px;padding:24px;border:1px dashed #55dcff66;border-radius:18px;background:#55dcff08;text-align:center}
 .uploadZone input{display:none}.uploadZone label{display:inline-block;cursor:pointer}.fileName{margin-top:10px;color:var(--muted);font-size:13px}.lessonResult{margin-top:16px;display:none}.lessonResult .mini{padding:15px;border:1px solid #ffffff14;border-radius:15px;background:#ffffff06;margin-top:10px}.mini h4{margin:0 0 6px;color:var(--cyan)}
-.resultBox{display:none;text-align:center;padding:28px;border-radius:22px;background:radial-gradient(circle at top,#17385d,#081526);border:1px solid #55dcff33}.resultScore{font-size:68px;font-weight:900;color:var(--cyan);line-height:1}.medal{font-size:70px;animation:pulse 1.4s infinite}.resultMsg{font-size:24px;font-weight:900;margin:12px}.resultForm{max-width:620px;margin:18px auto 0;text-align:left}.resultForm input{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff20;background:#ffffff08;color:#fff;margin:6px 0 12px;outline:none}.sendStatus{min-height:24px;color:var(--muted);font-size:13px;margin-top:10px}.pdfStatus{min-height:20px;margin-top:10px}.adminBox{margin-top:12px;padding:12px;border-radius:12px;background:#ffffff05;color:var(--muted);font-size:12px}
+.resultBox{display:none;text-align:center;padding:28px;border-radius:22px;background:radial-gradient(circle at top,#17385d,#081526);border:1px solid #55dcff33}.resultScore{font-size:68px;font-weight:900;color:var(--cyan);line-height:1}.medal{font-size:70px;animation:resultPulse 1.4s infinite}@keyframes resultPulse{50%{transform:scale(1.08)}}@media(max-width:600px){.resultBox{padding:20px}.resultBox .resultScore{font-size:46px}.resultBox .medal{font-size:48px}}.resultMsg{font-size:24px;font-weight:900;margin:12px}.practiceNote{margin:16px 0 12px;color:var(--muted);font-size:14px}.copyStatus:not(:empty){color:var(--muted);font-size:13px;margin-top:10px}.pdfStatus{min-height:20px;margin-top:10px}.adminBox{margin-top:12px;padding:12px;border-radius:12px;background:#ffffff05;color:var(--muted);font-size:12px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>window.addEventListener('load',()=>{if(window.pdfjsLib&&pdfjsLib.GlobalWorkerOptions){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}});</script>
@@ -91,14 +92,14 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 
 <section class="section" id="lab">
 <h2>🧪 Physics Learning Mission</h2><p class="sub">Choose from the full Third Edition topic library or upload any Physics lesson to generate a lesson and quiz.</p>
-<div class="cards">
+<div class="cards" data-lesson-extra="1.2" hidden>
 <div class="card"><div class="ico">📈</div><h3>Distance–Time Graph</h3><p>Shows how distance changes as time passes.</p></div>
 <div class="card"><div class="ico">⚡</div><h3>Gradient = Speed</h3><p>The gradient (slope) of a distance–time graph tells us the speed.</p></div>
 <div class="card"><div class="ico">⏸️</div><h3>Horizontal = Stationary</h3><p>A horizontal section means the object is stationary: speed is zero.</p></div>
 </div>
 
-<div class="labgrid">
-<div class="panel">
+<div class="labgrid" id="labGrid">
+<div class="panel" id="motionSimulator" data-lesson-extra="1.2" hidden>
 <h3>🌌 3D Motion Simulator</h3>
 <canvas id="graph" width="760" height="430"></canvas>
 <div class="graph-controls">
@@ -109,11 +110,11 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 <p class="sub" id="graphExplain">Straight upward line → constant gradient → steady speed.</p>
 </div>
 
-<div class="panel">
+<div class="panel" id="tutorPanel">
 <div class="stats"><span id="qnum">Question 1 / 7</span><span id="score">Score: 0</span></div><div class="progress"><div class="bar" id="bar"></div></div>
 <h3 id="qtitle">🎯 Physics Challenge</h3><div id="tutorMeta" class="tutorMeta">Choose a topic to begin. Answers stay hidden until CHECK ANSWER.</div>
 <p class="question" id="question"></p><div id="markMeta" class="tutorMeta"></div><div id="options"></div><div id="selectedAnswer" class="selectedAnswer">Select an answer, then press CHECK ANSWER.</div><button id="checkAnswer" class="small checkBtn" onclick="checkTutorAnswer()" disabled>✓ CHECK ANSWER</button><div id="formulaBox" class="formulaBox"></div><div class="feedback" id="feedback"></div>
-<div class="actions"><button class="small secondary" onclick="readQuestion()">🔊 Read Question</button><button class="small" id="next" onclick="nextQ()" style="display:none">Next →</button></div>
+<div class="actions"><button class="small secondary" id="readQuestion" onclick="readQuestion()">🔊 Read Question</button><button class="small" id="next" onclick="nextQ()" style="display:none">Next →</button></div>
 </div>
 </div>
 
@@ -131,7 +132,7 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 <div id="pdfQuizResult" class="lessonResult" style="display:none"></div>
 </div>
 
-<div class="panel section">
+<div class="panel section" data-lesson-extra="1.2" hidden>
 <h3>📚 Physics Vocabulary — English ↔ Arabic</h3>
 <div class="glossary">
 <div class="term"><b>Distance</b><span>المسافة — length travelled from the starting point</span></div>
@@ -308,7 +309,15 @@ let qs=[
 {q:"If a journey graph has flat sections B and D, what do they show?",a:["The person stopped","The person was moving fastest","The person was accelerating","The person travelled backwards"],c:"The person stopped",e:"Flat sections show that distance stayed constant, so the person stopped.",marks:1},
 {q:"A falling ball's distance–time graph becomes steeper and steeper. What does this show?",a:["Its speed is decreasing","It is stationary","Its speed is increasing","Its distance is zero"],c:"Its speed is increasing",e:"An increasing gradient means increasing speed: the ball is accelerating.",marks:1}
 ];
-let qi=0,selectedOption=-1,answered=false,currentTopic="Distance–Time Graphs",currentUnit="Unit 1";
+let qi=0,selectedOption=-1,answered=false,currentTopic="1.2 Distance–time graphs",currentUnit="Unit 1";
+
+function updateLessonExtras(topic){
+  const lessonId=topic.split(/\s+/,1)[0];
+  document.querySelectorAll("[data-lesson-extra]").forEach(el=>{
+    el.hidden=el.dataset.lessonExtra!==lessonId;
+  });
+  document.getElementById("labGrid").classList.toggle("has-simulator",!document.getElementById("motionSimulator").hidden);
+}
 
 function normalizeQuestion(raw){
   const x={...raw};
@@ -353,7 +362,10 @@ function renderTutor(){
  document.getElementById('bar').style.width=`${(qi/qs.length)*100}%`;
  document.getElementById('question').textContent=x.q||'';
  const mm=document.getElementById('markMeta'); if(mm)mm.textContent=`${x.marks} mark${x.marks>1?'s':''} • Choose your answer, then check it.`;
- document.getElementById('feedback').innerHTML=''; document.getElementById('next').style.display='none';
+ document.getElementById('feedback').innerHTML='';
+ const nextBtn=document.getElementById('next');
+ nextBtn.style.display='none'; nextBtn.onclick=nextQ;
+ for(const id of ['markMeta','selectedAnswer','readQuestion']) document.getElementById(id).hidden=false;
  const opts=document.getElementById('options'); opts.innerHTML='';
  displayedOptions=shuffleArray(x.a.map((text,index)=>({text,index})));
  displayedCorrectIndex=displayedOptions.findIndex(o=>o.text===x.c);
@@ -414,28 +426,27 @@ function showFinalResult(){
   document.getElementById('qtitle').textContent='🏆 Tutor Session Complete!';
   document.getElementById('question').textContent=''; 
   document.getElementById('options').innerHTML='';
-  document.getElementById('feedback').innerHTML=`<div class="resultBox" style="display:block"><div class="medal">${medal}</div><div class="resultScore">${pct}%</div><div class="resultMsg">${grade}</div><div class="sub">You scored <b>${earnedMarks} / ${totalMarks}</b> marks in <b>${currentTopic}</b>.</div>
-  <div class="resultForm"><label>Student Name</label><input id="studentName" placeholder="Enter your name"><label>Student Email</label><input id="studentEmail" type="email" placeholder="Enter your email"><button onclick="sendResult()">📤 SEND MY SCORE</button><button class="secondary" style="margin-left:7px" onclick="copyResult()">📋 Copy Result</button><div class="sendStatus" id="sendStatus"></div></div></div>`;
+  document.getElementById('formulaBox').style.display='none';
+  for(const id of ['markMeta','selectedAnswer','readQuestion']) document.getElementById(id).hidden=true;
+  document.getElementById('feedback').innerHTML=`<div class="resultBox" style="display:block"><div class="medal">${medal}</div><div class="resultScore">${pct}%</div><div class="resultMsg">${grade}</div><div class="sub">You scored <b>${earnedMarks} / ${totalMarks}</b> marks in <b>${escapeHTML(currentTopic)}</b>.</div>
+  <p class="practiceNote">Practice only. Your score is shown on this device and is not sent to your teacher.</p>
+  <button type="button" class="small secondary" onclick="copyResult()">📋 Copy Result</button><div id="copyStatus" class="copyStatus" role="status"></div></div>`;
   speak(`Tutor session complete. You scored ${pct} percent. ${grade}`);
   const nextBtn=document.getElementById('next');
   nextBtn.style.display='inline-block'; nextBtn.textContent='Restart Topic'; 
   nextBtn.onclick=()=>{ if(currentTopic==='Uploaded PDF Lesson' && pdfQuestions.length){qs=pdfQuestions.map(normalizeQuestion);qi=0;earnedMarks=0;totalMarks=qs.reduce((sum,item)=>sum+(item.marks||1),0);renderTutor();}else{startSecureTopic(currentTopic,currentUnit);} };
 }
 
-function sendResult(){
-  const name=document.getElementById('studentName')?.value?.trim();
-  const email=document.getElementById('studentEmail')?.value?.trim();
-  const status=document.getElementById('sendStatus');
-  if(!name||!email){status.textContent='Please enter your name and email.';return;}
-  status.textContent='✅ Result recorded locally.';
-}
-
-function copyResult(){
-  const name=document.getElementById('studentName')?.value||'Student';
+async function copyResult(){
   const pct=Math.round(earnedMarks/totalMarks*100);
-  const text=`Mr. Melad Physics Lab Result\nStudent: ${name}\nTopic: ${currentTopic}\nScore: ${earnedMarks}/${totalMarks} (${pct}%)`;
-  navigator.clipboard?.writeText(text);
-  document.getElementById('sendStatus').textContent='✅ Result copied to clipboard!';
+  const text=`Mr. Melad Physics Lab Practice Result\nTopic: ${currentTopic}\nScore: ${earnedMarks}/${totalMarks} (${pct}%)`;
+  const status=document.getElementById('copyStatus');
+  try{
+    await navigator.clipboard.writeText(text);
+    status.textContent='Result copied to clipboard.';
+  }catch(e){
+    status.textContent='Could not copy. You can still read your score above.';
+  }
 }
 
 function setPDFStatus(msg,kind=''){ const el=document.getElementById('pdfStatus'); if(el){el.textContent=msg;el.style.color=kind==='err'?'var(--red)':kind==='ok'?'var(--green)':'var(--muted)';} }
@@ -676,6 +687,7 @@ async function generateQuizFromPDF(){
     if(pdfQuestions.length<4) throw new Error('I read '+text.length.toLocaleString()+' characters from the PDF, but could build only '+pdfQuestions.length+' questions (need at least 4). The text may not contain enough definition-style sentences or recognised Physics terms. Try Generate Lesson instead, or a text-based chapter PDF.');
     qs=pdfQuestions.map(normalizeQuestion);
     currentTopic='Uploaded PDF Lesson'; currentUnit='PDF Tutor'; qi=0; earnedMarks=0;
+    updateLessonExtras(currentTopic);
     totalMarks=qs.reduce((sum,item)=>sum+(Number(item.marks)||1),0);
     document.getElementById('qtitle').textContent='🧠 Quiz from Uploaded Physics PDF';
     document.getElementById('tutorMeta').textContent=`${pdfFile.name} • ${qs.length} questions • PDF Engine V9`;
@@ -923,6 +935,7 @@ async function startSecureTopic(topic,unitName){
     qs=prepareQuestionBank(bank);
     if(qs.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
     currentTopic=topic; currentUnit=unitName; qi=0; earnedMarks=0;
+    updateLessonExtras(currentTopic);
     totalMarks=qs.reduce((sum,item)=>sum+(item.marks||1),0);
     document.getElementById('qtitle').textContent=`🎯 ${topic} — Practice Session`;
     document.getElementById('tutorMeta').textContent=`${unitName} • Cambridge IGCSE / O Level`;
@@ -957,6 +970,7 @@ async function startTopic(topic, unitName){
   totalMarks=qs.reduce((sum,item)=>sum+(Number(item.marks)||1),0);
   document.getElementById('qtitle').textContent=`🎯 ${topic} — Practice Session`;
   document.getElementById('tutorMeta').textContent=`${unitName} • Secure IGCSE/O Level Question Bank`;
+  updateLessonExtras(currentTopic);
   document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'});
   renderTutor();
   toast(`Topic Started: ${topic}`);
