@@ -1,22 +1,53 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">
 <title>Smartboard Quizzes | Mr. Melad Physics Lab</title>
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:"Segoe UI",Arial,sans-serif;color:#fff;background:linear-gradient(135deg,#071321,#0f2b5b 60%,#1b4f9c);display:flex;flex-direction:column;align-items:center;padding:5vh 5vw}
-h1{font-size:clamp(30px,5vw,56px);margin:0 0 8px;text-align:center}p.s{color:#a9bdd3;font-size:clamp(15px,2vw,22px);margin:0 0 5vh;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;width:100%;max-width:1000px}
-a.card{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:#fff;background:#ffffff12;border:1px solid #55dcff55;border-radius:24px;padding:36px 20px;transition:.2s}
-a.card:hover{transform:translateY(-4px);background:#55dcff22;border-color:#55dcff}
-.ic{font-size:72px}.t{font-size:32px;font-weight:800}.d{color:#a9bdd3;font-size:17px;text-align:center}
-.back{margin-top:5vh;color:#55dcff;text-decoration:none;font-size:16px}
-</style></head><body>
-<h1>Smartboard Quizzes</h1>
-<p class="s">Pick your grade. One question per slide, choose an answer, and listen for the music.</p>
-<div class="grid">
-<a class="card" href="smartboard-grade-7.html"><div class="ic">🌈</div><div class="t">Mr Melad - Grade 7 - 7.7 to 7.9</div><div class="d">Light and Colour<br>7.7 to 7.9 · 20 questions</div></a>
-<a class="card" href="smartboard-grade-8.html"><div class="ic">⚡</div><div class="t">Mr Melad - Grade 8 - 4.1 to 4.5</div><div class="d">Energy<br>4.1 to 4.5 · 20 questions</div></a>
-<a class="card" href="smartboard-grade-8-work-power.html"><div class="ic">🏋️</div><div class="t">Mr Melad - Grade 8 - 4.8 to 4.9</div><div class="d">Work done and Power<br>4.8 to 4.9 · 20 questions</div></a>
-<a class="card" href="smartboard-grade-9.html"><div class="ic">🔊</div><div class="t">Mr Melad - Grade 9 - Chapter 9</div><div class="d">Sound<br>Whole chapter · 20 questions</div></a>
-</div>
-<a class="back" href="./">&larr; Back to Mr. Melad Physics Lab</a>
-</body></html>
+:root{font-family:system-ui,sans-serif;color:#eef6ff;background:#081122;color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center}main{background:#101e33;border:1px solid #2b405a;border-radius:20px;width:min(100%,440px);padding:clamp(20px,6vw,36px)}.brand{color:#75e6ff;font-weight:700;font-size:.86rem;letter-spacing:.04em}h1{font-size:clamp(1.5rem,6vw,2rem);margin:.5em 0}p{line-height:1.5;color:#becde1}label{display:block;font-weight:650;margin-bottom:8px}input,button{width:100%;font:inherit;min-height:48px;border-radius:9px}input{border:1px solid #65819e;background:#07111e;color:#fff;padding:10px 12px}button{margin-top:12px;border:0;background:#75e6ff;color:#031320;font-weight:800;cursor:pointer}button:disabled{opacity:.6;cursor:wait}:focus-visible{outline:3px solid #ffe285;outline-offset:3px}a{color:#75e6ff}#status{min-height:1.5em;font-size:.92rem}[hidden]{display:none}
+</style>
+</head>
+<body><main><div class="brand">MR. MELAD PHYSICS LAB</div><h1>Smartboard Quizzes</h1>
+<p>Use the same license key as the Physics Question Bank. New browsers also need approval from Mr. Melad.</p>
+<button id="unlock" hidden>Request or check approval</button>
+<p id="status" role="status" aria-live="polite">Checking your access…</p><noscript><p>Turn on JavaScript to open the Smartboard Quizzes.</p></noscript>
+<a href="./">Back to Physics Lab</a>
+</main><script src="license-client.js"></script><script>
+(()=>{
+  const protectedSite='https://melad-physics-experiments.independentschoolmelad.workers.dev';
+  const store='milad_lab_token';
+  const page=location.pathname.split('/').pop();
+  const button=document.getElementById('unlock'), status=document.getElementById('status');
+  const say=text=>{status.textContent=text;};
+  async function enter(token){
+    const response=await fetch(protectedSite+'/'+encodeURIComponent(page),{
+      headers:{Authorization:'Bearer '+token},cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)
+    });
+    if(response.status===401) return false;
+    if(!response.ok || response.headers.get('X-Physics-Experiment')!=='licensed-html') throw new Error('unavailable');
+    const html=await response.text();
+    if(!/^<!doctype html>/i.test(html)) throw new Error('unavailable');
+    document.open(); document.write(html); document.close();
+    return true;
+  }
+  let saved='';
+  try {saved=localStorage.getItem(store)||'';} catch {}
+  button.addEventListener('click',async()=>{
+    button.disabled=true;
+    try{
+      const token=await window.MeladAccess.request();
+      if(token&&!await enter(token)) say('Your approval could not be verified. Try again shortly.');
+    }catch {say('The quiz could not load. Try again shortly.');}
+    finally{button.disabled=false;}
+  });
+  (async()=>{
+    if(saved){
+      try {if(await enter(saved)) return;}
+      catch {button.hidden=false;say('The quiz could not load. Reload this page to try your saved access again.');return;}
+      try {if(localStorage.getItem(store)===saved) localStorage.removeItem(store);} catch {}
+      say('Your previous access expired. Request approval to activate this browser again.');
+    } else say('Request approval to continue.');
+    button.hidden=false;
+  })();
+})();
+</script></body></html>
