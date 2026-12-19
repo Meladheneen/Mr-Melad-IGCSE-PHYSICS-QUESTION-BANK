@@ -162,7 +162,7 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
     <button onclick="startIntroFromOverlay()">▶ Start Lab</button>
     <div style="margin-top:16px"><a href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">📥 Looking for the quiz worksheets? Open the Quiz Library ↗</a></div>
     <div style="margin-top:8px"><a href="smartboard.html" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">🎮 Smartboard Quizzes for Grades 7, 8, 9 ↗</a></div>
-    <div style="margin-top:8px"><a href="experiments.html" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">🧪 Experiments (no key needed) ↗</a></div>
+    <div style="margin-top:8px"><a href="experiments.html" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">🧪 Experiments (license and approval required) ↗</a></div>
   </div>
 </div>
 
@@ -170,6 +170,7 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 #accessStatus{margin-top:12px;color:var(--muted);font-size:13px;min-height:20px}
 #accessStatus.ok{color:var(--green)} #accessStatus.err{color:var(--red)}
 </style>
+<script src="license-client.js"></script>
 <script>
 const API_BASE='https://melad.independentschoolmelad.workers.dev';
 let AUTH_TOKEN=localStorage.getItem('milad_lab_token')||'';
@@ -196,29 +197,13 @@ async function activateSecureLab(){
   if(authBusy) return false;
   authBusy=true;
   try{
-    const license=prompt('Enter your Mr. Melad Physics Lab license key:');
-    if(!license || !license.trim()){
-      setAccessStatus('🔑 License key required to enter the Lab.','err');
-      return false;
-    }
-    setAccessStatus('🔐 Activating your Physics Lab…');
-    const data=await api('/activate',{
-      method:'POST',
-      body:JSON.stringify({license:license.trim()})
-    });
-    if(!data.token) throw new Error('The server did not return an access token.');
-    AUTH_TOKEN=data.token;
-    localStorage.setItem('milad_lab_token',AUTH_TOKEN);
-    setAccessStatus('✅ Lab activated successfully.','ok');
-    toast('✅ License activated');
+    const token=await window.MeladAccess.request();
+    if(!token){setAccessStatus('🔑 An approved browser is required to enter the Lab.');return false;}
+    AUTH_TOKEN=token;
+    setAccessStatus('✅ Lab access active.','ok');
     return true;
-  }catch(e){
-    AUTH_TOKEN='';
-    localStorage.removeItem('milad_lab_token');
-    setAccessStatus('❌ Activation failed: '+e.message,'err');
-    alert('Mr. Melad Physics Lab could not be activated.\n\n'+e.message);
-    return false;
-  }finally{authBusy=false;}
+  }catch(e){setAccessStatus('❌ The activation screen is unavailable. Try again shortly.','err');return false;}
+  finally{authBusy=false;}
 }
 
 async function ensureAuth(){
