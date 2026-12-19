@@ -55,6 +55,7 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 @media print{body{display:none!important}}
 </style>
 <meta name="owner" content="Mr. Melad Physics Lab — Copyright © 2026">
+<style>[data-teacher-finder-menu][hidden]{display:none!important}</style>
 <meta name="robots" content="noindex,nofollow">
 </head>
 <body>
@@ -75,6 +76,7 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 <a class="quizlink" href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener">📥 Quiz Library — Word & PDF downloads</a>
 <a class="quizlink" href="smartboard.html" target="_blank" rel="noopener">🎮 Smartboard Quizzes — Grades 7, 8, 9</a>
 <a class="quizlink" href="experiments.html">🧪 Experiments</a>
+<a class="quizlink" id="teacher-past-paper-menu" data-teacher-finder-menu href="experiments.html#past-paper-sources" hidden>Past-paper finder</a>
 </div>
 <div id="accessStatus">🔐 The Lab is protected. Press Enter the Lab and enter your license key.</div>
 <p class="sub" style="margin-top:16px;font-size:13px">Tip: browser voice starts after you press a button. An English voice is chosen automatically when available; you can change it anytime from the voice menu in the Lab audio bar (bottom corner).</p>
@@ -163,6 +165,7 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
     <div style="margin-top:16px"><a href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">📥 Looking for the quiz worksheets? Open the Quiz Library ↗</a></div>
     <div style="margin-top:8px"><a href="smartboard.html" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">🎮 Smartboard Quizzes for Grades 7, 8, 9 ↗</a></div>
     <div style="margin-top:8px"><a href="experiments.html" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">🧪 Experiments (license and approval required) ↗</a></div>
+    <div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-past-paper-welcome" href="experiments.html#past-paper-sources" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:#55dcff;font-size:15px;font-weight:800;text-decoration:none;border:1px solid #55dcff88;border-radius:9px">Past-paper finder</a></div>
   </div>
 </div>
 
@@ -175,6 +178,29 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 const API_BASE='https://melad.independentschoolmelad.workers.dev';
 let AUTH_TOKEN=localStorage.getItem('milad_lab_token')||'';
 let authBusy=false;
+let finderMenuCheck=0;
+async function refreshFinderMenu(token=localStorage.getItem('milad_lab_token')||''){
+  const menus=document.querySelectorAll('[data-teacher-finder-menu]');
+  const show=owner=>menus.forEach(menu=>{menu.hidden=!owner;});
+  const check=++finderMenuCheck;
+  if(!menus.length)return;
+  if(!token){show(false);return;}
+  try{
+    const response=await fetch(API_BASE+'/owner/paper-sources?access=1',{
+      headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',
+      redirect:'error',signal:AbortSignal.timeout(8000)
+    });
+    const owner=response.ok&&(await response.json()).owner===true;
+    if(check===finderMenuCheck){
+      show(owner);
+      const status=document.getElementById('voiceStatus');
+      if(owner&&status&&status.textContent.includes('Saved lab access found.'))status.textContent='Teacher access active on this device.';
+    }
+  }catch{if(check===finderMenuCheck)show(false);}
+}
+window.addEventListener('pageshow',()=>void refreshFinderMenu());
+window.addEventListener('storage',e=>{if(e.key==='milad_lab_token'||e.key===null)void refreshFinderMenu();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshFinderMenu();});
 
 async function api(path, options={}){
   const headers={...(options.headers||{})};
@@ -200,6 +226,7 @@ async function activateSecureLab(){
     const token=await window.MeladAccess.request();
     if(!token){setAccessStatus('🔑 An approved browser is required to enter the Lab.');return false;}
     AUTH_TOKEN=token;
+    void refreshFinderMenu(token);
     setAccessStatus('✅ Lab access active.','ok');
     return true;
   }catch(e){setAccessStatus('❌ The activation screen is unavailable. Try again shortly.','err');return false;}
@@ -215,6 +242,7 @@ async function ensureAuth(){
     }catch(e){
       AUTH_TOKEN='';
       localStorage.removeItem('milad_lab_token');
+      void refreshFinderMenu('');
     }
   }
   return await activateSecureLab();
