@@ -67,12 +67,84 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 @media(max-width:600px){#mistakeReviewActions button{width:100%}}
 </style>
 <meta name="robots" content="noindex,nofollow">
+<style id="lesson-exam-style">
+#lessonLaunch,#timedPractice,#tutorPanel{scroll-margin-top:82px}
+#launchSimulatorSlot[hidden],#examToolbar[hidden],#examPilotActions[hidden],#lessonLaunch[hidden]{display:none!important}
+.lesson-kicker{color:#a8f0d8;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 .55rem}
+#lessonLaunch .launch-title,#timedPractice h3{margin:0 0 .4rem}
+.launch-intro{max-width:65ch;color:#c6dceb;line-height:1.5;margin:.4rem 0 1rem}
+#lessonLaunch .actions,#timedPractice .actions{margin-top:12px}
+#lessonLaunch button,#timedPractice button,#examToolbar button{min-height:44px}
+#launchSimulatorSlot{margin-top:16px}
+#launchSimulatorSlot canvas{width:100%;height:auto;max-height:46vh;object-fit:contain}
+#launchSimulatorSlot #simStandardTitle,#projectionDialog #simStandardTitle,#motionSimulator #leaveProjection[hidden]{display:none!important}
+#launchSimulatorSlot .graph-icon,#projectionDialog .graph-icon{display:none}
+#motionSimulatorHome+ #motionSimulator #simPilotTitle{display:none}
+#tutorPanel[data-exam-active] .option[aria-pressed="true"]{border-color:#6ee6ff;background:#164254;box-shadow:0 0 0 1px #6ee6ff inset}
+#projectionDialog{box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(14px,3vw,36px);background:#071425;color:#eef7ff;border:0;overflow:auto}
+#projectionDialog .panel{max-width:1300px;margin:auto;padding:clamp(12px,2vw,24px);display:grid;align-content:center;justify-items:center;gap:12px}
+#projectionDialog canvas{width:100%;height:auto;max-height:66vh;object-fit:contain}
+#projectionDialog::backdrop{background:#071425}
+#projectMotion{margin:8px 0}
+#timedPractice{margin:16px 0}
+.exam-fields,.exam-navigation{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.exam-fields label{display:grid;gap:6px;color:#c6dceb;font-weight:700;min-width:0}
+.exam-fields label:first-child{flex:1 1 240px}
+.exam-fields select{font:inherit;width:100%;min-height:44px;background:#132638;color:#eef7ff;border:1px solid #577085;border-radius:10px;padding:8px}
+#examTimer{font-variant-numeric:tabular-nums;color:#a8f0d8;font-weight:800}
+#examTimer[data-low="true"]{color:#ffd78b}
+#examToolbar{margin-top:14px}
+.exam-navigation button{flex:1 1 auto}
+.exam-review{margin-top:16px;text-align:left}
+.exam-review summary{font-weight:750;cursor:pointer;padding:10px 0;color:#9beaff}
+.exam-review li{padding:10px 0;border-top:1px solid #436377;overflow-wrap:anywhere}
+.exam-review li p{margin:5px 0;color:#d9e6f0}
+#examFeedbackHeading:focus{outline:none}
+@media(max-width:550px){#lessonLaunch .actions button,.exam-fields>button{width:100%}.exam-fields label:first-child{flex-basis:100%}.exam-fields label{flex:1}.exam-navigation button{min-height:44px}}
+</style>
+<style id="lesson-exam-color-pass">
+/* Scoped to the new lesson and exam experience. */
+#lessonLaunch{border-color:#348276;background:radial-gradient(ellipse at top left,#153b3e 0%,#0b1e30 43%,#0a1828 74%)}
+#lessonLaunch .lesson-kicker{color:#8df0cd}
+#pilotTutor{background:#95ebc9;color:#092b25}
+#pilotExam{background:#352b56;border-color:#846cbe;color:#f1e8ff}
+#projectMotion{background:#123a4f;border-color:#428bab;color:#d2f3ff}
+#launchSimulatorSlot .graph-controls button:nth-child(1),#projectionDialog .graph-controls button:nth-child(1){background:#123747;border-color:#34829c;color:#c8f4ff}
+#launchSimulatorSlot .graph-controls button:nth-child(2),#projectionDialog .graph-controls button:nth-child(2){background:#40301f;border-color:#8c6537;color:#ffe2b3}
+#launchSimulatorSlot .graph-controls button:nth-child(3),#projectionDialog .graph-controls button:nth-child(3){background:#34294f;border-color:#7c5fb4;color:#ebddff}
+#timedPractice{border-color:#6a5799;background:radial-gradient(ellipse at top left,#35264e,#16223b 48%,#101e31 86%)}
+#timedPractice .lesson-kicker{color:#e1c9ff}
+#startTimedExam,#examSubmit{background:#d9c3ff;color:#20123b}
+#tutorPanel[data-exam-active],#tutorPanel:has(#examFeedbackHeading){border-color:#675c96}
+#tutorPanel[data-exam-active] #bar{background:linear-gradient(90deg,#a78bfa,#d7b4ff)}
+#examFeedbackHeading{color:#cdbcff}
+.exam-review summary{color:#e1c9ff}
+</style>
+<style id="homepage-icon-colors">
+
+.home-icon{font-family:'Noto Emoji','Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji','Noto Sans Symbols 2',sans-serif;text-shadow:0 0 .4em var(--icon-halo,currentColor);color:var(--icon-ink,currentColor);font-variant-emoji:text}
+.hero .home-icon,.logo .home-icon,#voiceWelcome a .home-icon,#voiceWelcome button .home-icon{border-radius:.3em;box-shadow:0 0 0 .09em var(--icon-ring,#b8d7f655);background:var(--icon-wash,#82d7ef20)}
+.home-icon-atom{font-family:inherit;font-variant-emoji:normal;text-shadow:none}
+.logo .home-icon-atom{background:none;box-shadow:none}
+.home-icon-access,.home-icon-start{--icon-wash:#ebfcff80;--icon-ring:#17698878;--icon-halo:#ecfcff}
+.home-icon-quiz{--icon-wash:#edba3f2c;--icon-ring:#edba3f70}
+.home-icon-smartboard{--icon-wash:#b28df132;--icon-ring:#b28df17a}
+.home-icon-experiments,.home-icon-sound{--icon-wash:#39d6a42b;--icon-ring:#39d6a470}
+.home-icon-atom{--icon-ink:#9be9ff}
+.home-icon-access{--icon-ink:#102f43}
+.home-icon-voice{--icon-ink:#aee0ff}
+.home-icon-sound{--icon-ink:#97eed6}
+.home-icon-quiz{--icon-ink:#ffe29f}
+.home-icon-smartboard{--icon-ink:#dfc6ff}
+.home-icon-experiments{--icon-ink:#91ebc6}
+.home-icon-start{--icon-ink:#15354a}
+</style>
 </head>
 <body>
 <div class="licenseBox"><strong>© Mr. Melad Physics Lab</strong> — Cambridge Essential Physics Tutor Build.<br>Licensed for authorized educational use only. The question database, tutor logic, interface text, branding and scoring system are protected original work. Do not redistribute, rebrand, resell, edit and publish, or claim authorship without written permission.<div id="tamperWarn" class="tamperWarn">⚠️ This copy failed the integrity check. Please use the original authorized build.</div></div>
 <div class="ownerStamp">© Mr. Melad Physics Lab • Authorized Build</div>
 
-<header><div class="logo">⚛️ <span>Mr. Melad</span> Physics Lab</div><div class="pill">IGCSE & O LEVEL • TUTOR MODE</div></header>
+<header><div class="logo"><span class="home-icon home-icon-atom" aria-hidden="true">⚛️</span> <span>Mr. Melad</span> Physics Lab</div><div class="pill">IGCSE & O LEVEL • TUTOR MODE</div></header>
 <main>
 <section class="hero">
 <div>
@@ -80,12 +152,12 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 <h1>Welcome to <em>Mr. Melad</em> Physics Lab</h1>
 <p class="lead">A visual, interactive Physics Lab where you can <b>see</b> the physics, <b>hear</b> the lesson, and <b>test</b> your understanding. Upload a lesson, explore the Physics, and build a quiz from your own PDF.</p>
 <div class="actions">
-<button onclick="startLab()">🔐 Activate & Enter the Lab</button>
-<button class="secondary" onclick="playIntro()">🔊 Play Voice Introduction</button>
-<button class="secondary" onclick="toggleSound()">🔊 Sound Effects: <span id="soundState">ON</span></button>
-<a class="quizlink" href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener">📥 Quiz Library — Word & PDF downloads</a>
-<a class="quizlink" href="smartboard.html" target="_blank" rel="noopener">🎮 Smartboard Quizzes — Grades 7, 8, 9</a>
-<a class="quizlink" href="experiments.html">🧪 Experiments</a>
+<button onclick="startLab()"><span class="home-icon home-icon-access" aria-hidden="true">🔐</span> Activate & Enter the Lab</button>
+<button class="secondary" onclick="playIntro()"><span class="home-icon home-icon-voice" aria-hidden="true">🔊</span> Play Voice Introduction</button>
+<button class="secondary" onclick="toggleSound()"><span class="home-icon home-icon-sound" aria-hidden="true">🔊</span> Sound Effects: <span id="soundState">ON</span></button>
+<a class="quizlink" href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener"><span class="home-icon home-icon-quiz" aria-hidden="true">📥</span> Quiz Library — Word & PDF downloads</a>
+<a class="quizlink" href="smartboard.html" target="_blank" rel="noopener"><span class="home-icon home-icon-smartboard" aria-hidden="true">🎮</span> Smartboard Quizzes — Grades 7, 8, 9</a>
+<a class="quizlink" href="experiments.html"><span class="home-icon home-icon-experiments" aria-hidden="true">🧪</span> Experiments</a>
 <a class="quizlink" id="teacher-past-paper-menu" data-teacher-finder-menu href="experiments.html#past-paper-sources" hidden>Past-paper finder</a>
 <a class="quizlink" id="teacher-practice-menu" data-teacher-finder-menu href="practice.html" hidden>Practice Hub</a>
 </div>
@@ -101,9 +173,32 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 <section class="section" id="essentialLibrary">
 <h2>📚 Cambridge Essential Physics — Third Edition Topic Library</h2>
 <p class="sub">All 16 units and all 103 topic names from the uploaded contents pages are included below. Select a topic to start a tutor-led IGCSE/O Level practice session.</p>
+<div class="panel" id="timedPractice">
+  <p class="lesson-kicker">Timed practice</p><h3>Exam Mode</h3>
+  <p class="launch-intro">Choose a lesson and a time limit. See your marks and explanations only after you finish. Practice only; nothing is sent to your teacher.</p>
+  <form id="examSetup" class="exam-fields">
+    <label>Lesson<select id="examTopic" required><option value="">Choose a lesson</option></select></label>
+    <label>Time limit<select id="examDuration"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option></select></label>
+    <button type="submit" id="startTimedExam">Start timed quiz</button>
+  </form>
+  <p class="sub" id="examSetupStatus" role="status"></p>
+</div>
 <div id="unitLibrary" class="unitLibrary"></div>
 </section>
 
+<section class="section panel" id="lessonLaunch" aria-labelledby="launchHeading" hidden>
+  <p class="lesson-kicker">Motion • Lesson 1.2</p>
+  <h2 class="launch-title" id="launchHeading" tabindex="-1">Distance–time graphs</h2>
+  <p class="launch-intro">See how the gradient tells you the speed. Try steady speed, stationary and accelerating motion, then practise with the lesson quiz.</p>
+  <div class="actions" id="examPilotActions">
+    <button id="pilotTutor" type="button">Start guided quiz</button>
+    <button id="pilotExam" type="button" class="secondary">Set up Exam Mode</button>
+    <button id="projectMotion" class="secondary" type="button">Project simulator</button>
+  </div>
+  <p class="sub" id="lessonLaunchStatus" role="status"></p>
+  <div id="launchSimulatorSlot" hidden></div>
+  <dialog id="projectionDialog" aria-label="Classroom simulator view"></dialog>
+</section>
 <section class="section" id="lab">
 <h2>🧪 Physics Learning Mission</h2><p class="sub">Choose from the full Third Edition topic library or upload any Physics lesson to generate a lesson and quiz.</p>
 <div class="cards" data-lesson-extra="1.2" hidden>
@@ -113,21 +208,27 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 </div>
 
 <div class="labgrid" id="labGrid">
-<div class="panel" id="motionSimulator" data-lesson-extra="1.2" hidden>
-<h3>🌌 3D Motion Simulator</h3>
+<span id="motionSimulatorHome" hidden></span><div class="panel" id="motionSimulator" data-lesson-extra="1.2" hidden>
+<h3><span id="simStandardTitle">🌌 3D Motion Simulator</span><span id="simPilotTitle">Distance–time simulator</span></h3>
 <canvas id="graph" width="760" height="430"></canvas>
 <div class="graph-controls">
-<button class="small secondary" onclick="setGraph('steady')">⚡ Steady Speed</button>
-<button class="small secondary" onclick="setGraph('stop')">⏸️ Stationary</button>
-<button class="small secondary" onclick="setGraph('accel')">🚀 Accelerating</button>
+<button class="small secondary" onclick="setGraph('steady')"> <span class="graph-icon" aria-hidden="true">⚡</span> Steady Speed</button>
+<button class="small secondary" onclick="setGraph('stop')"> <span class="graph-icon" aria-hidden="true">⏸️</span> Stationary</button>
+<button class="small secondary" onclick="setGraph('accel')"> <span class="graph-icon" aria-hidden="true">🚀</span> Accelerating</button>
 </div>
 <p class="sub" id="graphExplain">Straight upward line → constant gradient → steady speed.</p>
+<button id="leaveProjection" class="small secondary" type="button" hidden>Exit classroom view</button>
 </div>
 
 <div class="panel" id="tutorPanel">
 <div class="stats"><span id="qnum">Question 1 / 7</span><span id="score">Score: 0</span></div><div class="progress"><div class="bar" id="bar"></div></div>
 <h3 id="qtitle">🎯 Physics Challenge</h3><div id="tutorMeta" class="tutorMeta">Choose a topic to begin. Answers stay hidden until CHECK ANSWER.</div>
 <p class="question" id="question"></p><div id="markMeta" class="tutorMeta"></div><div id="options"></div><div id="selectedAnswer" class="selectedAnswer">Select an answer, then press CHECK ANSWER.</div><button id="checkAnswer" class="small checkBtn" onclick="checkTutorAnswer()" disabled>✓ CHECK ANSWER</button><div id="formulaBox" class="formulaBox"></div><div class="feedback" id="feedback"></div>
+<div id="examToolbar" hidden><div class="exam-navigation">
+<button type="button" id="examPrevious" class="small secondary">Previous</button>
+<button type="button" id="examNext" class="small secondary">Next question</button>
+<button type="button" id="examSubmit" class="small">Submit exam</button>
+</div></div>
 <div class="actions"><button class="small secondary" id="readQuestion" onclick="readQuestion()">🔊 Read Question</button><button class="small" id="next" onclick="nextQ()" style="display:none">Next →</button></div>
 </div>
 </div>
@@ -168,14 +269,14 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 
 <div id="voiceWelcome" style="position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(circle,#102b4d,#030711 70%);transition:opacity .7s">
   <div style="text-align:center;padding:30px;max-width:720px">
-    <div style="font-size:58px;animation:pulse 1.8s infinite">⚛️</div>
+    <div style="font-size:58px;animation:pulse 1.8s infinite"><span class="home-icon home-icon-atom" aria-hidden="true">⚛️</span></div>
     <div style="color:#55dcff;font-size:13px;font-weight:900;letter-spacing:3px;margin:12px">MR. MELAD PHYSICS LAB</div>
     <div style="font-size:clamp(36px,7vw,70px);font-weight:900;letter-spacing:-3px">Welcome to<br><span style="color:#55dcff">Mr. Melad Physics Lab</span></div>
     <div id="voiceStatus" style="color:#a9bdd3;margin:18px 0">🔊 Click Start Lab once to enable voice and enter the lab.</div>
-    <button onclick="startIntroFromOverlay()">▶ Start Lab</button>
-    <div style="margin-top:16px"><a href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">📥 Looking for the quiz worksheets? Open the Quiz Library ↗</a></div>
-    <div style="margin-top:8px"><a href="smartboard.html" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">🎮 Smartboard Quizzes for Grades 7, 8, 9 ↗</a></div>
-    <div style="margin-top:8px"><a href="experiments.html" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88">🧪 Experiments (license and approval required) ↗</a></div>
+    <button onclick="startIntroFromOverlay()"><span class="home-icon home-icon-start" aria-hidden="true">▶</span> Start Lab</button>
+    <div style="margin-top:16px"><a href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88"><span class="home-icon home-icon-quiz" aria-hidden="true">📥</span> Looking for the quiz worksheets? Open the Quiz Library ↗</a></div>
+    <div style="margin-top:8px"><a href="smartboard.html" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88"><span class="home-icon home-icon-smartboard" aria-hidden="true">🎮</span> Smartboard Quizzes for Grades 7, 8, 9 ↗</a></div>
+    <div style="margin-top:8px"><a href="experiments.html" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88"><span class="home-icon home-icon-experiments" aria-hidden="true">🧪</span> Experiments (license and approval required) ↗</a></div>
     <div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-past-paper-welcome" href="experiments.html#past-paper-sources" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:#55dcff;font-size:15px;font-weight:800;text-decoration:none;border:1px solid #55dcff88;border-radius:9px">Past-paper finder</a></div>
     <div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-practice-welcome" href="practice.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:#55dcff;font-size:15px;font-weight:800;text-decoration:none;border:1px solid #55dcff88;border-radius:9px">Practice Hub</a></div>
   </div>
@@ -321,7 +422,8 @@ async function startLab(withVoice=false){
   const ok=await ensureAuth();
   if(!ok) return false;
   const lab=document.getElementById('lab');
-  if(lab)lab.scrollIntoView({behavior:'smooth',block:'start'});
+  if(location.hash==='#lessonLaunch')openMotionPilot();
+  else if(lab)lab.scrollIntoView({behavior:'smooth',block:'start'});
   if(withVoice)setTimeout(()=>playIntro(),150);
   return true;
 }
@@ -383,6 +485,191 @@ function prepareQuestionBank(bank){
   return shuffleArray(clean);
 }
 
+const motionPilotTopic='1.2 Distance–time graphs';
+const byId=id=>document.getElementById(id);
+let pilotOpen=false,lessonSessionLoading=false,timedExam=null,examInterval=null;
+
+function showExamSetup(topic){
+ if(topic)byId('examTopic').value=topic;
+ byId('timedPractice').scrollIntoView({block:'start'});byId('examTopic').focus({preventScroll:true});
+}
+function openMotionPilot(){
+ if(timedExam?.phase==='active'){
+  byId('tutorPanel').scrollIntoView({block:'start'});return;
+ }
+ pilotOpen=true;
+ byId('lessonLaunch').hidden=false;byId('launchSimulatorSlot').hidden=false;
+ byId('launchSimulatorSlot').append(byId('motionSimulator'));
+ byId('motionSimulator').hidden=false;
+ byId('labGrid').classList.remove('has-simulator');drawGraph();
+ byId('lessonLaunch').scrollIntoView({block:'start'});byId('launchHeading').focus({preventScroll:true});
+}
+function restoreMotionHome(){
+ if(!pilotOpen)return;
+ byId('motionSimulatorHome').after(byId('motionSimulator'));
+ byId('lessonLaunch').hidden=true;byId('launchSimulatorSlot').hidden=true;
+ byId('motionSimulator').hidden=true;pilotOpen=false;drawGraph();
+}
+function populateExamTopics(){
+ const select=byId('examTopic');
+ for(const unit of essentialPhysicsUnits){
+  const group=document.createElement('optgroup');group.label=`${unit.unit}: ${unit.title}`;
+  for(const topic of unit.topics){const opt=document.createElement('option');opt.value=topic;opt.textContent=topic;group.append(opt);}
+  select.append(group);
+ }
+}
+function allowLessonSwitch(){
+ if(timedExam?.phase!=='active')return true;
+ return window.confirm('Leave this timed quiz? Your answers from this attempt will be lost.');
+}
+function clearExam(){
+ clearInterval(examInterval);examInterval=null;timedExam=null;
+ delete byId('tutorPanel').dataset.examActive;
+ byId('examToolbar').hidden=true;
+ byId('examPilotActions').hidden=false;
+ byId('launchSimulatorSlot').hidden=!pilotOpen;
+ if(pilotOpen)byId('motionSimulator').hidden=false;
+}
+function initLessonExam(){
+ byId('examSetup').addEventListener('submit',e=>{e.preventDefault();void launchTimedExam();});
+ byId('pilotTutor').onclick=()=>void startSecureTopic(motionPilotTopic,'Unit 1',{fromPilot:true});
+ byId('pilotExam').onclick=()=>showExamSetup(motionPilotTopic);
+ const classroom=byId('projectionDialog');
+ byId('projectMotion').onclick=()=>{
+  if(typeof classroom.showModal!=='function'){byId('lessonLaunchStatus').textContent='Classroom view is unavailable in this browser. You can still project this page.';return;}
+  classroom.append(byId('motionSimulator'));byId('leaveProjection').hidden=false;
+  classroom.showModal();byId('leaveProjection').focus({preventScroll:true});
+ };
+ byId('leaveProjection').onclick=()=>classroom.close();
+ classroom.addEventListener('close',()=>{
+  byId('leaveProjection').hidden=true;
+  if(pilotOpen)byId('launchSimulatorSlot').append(byId('motionSimulator'));
+  else byId('motionSimulatorHome').after(byId('motionSimulator'));
+  byId('projectMotion').focus({preventScroll:true});
+ });
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickExam();});
+ window.addEventListener('pageshow',tickExam);
+ byId('examPrevious').onclick=()=>moveExam(-1);
+ byId('examNext').onclick=()=>moveExam(1);
+ byId('examSubmit').onclick=()=>{
+  if(!examIsReady())return;
+  const left=timedExam.answers.filter(a=>a===null).length;
+  if(left&&!window.confirm(`Submit with ${left} unanswered question${left===1?'':'s'}?`))return;
+  if(examIsReady())finishExam(false);
+ };
+ if(location.hash==='#lessonLaunch')openMotionPilot();
+}
+async function launchTimedExam(){
+ if(lessonSessionLoading||!allowLessonSwitch())return;
+ const topic=byId('examTopic').value, minutes=Number(byId('examDuration').value);
+ const unit=essentialPhysicsUnits.find(u=>u.topics.includes(topic));
+ if(!unit||![5,10,15,20].includes(minutes))return;
+ const status=byId('examSetupStatus');lessonSessionLoading=true;byId('startTimedExam').disabled=true;
+ status.textContent='Loading questions. The timer starts when they are ready.';
+ try{
+  if(!await ensureAuth()){status.textContent='Lab access is required before starting the quiz.';return;}
+  const bank=prepareQuestionBank(await loadSecureTopic(topic));
+  if(bank.length<2)throw new Error('This lesson does not have enough questions available.');
+  clearExam();setMistakeMode('off');
+  currentTopic=topic;currentUnit=unit.unit;
+  document.querySelectorAll('[data-lesson-extra]').forEach(el=>{el.hidden=true;});
+  byId('labGrid').classList.remove('has-simulator');
+  byId('examPilotActions').hidden=true;byId('launchSimulatorSlot').hidden=true;
+  const durationMs=minutes*60000;
+  timedExam={phase:'active',topic,minutes,bank,options:bank.map(x=>shuffleArray(x.a)),answers:bank.map(()=>null),index:0,deadline:Date.now()+durationMs,monotonicDeadline:performance.now()+durationMs};
+  status.textContent='';byId('tutorPanel').dataset.examActive='';renderTimedQuestion();
+  examInterval=setInterval(tickExam,250);
+  byId('tutorPanel').scrollIntoView({block:'start'});byId('question').focus({preventScroll:true});
+ }catch{status.textContent='Could not load this lesson quiz. No timer was started. Please try again.';}
+ finally{lessonSessionLoading=false;byId('startTimedExam').disabled=false;}
+}
+function examMs(){return Math.min(timedExam.deadline-Date.now(),timedExam.monotonicDeadline-performance.now());}
+function examIsReady(){
+ if(timedExam?.phase!=='active')return false;
+ if(examMs()<=0){finishExam(true);return false;}
+ return true;
+}
+function tickExam(){
+ if(!examIsReady())return;
+ const seconds=Math.ceil(examMs()/1000), timer=byId('examTimer');
+ if(!timer)return;
+ const value=`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;
+ if(timer.textContent!==value)timer.textContent=value;
+ timer.dataset.low=String(seconds<=60);
+}
+function moveExam(step){
+ if(!examIsReady())return;
+ const n=timedExam.index+step;
+ if(n<0||n>=timedExam.bank.length)return;
+ timedExam.index=n;renderTimedQuestion();byId('question').focus({preventScroll:true});
+}
+function addExamNode(parent,tag,text,className){
+ const el=document.createElement(tag);el.textContent=text;if(className)el.className=className;parent.append(el);return el;
+}
+function renderTimedQuestion(){
+ if(!examIsReady())return;
+ const ex=timedExam,i=ex.index,q=ex.bank[i];
+ byId('qtitle').textContent='Exam Mode';
+ byId('qnum').textContent=`Question ${i+1} / ${ex.bank.length}`;
+ const score=byId('score');score.textContent='Time left: ';
+ const timer=addExamNode(score,'span','');timer.id='examTimer';timer.setAttribute('role','timer');
+ byId('bar').style.width=`${ex.answers.filter(a=>a!==null).length/ex.bank.length*100}%`;
+ byId('tutorMeta').textContent=`${ex.topic} • Answers and explanations appear after submission.`;
+ byId('question').textContent=q.q;byId('question').tabIndex=-1;
+ byId('markMeta').hidden=false;byId('markMeta').textContent=`${q.marks} mark${q.marks===1?'':'s'}`;
+ byId('feedback').replaceChildren();
+ byId('formulaBox').style.display='none';byId('formulaBox').textContent='';
+ byId('checkAnswer').style.display='none';byId('next').style.display='none';byId('readQuestion').hidden=false;
+ const selected=byId('selectedAnswer');selected.hidden=false;
+ selected.textContent=ex.answers[i]===null?'Choose an answer, or move on and come back later.':'Answer saved for this attempt.';
+ const options=byId('options');options.replaceChildren();
+ for(const [idx,text] of ex.options[i].entries()){
+  const button=addExamNode(options,'button',`${String.fromCharCode(65+idx)}. ${text}`,'option');
+  button.type='button';const pressed=ex.answers[i]===text;button.classList.toggle('selected',pressed);button.setAttribute('aria-pressed',String(pressed));
+  button.onclick=()=>{
+   if(!examIsReady())return;
+   ex.answers[i]=text;
+   for(const b of options.children){b.classList.toggle('selected',b===button);b.setAttribute('aria-pressed',String(b===button));}
+   byId('bar').style.width=`${ex.answers.filter(a=>a!==null).length/ex.bank.length*100}%`;
+   selected.textContent='Answer saved for this attempt.';
+  };
+ }
+ byId('examToolbar').hidden=false;byId('examPrevious').disabled=i===0;byId('examNext').disabled=i===ex.bank.length-1;tickExam();
+}
+function finishExam(expired){
+ if(timedExam?.phase!=='active')return;
+ const ex=timedExam;ex.phase='finished';clearInterval(examInterval);examInterval=null;
+ delete byId('tutorPanel').dataset.examActive;
+ byId('examToolbar').hidden=true;
+ byId('examPilotActions').hidden=false;
+ byId('launchSimulatorSlot').hidden=!pilotOpen;if(pilotOpen)byId('motionSimulator').hidden=false;
+ byId('qtitle').textContent='Exam Mode complete';
+ const answeredCount=ex.answers.filter(a=>a!==null).length;
+ const earned=ex.bank.reduce((sum,x,i)=>sum+(ex.answers[i]===x.c?x.marks:0),0);
+ const possible=ex.bank.reduce((sum,x)=>sum+x.marks,0);
+ byId('qnum').textContent=`Answered ${answeredCount} / ${ex.bank.length}`;
+ byId('score').textContent='';byId('bar').style.width='100%';
+ byId('tutorMeta').textContent=`${ex.topic} • ${expired?'Time is up. Your saved answers were submitted.':'Submitted.'}`;
+ byId('question').textContent='';byId('options').replaceChildren();
+ for(const id of ['markMeta','selectedAnswer','readQuestion'])byId(id).hidden=true;
+ const feedback=byId('feedback');feedback.replaceChildren();
+ const summary=addExamNode(feedback,'div','','resultBox');summary.style.display='block';
+ const heading=addExamNode(summary,'div',`${earned} / ${possible}`,'resultScore');heading.id='examFeedbackHeading';heading.tabIndex=-1;heading.setAttribute('aria-label',`${earned} out of ${possible} marks`);
+ addExamNode(summary,'div','Marks earned','resultMsg');
+ addExamNode(summary,'p','Practice only. Nothing is sent to your teacher.','practiceNote');
+ const open=addExamNode(summary,'button','Set up another timed quiz','small secondary');open.type='button';open.onclick=()=>showExamSetup(ex.topic);
+ const guide=addExamNode(summary,'button','Start guided quiz','small');guide.type='button';guide.style.margin='6px';guide.onclick=()=>void startSecureTopic(ex.topic,currentUnit,{fromPilot:pilotOpen&&ex.topic===motionPilotTopic});
+ const details=addExamNode(feedback,'details','','exam-review');addExamNode(details,'summary','Review answers and explanations');
+ const list=addExamNode(details,'ol','');
+ ex.bank.forEach((q,i)=>{
+  const li=addExamNode(list,'li','');addExamNode(li,'strong',q.q);
+  addExamNode(li,'p',`Your answer: ${ex.answers[i]??'Not answered'}`);
+  addExamNode(li,'p',`Correct answer: ${q.c}`);
+  if(q.e)addExamNode(li,'p',q.e);
+ });
+ heading.focus({preventScroll:true});
+}
+
 function setMistakeMode(mode){
  missMode=mode;missedInLesson=[];reviewOriginal=null;reviewCorrect=0;
  const exit=document.getElementById('reviewExit');if(exit)exit.remove();
@@ -424,6 +711,7 @@ function finishMistakeReview(){
  speak(`Review complete. ${reviewCorrect} out of ${qs.length} correct on the second attempt.`);
 }
 function renderTutor(){
+ if(timedExam?.phase==='active'){renderTimedQuestion();return;}
  answered=false; selectedOption=-1; const x=normalizeQuestion(qs[qi]); qs[qi]=x;
  document.getElementById('qnum').textContent=`${missMode==='review'?'Retry':'Question'} ${qi+1} / ${qs.length}`;
  document.getElementById('score').textContent=missMode==='review'?`Retried correctly: ${reviewCorrect} / ${qs.length}`:`Score: ${earnedMarks} / ${totalMarks}`;
@@ -754,6 +1042,8 @@ function renderPDFQuizPreview(){
   </div>`;
 }
 async function generateQuizFromPDF(){
+ if(timedExam?.phase==='active'){setPDFStatus('Finish or submit your timed quiz before starting a PDF quiz.','err');return;}
+ if(lessonSessionLoading)return;
   if(!pdfFile){setPDFStatus('⚠️ Please choose a PDF first.','err');return;}
   const btn=document.getElementById('generateQuizBtn'); btn.disabled=true;
   try{
@@ -763,6 +1053,8 @@ async function generateQuizFromPDF(){
     if(!text || text.trim().length<30) throw new Error('The PDF contains too little readable text. Try a clearer/text-based PDF or a scanned PDF with readable pages.');
     pdfQuestions=buildPDFQuiz(text);
     if(pdfQuestions.length<4) throw new Error('I read '+text.length.toLocaleString()+' characters from the PDF, but could build only '+pdfQuestions.length+' questions (need at least 4). The text may not contain enough definition-style sentences or recognised Physics terms. Try Generate Lesson instead, or a text-based chapter PDF.');
+    if(timedExam?.phase==='active'){setPDFStatus('Finish or submit your timed quiz before starting a PDF quiz.','err');return;}
+    clearExam();restoreMotionHome();
     qs=pdfQuestions.map(normalizeQuestion);
     setMistakeMode('off');
     currentTopic='Uploaded PDF Lesson'; currentUnit='PDF Tutor'; qi=0; earnedMarks=0;
@@ -1002,17 +1294,23 @@ const essentialPhysicsUnits=[
 
 function renderEssentialLibrary(){
  const root=document.getElementById('unitLibrary'); if(!root)return;
- root.innerHTML=essentialPhysicsUnits.map(u=>`<div class="unitCard"><h3>${u.unit} — ${u.title}</h3>${u.topics.map(t=>`<button class="topicBtn" onclick='startSecureTopic(${JSON.stringify(t)},${JSON.stringify(u.unit)})'>${t}</button>`).join('')}</div>`).join('');
+ populateExamTopics();
+ root.innerHTML=essentialPhysicsUnits.map(u=>`<div class="unitCard"><h3>${u.unit} — ${u.title}</h3>${u.topics.map(t=>t===motionPilotTopic?`<button class="topicBtn" onclick="openMotionPilot()">${t}</button>`:`<button class="topicBtn" onclick='startSecureTopic(${JSON.stringify(t)},${JSON.stringify(u.unit)})'>${t}</button>`).join('')}</div>`).join('');
 }
 
-async function startSecureTopic(topic,unitName){
-  const ok=await ensureAuth();
-  if(!ok)return;
+async function startSecureTopic(topic,unitName,{fromPilot=false}={}){
+  if(!allowLessonSwitch()||lessonSessionLoading)return false;
+  lessonSessionLoading=true;
   try{
+    const ok=await ensureAuth();
+    if(!ok)return false;
     setAccessStatus('📚 Loading questions for '+topic+'…');
     const bank=await loadSecureTopic(topic);
-    qs=prepareQuestionBank(bank);
-    if(qs.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
+    const nextBank=prepareQuestionBank(bank);
+    if(nextBank.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
+    clearExam();
+    if(!fromPilot)restoreMotionHome();
+    qs=nextBank;
     setMistakeMode('lesson');
     currentTopic=topic; currentUnit=unitName; qi=0; earnedMarks=0;
     updateLessonExtras(currentTopic);
@@ -1023,39 +1321,18 @@ async function startSecureTopic(topic,unitName){
     renderTutor();
     setAccessStatus('✅ '+topic+' loaded.','ok');
     toast(`Topic Started: ${topic}`);
+    return true;
   }catch(e){
     setAccessStatus('❌ Could not load topic: '+e.message,'err');
     alert('Could not load the questions for this topic.\n\n'+e.message);
-  }
+    return false;
+  }finally{lessonSessionLoading=false;}
 }
 
 // Legacy local question fallback removed. All topic questions now come only from the secure Worker API.
 
 async function startTopic(topic, unitName){
-  const ok=await ensureAuth();
-  if(!ok)return;
-  currentTopic=topic; currentUnit=unitName;
-  qi=0; earnedMarks=0;
-
-  try{
-    setAccessStatus('📚 Loading secure questions for '+topic+'…');
-    qs=prepareQuestionBank(await loadSecureTopic(topic));
-    if(qs.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
-  }catch(e){
-    setAccessStatus('❌ Could not load this topic: '+e.message,'err');
-    alert('Secure question server unavailable.\\n\\n'+e.message);
-    return;
-  }
-
-  setMistakeMode('lesson');
-  totalMarks=qs.reduce((sum,item)=>sum+(Number(item.marks)||1),0);
-  document.getElementById('qtitle').textContent=`🎯 ${topic} — Practice Session`;
-  document.getElementById('tutorMeta').textContent=`${unitName} • Secure IGCSE/O Level Question Bank`;
-  updateLessonExtras(currentTopic);
-  document.getElementById('lab').scrollIntoView({behavior:'smooth',block:'start'});
-  renderTutor();
-  toast(`Topic Started: ${topic}`);
-  speak(`Starting ${topic}.`);
+  return startSecureTopic(topic,unitName,{fromPilot:pilotOpen&&topic===motionPilotTopic});
 }
 const canvas=document.getElementById('graph'), ctx=canvas.getContext('2d');
 let graphType='steady';
@@ -1075,8 +1352,14 @@ function drawGraph(){
   for(let y=0;y<=6;y++){let Y=H-p.b-y*(H-p.t-p.b)/6;ctx.beginPath();ctx.moveTo(p.l,Y);ctx.lineTo(W-p.r,Y);ctx.stroke();}
   ctx.strokeStyle='#e1efff'; ctx.lineWidth=2; ctx.beginPath();
   ctx.moveTo(p.l,H-p.b); ctx.lineTo(W-p.r+5,H-p.b); ctx.moveTo(p.l,H-p.b); ctx.lineTo(p.l,p.t-5); ctx.stroke();
-  ctx.fillStyle='#a9bdd3'; ctx.font='15px Segoe UI'; ctx.fillText('Time (s)',W/2-28,H-17);
-  ctx.save(); ctx.translate(19,H/2+30); ctx.rotate(-Math.PI/2); ctx.fillText('Distance (m)',0,0); ctx.restore();
+  ctx.fillStyle='#a9bdd3';
+  if(pilotOpen){
+    ctx.save();ctx.font='27px Segoe UI';ctx.textAlign='center';ctx.fillText('Time (s)',W/2,H-15);
+    ctx.translate(30,H/2);ctx.rotate(-Math.PI/2);ctx.fillText('Distance (m)',0,0);ctx.restore();
+  }else{
+    ctx.font='15px Segoe UI'; ctx.fillText('Time (s)',W/2-28,H-17);
+    ctx.save(); ctx.translate(19,H/2+30); ctx.rotate(-Math.PI/2); ctx.fillText('Distance (m)',0,0); ctx.restore();
+  }
   
   let col=graphType==='steady'?'#55dcff':graphType==='stop'?'#ffc36b':'#a78bfa';
   ctx.strokeStyle=col; ctx.lineWidth=5; ctx.lineCap='round'; ctx.beginPath();
@@ -1092,6 +1375,7 @@ function drawGraph(){
 
 window.addEventListener('load', ()=>{
   renderEssentialLibrary();
+  initLessonExam();
   drawGraph();
   renderTutor();
   if(AUTH_TOKEN)setAccessStatus('🔐 Saved lab access found. Checking…');
