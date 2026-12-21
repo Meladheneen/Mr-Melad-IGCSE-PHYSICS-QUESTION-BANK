@@ -139,6 +139,21 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
 .home-icon-experiments{--icon-ink:#91ebc6}
 .home-icon-start{--icon-ink:#15354a}
 </style>
+<style id="linked-lesson-styles">
+#linkedLesson[hidden]{display:none!important}
+#linkedLesson{scroll-margin-top:82px;border-color:#407e90;background:radial-gradient(ellipse at top left,#17394a,#0b1d2f 52%,#0a1828 83%)}
+#linkedLesson[data-kind="light"]{border-color:#746098;background:radial-gradient(ellipse at top left,#352c52,#151f35 54%,#0a1828 86%)}
+#linkedLesson[data-kind="charge"]{border-color:#897249;background:radial-gradient(ellipse at top left,#3d3428,#1a2331 54%,#0a1828 86%)}
+#linkedLesson h2{margin:0 0 6px}
+#linkedLesson .actions{margin:12px 0}
+#linkedLesson .actions button,#linkedLesson .actions a{min-height:44px}
+#linkedLesson .actions a{display:inline-grid;align-items:center}
+#linkedLesson .launch-intro{max-width:72ch}
+#linkedExperimentFrame{display:block;width:100%;height:clamp(540px,74vh,780px);background:#091523;border:1px solid #4a6679;border-radius:14px}
+#linkedLessonHelp{line-height:1.5;color:#c1d4e5;margin:0 0 14px}
+#linkedLessonTitle:focus{outline:none}
+@media(max-width:600px){#linkedExperimentFrame{height:570px}#linkedLesson{padding:14px}#linkedLesson .actions :is(button,a){width:100%}}
+</style>
 </head>
 <body>
 <div class="licenseBox"><strong>© Mr. Melad Physics Lab</strong> — Cambridge Essential Physics Tutor Build.<br>Licensed for authorized educational use only. The question database, tutor logic, interface text, branding and scoring system are protected original work. Do not redistribute, rebrand, resell, edit and publish, or claim authorship without written permission.<div id="tamperWarn" class="tamperWarn">⚠️ This copy failed the integrity check. Please use the original authorized build.</div></div>
@@ -198,6 +213,18 @@ body{user-select:none;-webkit-user-select:none} .ownerStamp{position:fixed;right
   <p class="sub" id="lessonLaunchStatus" role="status"></p>
   <div id="launchSimulatorSlot" hidden></div>
   <dialog id="projectionDialog" aria-label="Classroom simulator view"></dialog>
+</section>
+<section class="section panel" id="linkedLesson" aria-labelledby="linkedLessonTitle" hidden>
+  <p class="lesson-kicker" id="linkedLessonTag"></p>
+  <h2 id="linkedLessonTitle" tabindex="-1"></h2>
+  <p class="launch-intro" id="linkedLessonDescription"></p>
+  <div class="actions">
+    <button id="linkedLessonTutor" type="button">Start guided quiz</button>
+    <button id="linkedLessonExam" type="button" class="secondary">Set up Exam Mode</button>
+    <a class="quizlink" id="linkedLessonProject" target="_blank" rel="noopener">Open full-size simulator</a>
+  </div>
+  <p id="linkedLessonHelp" class="sub">The activity uses your existing Physics Lab access. For projection, open it full-size and select <strong>Smart-board mode</strong>.</p>
+  <div id="linkedLessonFrameSlot"></div>
 </section>
 <section class="section" id="lab">
 <h2>🧪 Physics Learning Mission</h2><p class="sub">Choose from the full Third Edition topic library or upload any Physics lesson to generate a lesson and quiz.</p>
@@ -423,7 +450,7 @@ async function startLab(withVoice=false){
   if(!ok) return false;
   const lab=document.getElementById('lab');
   if(location.hash==='#lessonLaunch')openMotionPilot();
-  else if(lab)lab.scrollIntoView({behavior:'smooth',block:'start'});
+  else if(!openLessonFromHash()&&lab)lab.scrollIntoView({behavior:'smooth',block:'start'});
   if(withVoice)setTimeout(()=>playIntro(),150);
   return true;
 }
@@ -486,6 +513,36 @@ function prepareQuestionBank(bank){
 }
 
 const motionPilotTopic='1.2 Distance–time graphs';
+const linkedLessons=Object.freeze({
+ '2.6 Momentum':{hash:'momentum',unit:'Unit 2',tag:'Forces and motion • Lesson 2.6',title:'Momentum',kind:'motion',name:'Cart Collisions',description:'Change the carts’ masses and starting speeds. Compare the total momentum before and after the collision, then answer the guided quiz.',path:'experiments-optics-cells-momentum.html#cart'},
+ '8.7 Correction of sight defects':{hash:'sight-defects',unit:'Unit 8',tag:'Light • Lesson 8.7',title:'Correction of sight defects',kind:'light',name:'Eye model',description:'Use the model eye and corrective lenses to see where light focuses. Compare a concave and a convex lens, then try the guided quiz.',path:'experiments-optics-cells-momentum.html#eye'},
+ '11.1 Static electricity':{hash:'static-electricity',unit:'Unit 11',tag:'Charges and currents • Lesson 11.1',title:'Static electricity',kind:'charge',name:'Electric Charge',description:'Rub the balloon with wool and look at the charge meter to see how electrons transfer, then check your understanding in the guided quiz.',path:'experiments-magnetism-charge-motor.html#charge'},
+});
+let linkedOpen='';
+function closeLinkedLesson(){
+ if(!linkedOpen)return;
+ linkedOpen='';byId('linkedLesson').hidden=true;byId('linkedLessonFrameSlot').replaceChildren();
+}
+function openLinkedLesson(topic){
+ if(!Object.hasOwn(linkedLessons,topic))return;
+ if(timedExam?.phase==='active'){byId('tutorPanel').scrollIntoView({block:'start'});return;}
+ restoreMotionHome();
+ const lesson=linkedLessons[topic];
+ if(linkedOpen!==topic){
+  linkedOpen=topic;
+  const section=byId('linkedLesson');section.dataset.kind=lesson.kind;
+  byId('linkedLessonTag').textContent=lesson.tag;byId('linkedLessonTitle').textContent=lesson.title;
+  byId('linkedLessonDescription').textContent=lesson.description;
+  byId('linkedLessonProject').href=lesson.path;
+  const frame=document.createElement('iframe');frame.id='linkedExperimentFrame';frame.title=`${lesson.name} simulator`;frame.src=lesson.path;
+  byId('linkedLessonFrameSlot').replaceChildren(frame);
+ }
+ byId('linkedLesson').hidden=false;byId('linkedLesson').scrollIntoView({block:'start'});byId('linkedLessonTitle').focus({preventScroll:true});
+}
+function openLessonFromHash(){
+ const chosen=Object.entries(linkedLessons).find(([,lesson])=>location.hash===`#lesson-${lesson.hash}`);
+ if(chosen){openLinkedLesson(chosen[0]);return true;}return false;
+}
 const byId=id=>document.getElementById(id);
 let pilotOpen=false,lessonSessionLoading=false,timedExam=null,examInterval=null;
 
@@ -497,7 +554,7 @@ function openMotionPilot(){
  if(timedExam?.phase==='active'){
   byId('tutorPanel').scrollIntoView({block:'start'});return;
  }
- pilotOpen=true;
+ closeLinkedLesson();pilotOpen=true;
  byId('lessonLaunch').hidden=false;byId('launchSimulatorSlot').hidden=false;
  byId('launchSimulatorSlot').append(byId('motionSimulator'));
  byId('motionSimulator').hidden=false;
@@ -557,7 +614,10 @@ function initLessonExam(){
   if(left&&!window.confirm(`Submit with ${left} unanswered question${left===1?'':'s'}?`))return;
   if(examIsReady())finishExam(false);
  };
- if(location.hash==='#lessonLaunch')openMotionPilot();
+ if(location.hash==='#lessonLaunch')openMotionPilot();else openLessonFromHash();
+ byId('linkedLessonTutor').onclick=()=>{const lesson=linkedLessons[linkedOpen];if(lesson)void startSecureTopic(linkedOpen,lesson.unit,{fromLinked:true});};
+ byId('linkedLessonExam').onclick=()=>{if(linkedOpen)showExamSetup(linkedOpen);};
+ window.addEventListener('hashchange',openLessonFromHash);
 }
 async function launchTimedExam(){
  if(lessonSessionLoading||!allowLessonSwitch())return;
@@ -570,7 +630,7 @@ async function launchTimedExam(){
   if(!await ensureAuth()){status.textContent='Lab access is required before starting the quiz.';return;}
   const bank=prepareQuestionBank(await loadSecureTopic(topic));
   if(bank.length<2)throw new Error('This lesson does not have enough questions available.');
-  clearExam();setMistakeMode('off');
+  clearExam();closeLinkedLesson();setMistakeMode('off');
   currentTopic=topic;currentUnit=unit.unit;
   document.querySelectorAll('[data-lesson-extra]').forEach(el=>{el.hidden=true;});
   byId('labGrid').classList.remove('has-simulator');
@@ -1054,7 +1114,7 @@ async function generateQuizFromPDF(){
     pdfQuestions=buildPDFQuiz(text);
     if(pdfQuestions.length<4) throw new Error('I read '+text.length.toLocaleString()+' characters from the PDF, but could build only '+pdfQuestions.length+' questions (need at least 4). The text may not contain enough definition-style sentences or recognised Physics terms. Try Generate Lesson instead, or a text-based chapter PDF.');
     if(timedExam?.phase==='active'){setPDFStatus('Finish or submit your timed quiz before starting a PDF quiz.','err');return;}
-    clearExam();restoreMotionHome();
+    clearExam();closeLinkedLesson();restoreMotionHome();
     qs=pdfQuestions.map(normalizeQuestion);
     setMistakeMode('off');
     currentTopic='Uploaded PDF Lesson'; currentUnit='PDF Tutor'; qi=0; earnedMarks=0;
@@ -1295,10 +1355,10 @@ const essentialPhysicsUnits=[
 function renderEssentialLibrary(){
  const root=document.getElementById('unitLibrary'); if(!root)return;
  populateExamTopics();
- root.innerHTML=essentialPhysicsUnits.map(u=>`<div class="unitCard"><h3>${u.unit} — ${u.title}</h3>${u.topics.map(t=>t===motionPilotTopic?`<button class="topicBtn" onclick="openMotionPilot()">${t}</button>`:`<button class="topicBtn" onclick='startSecureTopic(${JSON.stringify(t)},${JSON.stringify(u.unit)})'>${t}</button>`).join('')}</div>`).join('');
+ root.innerHTML=essentialPhysicsUnits.map(u=>`<div class="unitCard"><h3>${u.unit} — ${u.title}</h3>${u.topics.map(t=>t===motionPilotTopic?`<button class="topicBtn" onclick="openMotionPilot()">${t}</button>`:Object.hasOwn(linkedLessons,t)?`<button class="topicBtn" onclick='openLinkedLesson(${JSON.stringify(t)})'>${t}</button>`:`<button class="topicBtn" onclick='startSecureTopic(${JSON.stringify(t)},${JSON.stringify(u.unit)})'>${t}</button>`).join('')}</div>`).join('');
 }
 
-async function startSecureTopic(topic,unitName,{fromPilot=false}={}){
+async function startSecureTopic(topic,unitName,{fromPilot=false,fromLinked=false}={}){
   if(!allowLessonSwitch()||lessonSessionLoading)return false;
   lessonSessionLoading=true;
   try{
@@ -1310,6 +1370,7 @@ async function startSecureTopic(topic,unitName,{fromPilot=false}={}){
     if(nextBank.length<2) throw new Error('The secure question bank returned too few unique questions for this topic.');
     clearExam();
     if(!fromPilot)restoreMotionHome();
+    if(!fromLinked)closeLinkedLesson();
     qs=nextBank;
     setMistakeMode('lesson');
     currentTopic=topic; currentUnit=unitName; qi=0; earnedMarks=0;
@@ -1332,7 +1393,7 @@ async function startSecureTopic(topic,unitName,{fromPilot=false}={}){
 // Legacy local question fallback removed. All topic questions now come only from the secure Worker API.
 
 async function startTopic(topic, unitName){
-  return startSecureTopic(topic,unitName,{fromPilot:pilotOpen&&topic===motionPilotTopic});
+  return startSecureTopic(topic,unitName,{fromPilot:pilotOpen&&topic===motionPilotTopic,fromLinked:linkedOpen===topic});
 }
 const canvas=document.getElementById('graph'), ctx=canvas.getContext('2d');
 let graphType='steady';
