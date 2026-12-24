@@ -1,0 +1,5 @@
+English OCR model: @tesseract.js-data/eng 1.0.0, selected 4.0.0_best_int asset, as distributed by the Naptha Tesseract.js traineddata project.
+Package: https://www.npmjs.com/package/@tesseract.js-data/eng
+Distribution source: https://github.com/naptha/tessdata/
+Upstream trained models and Apache-2.0 license: https://github.com/tesseract-ocr/tessdata_best
+The original compressed English trained data is included unmodified as eng.traineddata.gz.
