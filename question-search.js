@@ -71,12 +71,79 @@
   if(wordLinkStatus==='failed')group.append(elem('small','Direct links could not load. Reload Question Search to try again.'));
   links.append(group);
  }
+ const basketItems=[];let revisionRefs=[],revisionIsDemo=false;
+ const refNum=v=>/^q?(\d+)/i.exec(v)?.[1]||'';
+ const cleanRef=v=>`Q${v.trim().replace(/^q/i,'').replace(/\s/g,'').toLowerCase()}`;
+ const normRef=v=>v.trim().toLowerCase().replace(/\s+/g,' ');
+ const safeHttps=v=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:null;}catch{return null;}};
+ const bKey=(r,ref)=>[r.section,r.session,r.paper,cleanRef(ref)].join('|');
+ const refOverlap=(a,b)=>refNum(a)===refNum(b)&&(a===b||a.startsWith(b+'(')||b.startsWith(a+'(')||a.startsWith(b+'.')||b.startsWith(a+'.'));
+ const near=(r,ref,x)=>normRef(r.section)===normRef(x.section)&&normRef(r.session)===normRef(x.session)&&normRef(r.paper)===normRef(x.paper)&&refOverlap(cleanRef(ref),cleanRef(x.ref));
+ const repeated=x=>revisionRefs.some(y=>near(x.r,x.ref,y));
+ const totalBasket=()=>{const known=basketItems.reduce((t,it)=>t+(Number.isInteger(it.marks)?it.marks:0),0);const missing=basketItems.filter(x=>!Number.isInteger(x.marks)).length;return {known,missing,label:missing?`${known} verified ${known===1?'mark':'marks'} + ${missing} unverified`:`${known} ${known===1?'mark':'marks'} total`};};
+ function announced(v){$('#basket-status').textContent=v;}
+ function syncBasketButtons(){for(const button of document.querySelectorAll('[data-basket-add]')){const inIt=basketItems.some(x=>x.id===button.dataset.basketAdd);button.textContent=inIt?'In basket ✓':button.dataset.basketLabel;button.setAttribute('aria-disabled',String(inIt));}}
+ function addChoice(group,r,ref,marks,label){const button=elem('button',label,'secondary basket-add');button.type='button';button.dataset.basketAdd=bKey(r,ref);button.dataset.basketLabel=label;button.addEventListener('click',()=>{
+  if(basketItems.some(x=>x.id===button.dataset.basketAdd))return;
+  if(basketItems.some(x=>near(r,ref,{section:x.r.section,session:x.r.session,paper:x.r.paper,ref:x.ref}))) {announced('This overlaps a question or question part already in your basket. Remove it first to avoid counting marks twice.');return;}
+  if(basketItems.length>=10){announced('The basket holds up to 10 selections. Remove one before adding another.');return;}
+  basketItems.push({r,ref:cleanRef(ref),marks,id:button.dataset.basketAdd});renderBasket();syncBasketButtons();announced(`${cleanRef(ref)} added. ${basketItems.length} of 10 selections.`);
+ });group.append(button);}
+ function offerBasket(r,d,b){const div=elem('div','','basket-choices');const m=exactMeta(r);const whole=m?.total;addChoice(div,r,r.q.toString(),whole,Number.isInteger(whole)?`Add whole question · ${whole} ${whole===1?'mark':'marks'}`:'Add whole question · marks unverified');
+  const [point,type,markFilter,cmd]=currentFilters();const [mode,target]=(markFilter||'/').split('/');if(m&&m.parts.some(x=>x[0].includes('('))&&(point||cmd||mode==='part'))for(const x of m.parts.filter(v=>v[0].includes('(')&&validPart(v,point,cmd,mode==='part'?Number(target):null))){const [ref,marks]=x;addChoice(div,r,ref,marks,`Add Q${ref} · ${marks} ${marks===1?'mark':'marks'}`);}
+  d.append(div);
+ }
+ function buttonAction(txt,label,fn,disabled=false){const b=elem('button',txt,'secondary');b.type='button';b.disabled=disabled;b.setAttribute('aria-label',label);b.addEventListener('click',fn);return b;}
+ function renderBasket(){const list=$('#basket-items'),total=totalBasket();$('#basket-count').textContent=`${basketItems.length} / 10`;$('#basket-totals').textContent=basketItems.length?total.label:'No questions selected';$('#basket-export').disabled=!basketItems.length;$('#basket-empty').hidden=!!basketItems.length;list.replaceChildren();
+  basketItems.forEach((x,i)=>{const r=x.r,li=elem('li','','basket-line'),main=elem('div','','basket-line-main'),desc=elem('div','','basket-line-meta');desc.append(elem('strong',`${i+1}. ${r.section.toUpperCase()}/${r.paper} · ${x.ref}`),elem('small',r.session));main.append(desc,elem('span',Number.isInteger(x.marks)?`${x.marks} ${x.marks===1?'mark':'marks'}`:'Marks unverified','basket-mark'));
+   li.append(main,elem('p',r.labels.join(' / ')));if(repeated(x))li.append(elem('p',revisionIsDemo?'On the demo revision list':'On the revision reference list','basket-repeat'));
+   const buttons=elem('div','','basket-reorder');const move=(amount,action)=>{const to=i+amount;if(to<0||to>=basketItems.length)return;[basketItems[to],basketItems[i]]=[basketItems[i],basketItems[to]];renderBasket();announced(`${x.ref} moved to position ${to+1}.`);const target=list.children[to]?.querySelector(`[data-action=${action}]:not(:disabled)`);(target||list.children[to]?.querySelector('[data-action=remove]'))?.focus();};
+   const up=buttonAction('↑ Up',`Move ${x.ref} up`,()=>move(-1,'up'),!i);up.dataset.action='up';const down=buttonAction('↓ Down',`Move ${x.ref} down`,()=>move(1,'down'),i===basketItems.length-1);down.dataset.action='down';const rem=buttonAction('Remove',`Remove ${x.ref}`,()=>{basketItems.splice(i,1);renderBasket();syncBasketButtons();announced(`${x.ref} removed.`);(list.children[Math.min(i,list.children.length-1)]?.querySelector('[data-action=remove]')||$('#basket summary'))?.focus();});rem.dataset.action='remove';buttons.append(up,down,rem);li.append(buttons);list.append(li);
+  });
+ }
+ function applyRevision(isDemo=false){const lines=$('#basket-revision-input').value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);const out=[];let ignored=0;
+  for(const line of lines.slice(0,100)){const chunks=line.split('|').map(v=>v.trim());if(chunks.length!==4||!chunks[0]||!chunks[1]||!chunks[2]||!/^q?\d{1,2}(?:(?:\([a-zivx]+\))*|(?:\.\d+))$/i.test(chunks[3])){ignored++;continue;}
+   const [section,session,paper,ref]=chunks;const n=Number(refNum(ref));const row=bank.find(r=>normRef(r.section)===normRef(section)&&normRef(r.session)===normRef(session)&&normRef(r.paper)===normRef(paper)&&r.q===n);const normalized=cleanRef(ref);if(!row||(normalized!==`Q${n}`&&!(exactMeta(row)?.parts||[]).some(x=>refOverlap(cleanRef(x[0]),normalized))&&!(row.aliases||[]).some(x=>refOverlap(cleanRef(x),normalized)))){ignored++;continue;}out.push({section,session,paper,ref:cleanRef(ref)});
+  } revisionRefs=out;revisionIsDemo=isDemo;renderBasket();const dropped=ignored+Math.max(0,lines.length-100);$('#basket-revision-status').textContent=`${out.length} ${out.length===1?'reference':'references'} loaded${dropped?` · ${dropped} not recognized`:''}.`;announced('Repeat checks updated.');
+ }
+ function wireBasket(){const pane=$('#basket');if(!pane)return;renderBasket();$('#basket-open').addEventListener('click',()=>{pane.open=true;pane.scrollIntoView({block:'start',behavior:'instant'});pane.querySelector('summary').focus();});$('#basket-export').addEventListener('click',exportBasket);
+  $('#basket-revision-apply').addEventListener('click',()=>applyRevision());
+  $('#basket-revision-demo').addEventListener('click',()=>{$('#basket-revision-input').value='0625 | May/June 2024 | 41 | Q5';applyRevision(true);$('#basket-revision-status').textContent='Demo list loaded: 1 example reference. It is not from your revision sheets.';});
+  $('#basket-revision-clear').addEventListener('click',()=>{$('#basket-revision-input').value='';applyRevision();});
+ }
+ const xmlValue=x=>String(x).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&apos;'})[c]);
+ const xmlHead='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ function zipStore(parts){
+  const enc=new TextEncoder(), segments=[], central=[];let cursor=0,centralSize=0;
+  const crc=(bytes)=>{let c=0xffffffff;for(const byte of bytes){c^=byte;for(let i=0;i<8;i++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (c^0xffffffff)>>>0;};
+  const fixed=(len,fill)=>{const a=new Uint8Array(len),v=new DataView(a.buffer);const s=(i,n)=>v.setUint16(i,n,true),l=(i,n)=>v.setUint32(i,n,true);fill(s,l);return a;};
+  for(const [path,text] of Object.entries(parts)){const name=enc.encode(path),payload=enc.encode(text), n=payload.length, z=crc(payload);const local=fixed(30,(s,l)=>{l(0,0x04034b50);s(4,20);s(6,0x800);s(12,33);l(14,z);l(18,n);l(22,n);s(26,name.length);});
+   const record=fixed(46,(s,l)=>{l(0,0x02014b50);s(4,20);s(6,20);s(8,0x800);s(14,33);l(16,z);l(20,n);l(24,n);s(28,name.length);l(42,cursor);});segments.push(local,name,payload);central.push(record,name);cursor+=30+name.length+n;centralSize+=46+name.length;
+  }
+  segments.push(...central,fixed(22,(s,l)=>{l(0,0x06054b50);s(8,Object.keys(parts).length);s(10,Object.keys(parts).length);l(12,centralSize);l(16,cursor);}));return new Blob(segments,{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+ }
+ function exportBasket(){if(!basketItems.length)return;
+  const mark=totalBasket(), rels=[];
+  const t=(txt,style='')=>`<w:r>${style?`<w:rPr>${style}</w:rPr>`:''}<w:t xml:space="preserve">${xmlValue(txt)}</w:t></w:r>`;
+  const para=(content,space=90,extra='')=>`<w:p><w:pPr><w:spacing w:after="${space}"/>${extra}</w:pPr>${content}</w:p>`;
+  const b='<w:b/>',hero='<w:b/><w:sz w:val="38"/><w:color w:val="251F21"/>',sub='<w:b/><w:sz w:val="26"/><w:color w:val="245B53"/>',dim='<w:color w:val="585254"/>';
+  const hyperlink=(name,target)=>{if(!target)return '';const id=`rId${rels.length+1}`;rels.push(`<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink" Target="${xmlValue(target)}" TargetMode="External"/>`);return `<w:hyperlink r:id="${id}">${t(name,'<w:color w:val="245B53"/><w:u w:val="single"/>')}</w:hyperlink>`;};
+  const rows=basketItems.map((x,i)=>{const r=x.r, qp=safeHttps(r.qp&&`${r.qp}#page=${Number(r.page)}`);const ms=safeHttps((r.section==='0625'?filterBaseline?.sources[`${r.session}/${r.paper}`]?.ms:null)||r.ms);const sources=[hyperlink('Question paper',qp),hyperlink('Mark scheme',ms)].filter(Boolean).join(t('  |  '));const topic=r.labels.join(' / ');
+   return para(t(`${i+1}. ${r.section.toUpperCase()}/${r.paper} · ${x.ref}`,sub),45,'<w:keepNext/>')+para(t(`${r.session}  ·  `,dim)+t(Number.isInteger(x.marks)?`${x.marks} ${x.marks===1?'mark':'marks'}`:'Marks unverified',b),55,'<w:keepNext/>')+(topic?para(t(topic,dim),55,'<w:keepNext/>'):'')+(repeated(x)?para(t(revisionIsDemo?'Repeat flag: matches the demo revision list.':'Repeat flag: matches your revision reference list.',dim),55,'<w:keepNext/>'):'')+para(sources||t('Source link unavailable.',dim),205);
+  }).join('');
+  const doc=xmlHead+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>'+para(t('Question Basket',hero),120)+para(t(`${basketItems.length} ${basketItems.length===1?'selection':'selections'}  ·  ${mark.label}`,b),150)+para(t('Editable teacher shortlist. References and links only; no exam questions or answers are reproduced.',dim),280)+rows+'<w:sectPr><w:pgSz w:w="11907" w:h="16840"/><w:pgMar w:top="1050" w:right="1050" w:bottom="1050" w:left="1050"/></w:sectPr></w:body></w:document>';
+  const general='http://schemas.openxmlformats.org/package/2006/relationships';const bundle=zipStore({
+   '[Content_Types].xml':xmlHead+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>',
+   '_rels/.rels':xmlHead+`<Relationships xmlns="${general}"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
+   'word/document.xml':doc,'word/_rels/document.xml.rels':xmlHead+`<Relationships xmlns="${general}">${rels.join('')}</Relationships>`});
+  const url=URL.createObjectURL(bundle),a=elem('a');a.href=url;a.download='Question Basket - editable shortlist.docx';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);announced('Editable Word shortlist downloaded.');
+ }
  function item(r,badges){let d=elem('article','','card');d.dataset.session=r.session;d.dataset.key=`${r.section}/${r.year}/${r.paper}/Q${r.q}`;const v=boards[r.section];const meta=elem('div','','meta');meta.append(elem('span',`${v[0]} ${v[1]} · ${v[2]}`,'spec'),elem('span',r.session),elem('span',`${r.section==='0625'?'Component':'Paper'} ${r.paper} · Q${r.q}`,'chip'));if(r.tier)meta.append(elem('span',r.tier,'chip'));for(const badge of badges)meta.append(elem('span',badge,'chip match-chip'));d.append(meta,elem('h3',r.labels.join(' / ')),elem('p',r.topics.join(' · '),'topics'));showPilot(r,d);const links=elem('div','','links');
   const targets=[];if(r.qp)targets.push([r.qp+'#page='+r.page,`Question paper ↗ (PDF p. ${r.page})`]);const verifiedScheme=r.section==='0625'?filterBaseline?.sources[`${r.session}/${r.paper}`]?.ms:null;if(verifiedScheme||r.ms)targets.push([verifiedScheme||r.ms,'Mark scheme ↗']);
   for(const [u,label] of targets)addLink(links,u,label);
   wordPacksFor(r,links);
   if(r.aliases?.length||r.lessonCodes?.length){const detail=elem('details','','refs');detail.append(elem('summary','Question parts and lesson codes'));if(r.aliases?.length)detail.append(elem('p',`Question references: ${r.aliases.join(', ')}`));if(r.lessonCodes?.length)detail.append(elem('p',`Lesson codes: ${r.lessonCodes.join(', ')}`));d.append(detail);}
-  if(r.paperSourceLabel)links.append(elem('small',`Paper source: ${r.paperSourceLabel}.`));if(r.seriesNote)links.append(elem('small',r.seriesNote));if(r.section==='9203')links.append(elem('small','Source: Dynamic Papers mirror.'));d.append(links);return d;
+  if(r.paperSourceLabel)links.append(elem('small',`Paper source: ${r.paperSourceLabel}.`));if(r.seriesNote)links.append(elem('small',r.seriesNote));if(r.section==='9203')links.append(elem('small','Source: Dynamic Papers mirror.'));d.append(links);offerBasket(r,d,badges);return d;
  }
  function render(){
   const scoped=selection(),query=$('#query').value.trim(),mode=$('#mode').value;const compare=(r,s)=>s.year-r.year||r.section.localeCompare(s.section)||r.session.localeCompare(s.session)||r.paper.localeCompare(s.paper)||r.q-s.q;
@@ -96,7 +163,7 @@
    if(rows.length>limit)message+=` · Showing ${limit} of ${rows.length}`;
    if(!busy)$('#ocr-status').textContent=top?'Image matches use readable words, not diagrams. Open the paper to confirm.':'The screenshot may be out of scope or hard to read. Related results are not an exact match.';
   }else{rows=typed.map(x=>({r:x.r,badges:[]}));message=`${rows.length} ${rows.length===1?'question':'questions'}${rows.length>limit?` · Showing ${limit}`:''}`;}
-  $('#result-title').textContent=heading;$('#status').textContent=message;$('#results').replaceChildren(...(rows.length?rows.slice(0,limit).map(x=>item(x.r,x.badges)):[elem('p',image?'No results to show for this image and the selected filters.':currentFilters().some(Boolean)?'No verified questions match these filters. Try another point, command word or marks.':'No questions match these filters. Try a shorter search or change the qualification.','empty')]));$('#next').hidden=rows.length<=limit;
+  $('#result-title').textContent=heading;$('#status').textContent=message;$('#results').replaceChildren(...(rows.length?rows.slice(0,limit).map(x=>item(x.r,x.badges)):[elem('p',image?'No results to show for this image and the selected filters.':currentFilters().some(Boolean)?'No verified questions match these filters. Try another point, command word or marks.':'No questions match these filters. Try a shorter search or change the qualification.','empty')]));$('#next').hidden=rows.length<=limit;syncBasketButtons();
  }
  let scanGeneration=0;
  function clearImage(){scanGeneration++;image=null;$('#file').value='';$('#ocr-status').textContent='';$('#close-img').hidden=true;}
@@ -113,5 +180,5 @@
   }catch(e){if(scanID===scanGeneration)$('#ocr-status').textContent='Could not read this image. Try another crop or reload Question Search.';}
   finally{if(worker)await worker.terminate().catch(()=>{});$('#file').value='';go.disabled=false;busy=false;if(scanID===scanGeneration&&image){limit=18;render();}else if(scanID===scanGeneration)$('#close-img').hidden=true;}
  });
- render();getFilterBatch();getWordLinks();
+ wireBasket();render();getFilterBatch();getWordLinks();
 })();
