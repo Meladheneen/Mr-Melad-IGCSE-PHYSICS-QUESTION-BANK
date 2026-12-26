@@ -162,6 +162,35 @@ html:has(#voiceWelcome:not([style*="display: none"]):not([hidden])){overflow:hid
 #voiceWelcome .finder-pair>div{min-width:0}
 @media(max-width:600px){#voiceWelcome>div{padding:16px 12px!important}#voiceWelcome .finder-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:stretch;margin-top:6px}#voiceWelcome .finder-pair>div{margin-top:0!important}#voiceWelcome .finder-pair :is(a,button){width:100%;height:100%;min-height:44px;padding:6px 5px;font-size:13px;white-space:normal;justify-content:center;line-height:1.25}}
 </style>
+<style id="compact-home-desktop">
+@media(min-width:900px){
+ #voiceWelcome>div{box-sizing:border-box;max-width:1110px!important;padding:22px clamp(20px,3vw,38px)!important}
+ #voiceWelcome>div>div:first-child{font-size:38px!important;line-height:1.15;animation:none!important}
+ #voiceWelcome>div>div:nth-child(2){margin:7px 0!important;font-size:11px!important}
+ #voiceWelcome>div>div:nth-child(3){font-size:clamp(38px,5vw,59px)!important;line-height:1.03;letter-spacing:-.045em!important}
+ #voiceWelcome #voiceStatus{margin:10px 0!important;font-size:14px;line-height:1.3}
+ #voiceWelcome>div>button{min-height:44px;padding:10px 18px}
+ #voiceWelcome>div::after{margin-top:10px}
+ #voiceWelcome :is(.welcome-public-links,.finder-pair){display:grid;gap:8px;align-items:stretch;margin-top:9px}
+ #voiceWelcome .welcome-public-links{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+ #voiceWelcome .finder-pair{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #voiceWelcome .finder-pair:not(:has(>div:not([hidden]))){display:none}
+ #voiceWelcome :is(.welcome-public-links,.finder-pair)>div{margin:0!important;min-width:0}
+ #voiceWelcome :is(.welcome-public-links,.finder-pair) :is(a,button){box-sizing:border-box;width:100%;height:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 9px;white-space:normal;text-align:center;line-height:1.2;font-size:13px!important;text-wrap:balance}
+ #voiceWelcome .welcome-public-links a{border:1px solid #55dcff55!important;border-radius:9px;background:#0b2037}
+ #voiceWelcome a:focus-visible,#voiceWelcome button:focus-visible,.hero .actions :is(a,button):focus-visible{outline:2px solid #9bedff;outline-offset:2px}
+ main:has(>.hero){padding-top:24px}
+ .licenseBox{margin:8px auto;padding:8px 14px;font-size:12px;line-height:1.35;max-width:min(1100px,calc(100% - 36px))}
+ .hero{grid-template-columns:minmax(0,5fr) minmax(160px,1fr);gap:14px;min-height:0;align-items:center}
+ .hero h1{font-size:clamp(34px,4.65vw,58px);line-height:1.04;margin:9px 0;letter-spacing:-.04em}
+ .hero .lead{line-height:1.45;font-size:16px;margin:8px 0}
+ .hero .actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+ .hero .actions :is(a,button){min-width:0;width:100%;height:100%;min-height:44px;display:block;padding:7px 8px;font-size:13px;line-height:1.18;text-align:center;white-space:normal;text-wrap:balance}
+ .hero .actions a.quizlink{display:block;padding:7px 8px;font-size:13px;font-weight:800;line-height:1.18;align-content:center}
+ .hero .actions>.quizlink{align-content:center}
+ .hero .lab3d{height:245px;transform:scale(.61);transform-origin:center}
+}
+</style>
 </head>
 <body>
 <div class="licenseBox"><strong>© Mr. Melad Physics Lab</strong> — Cambridge Essential Physics Tutor Build.<br>Licensed for authorized educational use only. The question database, tutor logic, interface text, branding and scoring system are protected original work. Do not redistribute, rebrand, resell, edit and publish, or claim authorship without written permission.<div id="tamperWarn" class="tamperWarn">⚠️ This copy failed the integrity check. Please use the original authorized build.</div></div>
@@ -314,14 +343,16 @@ html:has(#voiceWelcome:not([style*="display: none"]):not([hidden])){overflow:hid
     <div style="font-size:clamp(36px,7vw,70px);font-weight:900;letter-spacing:-3px">Welcome to<br><span style="color:#55dcff">Mr. Melad Physics Lab</span></div>
     <div id="voiceStatus" style="color:#a9bdd3;margin:18px 0">🔊 Click Start Lab once to enable voice and enter the lab.</div>
     <button onclick="startIntroFromOverlay()"><span class="home-icon home-icon-start" aria-hidden="true">▶</span> Start Lab</button>
+    <div class="welcome-public-links">
     <div style="margin-top:16px"><a href="https://melad-physics-quizzes.netlify.app/" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88"><span class="home-icon home-icon-quiz" aria-hidden="true">📥</span> Looking for the quiz worksheets? Open the Quiz Library ↗</a></div>
     <div style="margin-top:8px"><a href="smartboard.html" target="_blank" rel="noopener" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88"><span class="home-icon home-icon-smartboard" aria-hidden="true">🎮</span> Smartboard Quizzes for Grades 7, 8, 9 ↗</a></div>
     <div style="margin-top:8px"><a href="experiments.html" style="color:#55dcff;font-size:13px;text-decoration:none;border-bottom:1px dotted #55dcff88"><span class="home-icon home-icon-experiments" aria-hidden="true">🧪</span> Experiments (license and approval required) ↗</a></div>
+    </div>
     <div class="finder-pair"><div style="margin-top:8px" data-teacher-finder-menu id="teacher-physics-past-papers-welcome" hidden><a class="edexcel-welcome" style="color:#8de5ff;border-color:#58c4e580" href="experiments.html#past-paper-sources"><span class="home-icon home-icon-atom" aria-hidden="true">⚛️</span> Cambridge IGCSE Physics (0625)</a></div>
     <div style="margin-top:8px" data-teacher-finder-menu id="teacher-biology-welcome" hidden><a class="edexcel-welcome" style="color:#9af5bc;border-color:#9af5bc60" href="biology.html"><span class="home-icon" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3c0 8 12 10 12 18M18 3C18 11 6 13 6 21M9 5h6m-5 4h4m-4 6h4m-5 4h6"/></svg></span> Biology Past Paper Finder</a></div>
     <div style="margin-top:8px" data-teacher-finder-menu hidden><button type="button" class="caie-nav" id="caie-welcome" aria-haspopup="dialog" aria-controls="caie-menu"><span class="home-icon home-icon-quiz" aria-hidden="true">▤</span> CAIE Past Papers</button></div><div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-edexcel-welcome" class="edexcel-welcome" href="edexcel.html"><span class="home-icon home-icon-edexcel" aria-hidden="true">▤</span> Edexcel International GCSE Physics (4PH1)</a></div><div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-edexcel-gcse-welcome" class="edexcel-welcome" href="edexcel-1ph0.html"><span class="home-icon home-icon-edexcel" aria-hidden="true">▥</span> Edexcel UK GCSE (1PH0)</a></div><div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-question-search-welcome" class="edexcel-welcome" style="color:#8de5ff;border-color:#58c4e580" href="question-search.html"><span class="home-icon home-icon-quiz" aria-hidden="true">⌕</span> Question Search</a></div><div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-cambridge-9702-welcome" class="edexcel-welcome" style="color:#8de5ff;border-color:#58c4e580" href="cambridge-9702.html"><span class="home-icon home-icon-quiz" aria-hidden="true">◫</span> Cambridge 9702 Physics (AS / A2)</a></div><div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-aqa-welcome" class="aqa-welcome" href="aqa.html"><span class="home-icon home-icon-aqa" aria-hidden="true">▤</span> OxfordAQA International (9203)</a></div>
-<div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-aqa-uk-welcome" class="aqa-uk-welcome" href="aqa-8463.html"><span class="home-icon home-icon-aqa-uk" aria-hidden="true">▥</span> AQA UK GCSE (8463)</a></div></div>
-    <div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-practice-welcome" href="practice.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:#55dcff;font-size:15px;font-weight:800;text-decoration:none;border:1px solid #55dcff88;border-radius:9px">Practice Hub</a></div>
+<div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-aqa-uk-welcome" class="aqa-uk-welcome" href="aqa-8463.html"><span class="home-icon home-icon-aqa-uk" aria-hidden="true">▥</span> AQA UK GCSE (8463)</a></div>
+    <div style="margin-top:8px" data-teacher-finder-menu hidden><a id="teacher-practice-welcome" href="practice.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;color:#55dcff;font-size:15px;font-weight:800;text-decoration:none;border:1px solid #55dcff88;border-radius:9px">Practice Hub</a></div></div>
   </div>
 </div>
 
