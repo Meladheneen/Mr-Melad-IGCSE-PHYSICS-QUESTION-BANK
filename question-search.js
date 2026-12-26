@@ -35,9 +35,50 @@
   for(const id of advancedIds)$(id).addEventListener('change',()=>{limit=18;render();});
   $('#pilot-reset').addEventListener('click',()=>{for(const id of advancedIds)$(id).value='';limit=18;render();$('#pilot-point').focus();});
  }
- const selection=()=>{const board=$('#board').value,sec=$('#section').value,y=$('#year').value;const active=currentFilters();return bank.filter(r=>(!board||boards[r.section][0]===board)&&(!sec||r.section===sec)&&(!y||String(r.year)===y)&&advanced(r,active));};
+  let coverageLoad='loading';
+ const isCambridgeScope=()=>$('#section').value?$('#section').value==='0625':!$('#board').value||$('#board').value===boards['0625']?.[0];
+ const clearExact=()=>{for(const id of advancedIds)$(id).value='';};
+ const coarse=()=>{const board=$('#board').value,sec=$('#section').value,yr=$('#year').value;return bank.filter(r=>(!board||boards[r.section][0]===board)&&(!sec||r.section===sec)&&(!yr||String(r.year)===yr));};
+ const programTiers=r=>/^(Core|Extended)(?:\s|$)/.exec(r.tier||'')?.[1]??(/^(Foundation|Higher)$/.test(r.tier||'')?r.tier:null);
+ const paperCount=rows=>new Set(rows.map(r=>`${r.section}/${r.session}/${r.paper}`)).size;
+ const plural=(n,s,p=s+'s')=>`${num(n)} ${n===1?s:p}`;
+ function coveredFor(r,criterion){const m=exactMeta(r);if(!m)return false;
+  switch(criterion){case 'point':return m.parts.some(p=>Array.isArray(p[3])&&p[3].length);
+   case 'command':return m.parts.some(p=>Array.isArray(p[2])&&p[2].length);
+   case 'part':return m.parts.some(p=>p[0].includes('(')&&Number.isInteger(p[1]));
+   default:return Number.isInteger(m.total);}}
+ function updateContext(pool){
+  const section=$('#section').value,board=$('#board').value,yr=$('#year').value;const v=boards[section];
+  $('#course-context-title').textContent=v?`${v[0]} ${v[1]} · ${v[2]}`:board?`${board} · All qualifications`:'All boards and qualifications';
+  $('#course-context-years').textContent=yr?'Paper year: '+yr:'All indexed years';
+  const camScope=isCambridgeScope(),cRows=pool.filter(r=>r.section==='0625'),eligible=cRows.length;
+  $('#advanced').hidden=!camScope||coverageLoad!=='ready';
+  const tiers=pool.map(programTiers), labels=[...new Set(tiers.filter(Boolean))];
+  const unspecified=tiers.includes(null);
+  $('#course-context-tier').textContent=section?(labels.length?`Tier: ${labels.join(' / ')}${unspecified?' (some not recorded)':''}`:pool.length?'Tier: not recorded or not used in these entries':'Tier: no entries in this year'):'Tier: varies by qualification';
+  $('#course-context-edition').textContent=section==='0625'&&filterBaseline?(cRows.some(exactMeta)?`Reviewed syllabus tags: ${filterBaseline.edition}`:`Reviewed syllabus tags: ${filterBaseline.edition} (outside these papers)`):section?'Syllabus edition: not recorded for this scope':'Syllabus edition: select a qualification';
+  $('#course-result-scope').textContent=$('#course-context-title').textContent+(yr?' · '+yr:'');
+  $('#course-indexed').textContent=`${plural(pool.length,'question')} across ${plural(paperCount(pool),'paper')} indexed. ${plural(pool.filter(r=>r.fp.b.length&&r.fp.t.length).length,'question')} ready for screenshot matching.`;
+  const [p,t,m,c]=currentFilters(),criteria=[p&&'point',m&&(m.startsWith('part/')?'part':'total'),c&&'command'].filter(Boolean);let checked=0,scopeRows=eligible;
+  if(camScope&&coverageLoad==='ready'){
+   const candidate=cRows.filter(r=>!t||questionType(r)===t);scopeRows=candidate.length;
+   checked=criteria.length?candidate.filter(r=>criteria.every(k=>coveredFor(r,k))).length:cRows.filter(exactMeta).length;
+   if(!eligible)$('#course-reviewed').textContent='This archive has no indexed Cambridge 0625 questions in the selected scope.';
+   else if(!criteria.length){const points=cRows.filter(r=>coveredFor(r,'point')).length,words=cRows.filter(r=>coveredFor(r,'command')).length;$('#course-reviewed').textContent=`Cambridge 0625 review in this scope (${plural(eligible,'indexed entry','indexed entries')}): verified marks on ${num(checked)}, syllabus points on ${num(points)}, command words on ${num(words)}.`;}
+   else $('#course-reviewed').textContent=`Selected details are recorded for ${num(checked)} of ${num(scopeRows)} indexed Cambridge 0625 questions in this scope. Unreviewed details are not counted as non-matches.`;
+  }else $('#course-reviewed').textContent=!camScope?'Exact marks, syllabus point and command word review is not available for this qualification. Normal search still checks its index.':coverageLoad==='loading'?'Checking whether reviewed Cambridge details are available…':'Could not load the Cambridge review. Normal search can still check the index.';
+  return {criteria,checked,scopeRows};
+ }
+ function emptyContext(image,pool,c){
+  if(image)return 'No image or text results in this scope. Screenshot matching only checks entries with readable indexed text.';
+  if(!pool.length)return 'No questions are indexed in this course and year selection.';
+  if(c.criteria.length){if(!c.checked)return 'No reviewed data for these filters in this scope. That does not mean no question fits.';
+    return c.checked<c.scopeRows?'No matching question in the reviewed data. Some indexed entries have not been reviewed for these filters.':'No matching question in the reviewed data. Try a broader search or a different filter.';}
+  return 'No indexed match for this search. Try a shorter search or change the course or year.';
+ }
+
  async function getFilterBatch(){
-  try{const token=localStorage.getItem('milad_lab_token');if(!token)throw new Error();const rsp=await fetch('https://melad.independentschoolmelad.workers.dev/owner/paper-sources?questionSearch=filter-batch-v1',{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});if(!rsp.ok||!rsp.headers.get('content-type')?.startsWith('application/json'))throw new Error();const next=await rsp.json();if(next?.section!=='0625'||next.edition!=='2023–2025'||!next.points||!next.rows||!next.sources||!next.notes||next.totals?.papers!==20||Object.keys(next.rows).length!==next.totals.totals)throw new Error();filterBaseline=next;setPilot();render();}catch{$('#advanced-unavailable').hidden=false;}
+  try{const token=localStorage.getItem('milad_lab_token');if(!token)throw new Error();const rsp=await fetch('https://melad.independentschoolmelad.workers.dev/owner/paper-sources?questionSearch=filter-batch-v1',{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(15000)});if(!rsp.ok||!rsp.headers.get('content-type')?.startsWith('application/json'))throw new Error();const next=await rsp.json();if(next?.section!=='0625'||next.edition!=='2023–2025'||!next.points||!next.rows||!next.sources||!next.notes||next.totals?.papers!==20||Object.keys(next.rows).length!==next.totals.totals)throw new Error();filterBaseline=next;coverageLoad='ready';setPilot();render();}catch{coverageLoad='failed';render();$('#advanced-unavailable').hidden=false;}
  }
  function refMatch(r,s){const compact=s.trim().toLowerCase().replace(/\s*\.\s*/g,'.');const re=/(?:q(?:uestion)?\s*)?0*([1-9][0-9]?)(?:(\.\d+)|\s*(\([a-z]\)(?:\([ivx]+\))?)|([a-z]))?/i;
   const part=(dot,br,bare)=>{let tail=dot||br||(bare?`(${bare})`:null);return !tail||(r.aliases||[]).some(x=>{let a=x.toLowerCase().replace(/\s/g,'');if(tail.startsWith('.'))return a===`${String(r.q).padStart(2,'0')}${tail}`||a===`${r.q}${tail}`;if(a.startsWith(`${r.q}${tail}`))return true;const exp=a.match(/^\d+\(([a-z])[–-]([a-z])\)/);return tail.length===3&&exp&&tail[1]>=exp[1]&&tail[1]<=exp[2];});};
@@ -146,7 +187,7 @@
   if(r.paperSourceLabel)links.append(elem('small',`Paper source: ${r.paperSourceLabel}.`));if(r.seriesNote)links.append(elem('small',r.seriesNote));if(r.section==='9203')links.append(elem('small','Source: Dynamic Papers mirror.'));d.append(links);offerBasket(r,d,badges);return d;
  }
  function render(){
-  const scoped=selection(),query=$('#query').value.trim(),mode=$('#mode').value;const compare=(r,s)=>s.year-r.year||r.section.localeCompare(s.section)||r.session.localeCompare(s.session)||r.paper.localeCompare(s.paper)||r.q-s.q;
+  const pool=coarse(),context=updateContext(pool),active=currentFilters(),scoped=pool.filter(r=>advanced(r,active)),query=$('#query').value.trim(),mode=$('#mode').value;const compare=(r,s)=>s.year-r.year||r.section.localeCompare(s.section)||r.session.localeCompare(s.session)||r.paper.localeCompare(s.paper)||r.q-s.q;
   let rows=[],message='',heading='Questions';
   const typed=(!image||query)?scoped.map(r=>({r,t:textRank(r,query,mode)})).filter(x=>x.t>0).sort((a,b)=>b.t-a.t||compare(a.r,b.r)):[];
   if(image){const ids=new Set(scoped), candidates=image.candidates.filter(x=>ids.has(x.r)),top=candidates[0],runner=candidates[1], merged=new Map();
@@ -163,12 +204,12 @@
    if(rows.length>limit)message+=` · Showing ${limit} of ${rows.length}`;
    if(!busy)$('#ocr-status').textContent=top?'Image matches use readable words, not diagrams. Open the paper to confirm.':'The screenshot may be out of scope or hard to read. Related results are not an exact match.';
   }else{rows=typed.map(x=>({r:x.r,badges:[]}));message=`${rows.length} ${rows.length===1?'question':'questions'}${rows.length>limit?` · Showing ${limit}`:''}`;}
-  $('#result-title').textContent=heading;$('#status').textContent=message;$('#results').replaceChildren(...(rows.length?rows.slice(0,limit).map(x=>item(x.r,x.badges)):[elem('p',image?'No results to show for this image and the selected filters.':currentFilters().some(Boolean)?'No verified questions match these filters. Try another point, command word or marks.':'No questions match these filters. Try a shorter search or change the qualification.','empty')]));$('#next').hidden=rows.length<=limit;syncBasketButtons();
+  $('#result-title').textContent=heading;$('#status').textContent=message;$('#results').replaceChildren(...(rows.length?rows.slice(0,limit).map(x=>item(x.r,x.badges)):[elem('p',emptyContext(image,pool,context),'empty')]));$('#next').hidden=rows.length<=limit;syncBasketButtons();
  }
  let scanGeneration=0;
  function clearImage(){scanGeneration++;image=null;$('#file').value='';$('#ocr-status').textContent='';$('#close-img').hidden=true;}
  $('#filters').addEventListener('submit',e=>{e.preventDefault();limit=18;render();});
- $('#board').addEventListener('change',()=>{fillSections();limit=18;render();});for(const q of ['#section','#year'])$(q).addEventListener('change',()=>{limit=18;render();});$('#mode').addEventListener('change',()=>{$('#query').placeholder=modes[$('#mode').value];limit=18;render();});
+ $('#board').addEventListener('change',()=>{fillSections();if(!isCambridgeScope())clearExact();limit=18;render();});$('#section').addEventListener('change',()=>{if(!isCambridgeScope())clearExact();limit=18;render();});$('#year').addEventListener('change',()=>{limit=18;render();});$('#mode').addEventListener('change',()=>{$('#query').placeholder=modes[$('#mode').value];limit=18;render();});
  $('#clear').addEventListener('click',()=>{$('#filters').reset();for(const id of advancedIds)$(id).value='';fillSections();clearImage();limit=18;render();$('#query').focus();});$('#close-img').addEventListener('click',()=>{clearImage();limit=18;render();});$('#next').addEventListener('click',()=>{limit+=18;render();});
  async function getWordLinks(){try{const token=localStorage.getItem('milad_lab_token');if(!token)throw new Error();const resp=await fetch('https://melad.independentschoolmelad.workers.dev/owner/paper-sources?questionSearch=word-links-v1',{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});if(!resp.ok||!resp.headers.get('content-type')?.startsWith('application/json'))throw new Error();const x=await resp.json();if(!x||typeof x.links!=='object'||!x.links||typeof x.parts!=='object'||!x.parts)throw new Error();wordLinks=x;wordLinkStatus='ready';}catch{wordLinkStatus='failed';}render();}
  async function loader(){if(window.Tesseract)return;await new Promise((yes,no)=>{const s=document.createElement('script');s.src='./question-search-tesseract.min.js';s.onload=yes;s.onerror=no;document.head.append(s);});}
