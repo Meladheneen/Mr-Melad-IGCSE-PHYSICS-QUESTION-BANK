@@ -75,7 +75,11 @@
         signal: AbortSignal.timeout(15000)
       });
     } catch (e) { return { reason: 'network' }; }
-    if (!r.ok) return { reason: 'service-denied' };
+    if (!r.ok) {
+      var e2 = null;
+      try { e2 = await r.json(); } catch (e) { e2 = null; }
+      return { reason: 'service-denied', up: e2 && e2.up ? e2.up : 0 };
+    }
     var d;
     try { d = await r.json(); } catch (e) { return { reason: 'service-denied' }; }
     if (!d || !d.k || !d.m) return { reason: 'service-denied' };
@@ -167,7 +171,10 @@
   async function start() {
     var res = await getKeys();
     if (!res || !res.key) {
-      setStatus(DENIED_TEXT[(res && res.reason) || 'no-token'], 'bad');
+      var why = (res && res.reason) || 'no-token';
+      var line = DENIED_TEXT[why] || DENIED_TEXT['no-token'];
+      if (why === 'service-denied' && res && res.up) line += ' (lab check returned ' + res.up + ')';
+      setStatus(line, 'bad');
       return;
     }
     keys = res;
