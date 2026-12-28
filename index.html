@@ -191,6 +191,7 @@ html:has(#voiceWelcome:not([style*="display: none"]):not([hidden])){overflow:hid
  .hero .lab3d{height:245px;transform:scale(.61);transform-origin:center}
 }
 </style>
+<style>body:has(#linkedLesson:not([hidden]) #momentum-pilot-inline) .soundbar{position:static;max-width:max-content;margin:12px auto;flex-wrap:wrap}#linkedLesson:has(#momentum-pilot-inline){scroll-margin-top:88px}</style>
 </head>
 <body>
 <div class="licenseBox"><strong>© Mr. Melad Physics Lab</strong> — Cambridge Essential Physics Tutor Build.<br>Licensed for authorized educational use only. The question database, tutor logic, interface text, branding and scoring system are protected original work. Do not redistribute, rebrand, resell, edit and publish, or claim authorship without written permission.<div id="tamperWarn" class="tamperWarn">⚠️ This copy failed the integrity check. Please use the original authorized build.</div></div>
@@ -559,6 +560,33 @@ function prepareQuestionBank(bank){
   return shuffleArray(clean);
 }
 
+let pilotRun=null,pilotLaunch=0;
+const previewMomentumTopic='2.6 Momentum';
+function releaseMomentumPreview(){++pilotLaunch;pilotRun?.pause();pilotRun=null;}
+async function openMomentumPreview(slot){
+  const id=++pilotLaunch;
+  const pending=document.createElement('p');pending.className='sub';pending.setAttribute('role','status');pending.textContent='Loading Investigating collisions…';slot.replaceChildren(pending);
+  try {
+    const token=localStorage.getItem('milad_lab_token')||'';
+    if(!token)throw Error('approved browser required');
+    const r=await fetch('https://melad-physics-experiments.independentschoolmelad.workers.dev/experiments-model-momentum-pilot.html',{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000)});
+    if(!r.ok||!r.headers.get('Content-Type')?.startsWith('application/javascript'))throw Error('unavailable');
+    const program=await r.text();
+    if(program.length!==18245)throw Error('invalid size');
+    const actual=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(program))),b=>b.toString(16).padStart(2,'0')).join('');
+    if(actual!=='3f5d7c8d61db774280fcb5b0a54093165e9024b5ecc0dc8cb17720d599e912b7')throw Error('invalid model');
+    if(id!==pilotLaunch||linkedOpen!==previewMomentumTopic)return;
+    if(!window.mountPilotMomentum){const s=document.createElement('script');s.textContent=program;document.head.append(s);s.remove();}
+    const host=document.createElement('div');host.id='momentum-pilot-inline';slot.replaceChildren(host);
+    pilotRun=window.mountPilotMomentum(host);
+  }catch {
+    if(id!==pilotLaunch||linkedOpen!==previewMomentumTopic)return;
+    const note=document.createElement('p');note.className='sub';note.textContent='The new model is unavailable. The current lab experiment is still available below.';
+    const legacy=document.createElement('iframe');legacy.id='linkedExperimentFrame';legacy.title='Current Cart Collisions simulator';legacy.src=linkedLessons[previewMomentumTopic].path;
+    slot.replaceChildren(note,legacy);
+  }
+}
+
 const motionPilotTopic='1.2 Distance–time graphs';
 const linkedLessons=Object.freeze({
  '2.6 Momentum':{hash:'momentum',unit:'Unit 2',tag:'Forces and motion • Lesson 2.6',title:'Momentum',kind:'motion',name:'Cart Collisions',description:'Change the carts’ masses and starting speeds. Compare the total momentum before and after the collision, then answer the guided quiz.',path:'experiments-optics-cells-momentum.html#cart'},
@@ -568,7 +596,7 @@ const linkedLessons=Object.freeze({
 let linkedOpen='';
 function closeLinkedLesson(){
  if(!linkedOpen)return;
- linkedOpen='';byId('linkedLesson').hidden=true;byId('linkedLessonFrameSlot').replaceChildren();
+ releaseMomentumPreview();linkedOpen='';byId('linkedLesson').hidden=true;byId('linkedLessonFrameSlot').replaceChildren();
 }
 function openLinkedLesson(topic){
  if(!Object.hasOwn(linkedLessons,topic))return;
@@ -576,13 +604,15 @@ function openLinkedLesson(topic){
  restoreMotionHome();
  const lesson=linkedLessons[topic];
  if(linkedOpen!==topic){
-  linkedOpen=topic;
+  releaseMomentumPreview();linkedOpen=topic;
   const section=byId('linkedLesson');section.dataset.kind=lesson.kind;
   byId('linkedLessonTag').textContent=lesson.tag;byId('linkedLessonTitle').textContent=lesson.title;
   byId('linkedLessonDescription').textContent=lesson.description;
   byId('linkedLessonProject').href=lesson.path;
-  const frame=document.createElement('iframe');frame.id='linkedExperimentFrame';frame.title=`${lesson.name} simulator`;frame.src=lesson.path;
-  byId('linkedLessonFrameSlot').replaceChildren(frame);
+  byId('linkedLessonProject').textContent=topic===previewMomentumTopic?'Open current full-size simulator':'Open full-size simulator';
+  byId('linkedLessonHelp').innerHTML=topic===previewMomentumTopic?'Try the experiment here, then use the guided quiz. The existing full-size simulator link still works.':'The activity uses your existing Physics Lab access. For projection, open it full-size and select <strong>Smart-board mode</strong>.';
+  if(topic===previewMomentumTopic)void openMomentumPreview(byId('linkedLessonFrameSlot'));
+  else{const frame=document.createElement('iframe');frame.id='linkedExperimentFrame';frame.title=`${lesson.name} simulator`;frame.src=lesson.path;byId('linkedLessonFrameSlot').replaceChildren(frame);}
  }
  byId('linkedLesson').hidden=false;byId('linkedLesson').scrollIntoView({block:'start'});byId('linkedLessonTitle').focus({preventScroll:true});
 }
@@ -1482,6 +1512,7 @@ function drawGraph(){
 }
 
 window.addEventListener('load', ()=>{
+  if(location.hash==='#lesson-momentum')document.getElementById('voiceWelcome')?.remove();
   renderEssentialLibrary();
   initLessonExam();
   drawGraph();
