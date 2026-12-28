@@ -3,7 +3,7 @@
    ready-papers Worker and released only to a request carrying an approved owner token. */
 (function () {
   'use strict';
-  var KEY_ENDPOINT = 'https://ready-papers.melad.independentschoolmelad.workers.dev/key';
+  var KEY_ENDPOINT = 'https://ready-papers.independentschoolmelad.workers.dev/key';
   var MANIFEST = 'ready-papers-manifest.json';
   var TOKEN_KEY = 'milad_lab_token';
 
