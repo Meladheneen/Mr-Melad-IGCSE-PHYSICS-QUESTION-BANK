@@ -4,6 +4,7 @@
 (function () {
   'use strict';
   var KEY_ENDPOINT = 'https://ready-papers.independentschoolmelad.workers.dev/key';
+  var OWNER_CHECK = 'https://melad.independentschoolmelad.workers.dev/owner/paper-sources?access=1';
   var MANIFEST = 'ready-papers-manifest.json';
   var TOKEN_KEY = 'milad_lab_token';
 
@@ -41,21 +42,43 @@
       : slot === 'sheet-docx' ? 'Teacher sheet — Word' : 'Teacher sheet — PDF';
   }
 
+  function token() {
+    try { return localStorage.getItem(TOKEN_KEY) || null; } catch (e) { return null; }
+  }
+
+  /* Same owner check the rest of the lab uses, from this page, with this device's token. */
+  async function ownerApproved(t) {
+    var r;
+    try {
+      r = await fetch(OWNER_CHECK, {
+        headers: { Authorization: 'Bearer ' + t },
+        cache: 'no-store', credentials: 'omit', redirect: 'error',
+        signal: AbortSignal.timeout(12000)
+      });
+    } catch (e) { return 'network'; }
+    if (r.ok) return 'ok';
+    if (r.status === 401 || r.status === 403) return 'denied';
+    return 'network';
+  }
+
   async function getKeys() {
-    var token = null;
-    try { token = localStorage.getItem(TOKEN_KEY); } catch (e) { token = null; }
-    if (!token) return null;
+    var t = token();
+    if (!t) return { reason: 'no-token' };
+    var owner = await ownerApproved(t);
+    if (owner === 'network') return { reason: 'network' };
+    if (owner === 'denied') return { reason: 'owner-denied' };
     var r;
     try {
       r = await fetch(KEY_ENDPOINT, {
-        headers: { Authorization: 'Bearer ' + token },
-        cache: 'no-store', credentials: 'omit', redirect: 'error'
+        headers: { Authorization: 'Bearer ' + t },
+        cache: 'no-store', credentials: 'omit', redirect: 'error',
+        signal: AbortSignal.timeout(15000)
       });
-    } catch (e) { return null; }
-    if (!r.ok) return null;
+    } catch (e) { return { reason: 'network' }; }
+    if (!r.ok) return { reason: 'service-denied' };
     var d;
-    try { d = await r.json(); } catch (e) { return null; }
-    if (!d || !d.k || !d.m) return null;
+    try { d = await r.json(); } catch (e) { return { reason: 'service-denied' }; }
+    if (!d || !d.k || !d.m) return { reason: 'service-denied' };
     var key = await crypto.subtle.importKey('raw', b64(d.k), 'AES-CTR', false, ['decrypt']);
     var mac = await crypto.subtle.importKey('raw', b64(d.m), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
     return { key: key, mac: mac };
@@ -134,12 +157,20 @@
     listEl.hidden = false;
   }
 
+  var DENIED_TEXT = {
+    'no-token': 'This device is not signed in to the lab yet. Open the Physics Lab on this device, activate it, then come back to this page.',
+    'owner-denied': 'The lab did not accept this device right now. Open the Physics Lab here and approve this device again (an approval lasts 24 hours), then reload this page.',
+    'service-denied': 'The key service did not accept this device. Tell Mr. Melad this page shows "key service rejected".',
+    'network': 'The key service could not be reached. Check the connection and reload this page.'
+  };
+
   async function start() {
-    keys = await getKeys();
-    if (!keys) {
-      setStatus('Open Ready Papers from your approved owner browser. Student access does not open this section.', 'bad');
+    var res = await getKeys();
+    if (!res || !res.key) {
+      setStatus(DENIED_TEXT[(res && res.reason) || 'no-token'], 'bad');
       return;
     }
+    keys = res;
     setStatus('Owner verified. Loading the file list…', 'ok');
     var r;
     try { r = await fetch(MANIFEST, { cache: 'no-store' }); } catch (e) { r = null; }
