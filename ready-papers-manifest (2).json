@@ -1,0 +1,710 @@
+{
+ "version": 1,
+ "generated": "2026-12-28",
+ "units": [
+  {
+   "n": 1,
+   "title": "Motion",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u01.bin",
+   "iv": "skP+LCsopeugwTOFc6Y6fg==",
+   "tag": "PIjHpUG+G5ujxcjt+DD5LF3Qrh+6ibmW/d4UR+h642w=",
+   "bytes": 4479784,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 1 Motion - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4109851,
+     "sha256": "a819533481dd871d4578ea77f48ecee9421533ee05e7ac37c7e9f267d629a926",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 1 Motion - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 287947,
+     "sha256": "ed3e84502eb4be53b073cf85bf9f4956107a000e1206b1d939d0b50922a1ecde",
+     "offset": 4109851
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 1 Motion - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 39106,
+     "sha256": "3f19cec29c9a520e439729dc6cdd8197255f940dab152e68790356e16685b8b7",
+     "offset": 4397798
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 1 Motion - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 42880,
+     "sha256": "85f1c86e850b5e9e66578ade85fddd10cd4fb3069f4c390dff85904913a82268",
+     "offset": 4436904
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Forces",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u02.bin",
+   "iv": "oi2AlNV7QCz8QvumeAy5Aw==",
+   "tag": "ngsrohAmRKbbMx9cR/4SBqJaeCRP445YSIuCebPJn1w=",
+   "bytes": 4320782,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 2 Forces - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4041065,
+     "sha256": "ad824df3e5df2670854b55d5d97b2c9d8a3f9794fc3774a93da583cc98138a22",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 2 Forces - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 198043,
+     "sha256": "df0ee4300e03c5094f42cbe249f7a1dc43c3d87dce8b7c27ee4f02c387cb179a",
+     "offset": 4041065
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 2 Forces - Sources and Mark Scheme - superscripts corrected.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38815,
+     "sha256": "5af270bcf64136551ed7f0626eb5990c06145c1e5e12621e00d40a16d2742be9",
+     "offset": 4239108
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 2 Forces - Sources and Mark Scheme - superscripts corrected.pdf",
+     "contentType": "application/pdf",
+     "size": 42859,
+     "sha256": "e9c187e908f9992c38b6c6f3018f11303cf3cecd5367da72990da0ee78e04cdf",
+     "offset": 4277923
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Moments and Stability",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u03.bin",
+   "iv": "A9ltwNZQMc40EjAuQtBtIw==",
+   "tag": "nP/t0G10YFHnIM4avL+mH74siXD9TVuRQOIAXdDP7zs=",
+   "bytes": 4606593,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 3 Moments and Stability - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4152866,
+     "sha256": "93c99436dc86885562c37fd1134426106004e0aa796dc69c27b87fab66da80f6",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 3 Moments and Stability - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 373281,
+     "sha256": "7cb163e5180feda9c470080def27331be942e9f4fac9ba15e615709a3090f6a4",
+     "offset": 4152866
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 3 Moments and Stability - Sources and Mark Scheme - superscripts corrected.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38410,
+     "sha256": "9cdcd4939ea723048c4e62da8c7aee20316057ecaf062a68353439d15a70847a",
+     "offset": 4526147
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 3 Moments and Stability - Sources and Mark Scheme - superscripts corrected.pdf",
+     "contentType": "application/pdf",
+     "size": 42036,
+     "sha256": "7bb72b26529bc39f6c1de4149a2bf7da34ed9b3a4f66f9198bdaaa575a1073be",
+     "offset": 4564557
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Energy Resources",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u04.bin",
+   "iv": "t3yIOev8TKXKBKCKgg6p3Q==",
+   "tag": "XDFuymfnVyT/oRfgTWky6ydySgeMXzVGgFwayWXuYXs=",
+   "bytes": 4377823,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 4 Energy Resources - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4068211,
+     "sha256": "e9147141f5960a6a2d596437530a78aef9f9c8c7c7348b102e688f918ecfbf25",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 4 Energy Resources - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 226307,
+     "sha256": "b702fa664dc4bbfa778132fba10bbbe771bc08c6613a3380622d5321ffdd5bf8",
+     "offset": 4068211
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 4 Energy Resources - Sources and Mark Scheme - superscripts corrected.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38841,
+     "sha256": "0919b4ec30f86fabc3eea286cf2f36afb987ba843cd4c36e92ba4c9a1024a9d6",
+     "offset": 4294518
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 4 Energy Resources - Sources and Mark Scheme - superscripts corrected.pdf",
+     "contentType": "application/pdf",
+     "size": 44464,
+     "sha256": "d74b632c9fb00b7d252febba97040e3b758f9abc4bdaa57db20d7c61fcd19eb8",
+     "offset": 4333359
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Pressure",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u05.bin",
+   "iv": "+c00jqx5JsD/LTC2JAbHUg==",
+   "tag": "PALspa/MvX3jiyx5W2pWdhF77whp7qC2ARIhGlEbfZs=",
+   "bytes": 4750765,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 5 Pressure - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4320461,
+     "sha256": "a3f3aba84c30573254eb3b3d731eff2e652f6b08da4623f9eb52b4b0c3ab7d9f",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 5 Pressure - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 348681,
+     "sha256": "64df198b596f95da455915edee87ff23d291b38917cdd37505496ac1def8bc4d",
+     "offset": 4320461
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 5 Pressure - Sources and Mark Scheme - superscripts corrected.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38800,
+     "sha256": "0b5dc07afe1db944886d86092767e39219e8d9ee6a402a350418a28ebee9318c",
+     "offset": 4669142
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 5 Pressure - Sources and Mark Scheme - superscripts corrected.pdf",
+     "contentType": "application/pdf",
+     "size": 42823,
+     "sha256": "7bf6faee00665b05c3fd71444204a3dac87fea11c57faaef5983e4e150132c70",
+     "offset": 4707942
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Thermal Physics",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u06.bin",
+   "iv": "gnHqCP8vLfS3IpNFic6N6w==",
+   "tag": "KnntT3Sm+L4GC4hcJUlSlSF8mmRFP9xWCrCvlp9mddA=",
+   "bytes": 5004320,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 6 Thermal Physics - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4550963,
+     "sha256": "4566adba04ee31c6105c4a3eac831d272dff52fc2659e66bafeba225fe1ec14f",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 6 Thermal Physics - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 372201,
+     "sha256": "56e7c59e196b908679f760524f4462ab0f7bb7b6db01c62cb8fbc81fb63e7824",
+     "offset": 4550963
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 6 Thermal Physics - Sources and Mark Scheme - superscripts corrected.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38574,
+     "sha256": "18fdbe498455cc38407caff9dcd7fa5a2e153bda1872700944513b08da8ec1bf",
+     "offset": 4923164
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 6 Thermal Physics - Sources and Mark Scheme - superscripts corrected.pdf",
+     "contentType": "application/pdf",
+     "size": 42582,
+     "sha256": "84b7cab22403dc8ae4d0ced827274b86b91448b5d773299872eb1996193d6e7e",
+     "offset": 4961738
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Waves",
+   "grade": 9,
+   "marks": 14,
+   "blob": "ready-papers-u07.bin",
+   "iv": "nhYKih+3BIzxGRjgCLBClA==",
+   "tag": "9CixILkZJtmuqJ3YjqImS4yGCVx3syP56T0au4pjCjE=",
+   "bytes": 4094792,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 7 Waves - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 3904426,
+     "sha256": "60957c0655b63122dfbd2abfc2450b1ece8b2653ec1808f37acfc57b6ecf8ab2",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 7 Waves - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 112049,
+     "sha256": "dc86b00f5e9ed6f3c23fce3f785b100bf78499ec38634501dfa92cca1f532838",
+     "offset": 3904426
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 7 Waves - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38274,
+     "sha256": "5d42fae839c6d6cf369b4360a0e66c0b8c57670a82501a0da99dfb5b5bdcb328",
+     "offset": 4016475
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 7 Waves - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 40043,
+     "sha256": "75e126415f09451149d162be47c13317d82711f9bb484b817c26f8edab067ab6",
+     "offset": 4054749
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Light",
+   "grade": 9,
+   "marks": 40,
+   "blob": "ready-papers-u08.bin",
+   "iv": "Hk4Jb2uEwXlZyyLvC8YouQ==",
+   "tag": "fKP7LiLOZlCFLc1pz2hucbzao1udyxsRPfezB18UYcg=",
+   "bytes": 4185031,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 8 Light - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 3938283,
+     "sha256": "affaae2a30e37dee3475c1451eaf4f60ca09d1c3ea43cebd45e1253ed020791c",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 8 Light - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 160625,
+     "sha256": "e1deba7bb414dca3263c4743192b706f582677bfb61be78655193ea4ab71a9d1",
+     "offset": 3938283
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 8 Light - Sources and Mark Scheme - superscripts corrected.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 39541,
+     "sha256": "07d7a5c8cf1ed1fe8790fa763ddacf4c07c72c0a72f84efa5f0dc6760838465c",
+     "offset": 4098908
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 8 Light - Sources and Mark Scheme - superscripts corrected.pdf",
+     "contentType": "application/pdf",
+     "size": 46582,
+     "sha256": "bb47d3b015fd2ed7566dc2910fe576a3bede34628cc9af75d706f53969f41564",
+     "offset": 4138449
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Sound",
+   "grade": 9,
+   "marks": 40,
+   "blob": "ready-papers-u09.bin",
+   "iv": "omkaUt/MS2z8yOnRL5hrnQ==",
+   "tag": "6X4uilptq5Y3ZQbHwPzxzxvaXdOwAcdY30/SnUb4euw=",
+   "bytes": 4054914,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 9 Sound - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 3875925,
+     "sha256": "476eb9093c76e3adb519e926db6d9c46d554fb4cd9adadfd2ffc75b1190ef903",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 9 Sound - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 96533,
+     "sha256": "571a4400ad03c8ea6a334359f88e05b653e5a7fe0c0c72d3b340e1bd8771fc8c",
+     "offset": 3875925
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 9 Sound - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38820,
+     "sha256": "3645a23cf47580f86ef0a554c09b320b3d67db0a1bfc08cb01768fade92c740b",
+     "offset": 3972458
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 9 Sound - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 43636,
+     "sha256": "0b5895c5692fcfb6b60dd72aceef32a0922bf756042b058efb589732d263931a",
+     "offset": 4011278
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Magnetism",
+   "grade": 9,
+   "marks": 40,
+   "blob": "ready-papers-u10.bin",
+   "iv": "ExpFQrS0re5TOzkgX1uoMQ==",
+   "tag": "P04if5uOcOuJ1NbwjMpbVaxXJnVEEtut6b6gaC5vZgI=",
+   "bytes": 4285001,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 10 Magnetism - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4009942,
+     "sha256": "62c8fde7d5768707ea51347a19165d1d2c1ae8f655ee2fde09ac29b36fed0c82",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 10 Magnetism - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 190085,
+     "sha256": "556612ef4ca1ea3aa52b5cbbbcc4eff6a1f378c3124b6761f0c00c9d6656cb57",
+     "offset": 4009942
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 10 Magnetism - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 39389,
+     "sha256": "dab3564fded3f281e4f6456ced812b879b689f17292d220a2a4a7235b839b6cf",
+     "offset": 4200027
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 10 Magnetism - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 45585,
+     "sha256": "908d300dfcedb229aaa1c49671a62e44fa17283b72db98ef46af4d5510fa0997",
+     "offset": 4239416
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Electric Charge",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u11.bin",
+   "iv": "ufGwiYJ08ZEf5Ip5/PCfFA==",
+   "tag": "MzxW+QQaG0JtlQz3+5iVSrVP+UtiAKq/ycLQyexFoOM=",
+   "bytes": 5014228,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 11 Electric Charge - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4386393,
+     "sha256": "6e70ddea8c179f09b7cc8326db4c9f1f36cd3ae49c42fa4c9992335e1855fa7e",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 11 Electric Charge - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 547043,
+     "sha256": "606d2b692131aaf27675c0684fce9f307c6c69ca588aa2f414eba17b7ec2cfcd",
+     "offset": 4386393
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 11 Electric Charge - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38656,
+     "sha256": "514be30f3ba29655f918a26ef1571005beefed7315ee5fd57a6201635c50f1b5",
+     "offset": 4933436
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 11 Electric Charge - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 42136,
+     "sha256": "07405e3c301f468b8a54e9d794eba309816aa8977e1efc54649beab78ed89f27",
+     "offset": 4972092
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Electrical Energy",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u12.bin",
+   "iv": "wt4gOQKKIXI3/7mYgEXIZA==",
+   "tag": "XpRAhfyojCwWJBcqlpBJyLCmfteZ2r4S3Gnc2TaZHX0=",
+   "bytes": 4460707,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 12 Electrical Energy - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4097608,
+     "sha256": "693d7a559f935e9205eaab762affc5849f3de00d5c1931737c140a08cab21d85",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 12 Electrical Energy - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 281966,
+     "sha256": "d82bbc8ad9dfc7045e0367fcad2a944d67ace043df1fa4510b4dc68243ed7200",
+     "offset": 4097608
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 12 Electrical Energy - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38614,
+     "sha256": "46f4175e508adf61ed7b9c1805dba8012d7f0347530559381a9ae6ee38e9b4f1",
+     "offset": 4379574
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 12 Electrical Energy - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 42519,
+     "sha256": "ade9c30dc70b4f3d9e579cbad00b390195d42a41aa675ccd97a6a9815a09980c",
+     "offset": 4418188
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Electric Circuits",
+   "grade": 8,
+   "marks": 40,
+   "blob": "ready-papers-u13.bin",
+   "iv": "4xXmBNik3Z0FFbRWg0nmfQ==",
+   "tag": "Gzktji22HyphizxJXXXDfFOO4fEoADMqhzXwA5n6kps=",
+   "bytes": 4146443,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 13 Electric Circuits - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 3915977,
+     "sha256": "35c472121acb74052857e683d185fc6b1f30f6c7f5f5ab39af9a42aed92c15bf",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 13 Electric Circuits - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 148995,
+     "sha256": "2c11da22caeaa7cdab11ac2e400531c517ef193eb034a6aa7dfa61307016397a",
+     "offset": 3915977
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 13 Electric Circuits - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38578,
+     "sha256": "7b5ed6099d91fa01e488713e67785300edd0556d560df51d053d1294ef070844",
+     "offset": 4064972
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 13 Electric Circuits - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 42893,
+     "sha256": "a84cd3ce9bcb6f3b6088065a92256be25db8dee49914d75979a9117680359123",
+     "offset": 4103550
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Electromagnetic effects",
+   "grade": 9,
+   "marks": 40,
+   "blob": "ready-papers-u14.bin",
+   "iv": "M20zkUfzDAY0QYMSjR8ZWw==",
+   "tag": "twPUCDP3Lul8Mdy9MrUMANnrSKaR9zCUs8qtczzWuoc=",
+   "bytes": 4721609,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 14 Electromagnetic effects - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 4254913,
+     "sha256": "4aae17dee60f3a6a20966598d81f9cc78b67639eb1fbb2e3ff5be5b9e6a62db3",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 14 Electromagnetic effects - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 383606,
+     "sha256": "77be03796860e4bd5a12dd6d7592ee43cd0bbbbaed56155044f2d053fe25df62",
+     "offset": 4254913
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 14 Electromagnetic effects - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38909,
+     "sha256": "91e5668d801b665d9ff2d6d55a7aea6370e82be9654cf583bfb0f911af21dfcd",
+     "offset": 4638519
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 14 Electromagnetic effects - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 44181,
+     "sha256": "ef3cc59a87d581092ff23d6b6727e4e3a2bfd71da619de897f72d43b0d273831",
+     "offset": 4677428
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Radioactivity",
+   "grade": 9,
+   "marks": 40,
+   "blob": "ready-papers-u15.bin",
+   "iv": "oAuvy5fojPulzXMFj+lcJA==",
+   "tag": "VGYbV0EUu/Q5At9Gg+16YZVgGwQyBZqtxbiCf+3gJog=",
+   "bytes": 4052130,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 15 Radioactivity - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 3875092,
+     "sha256": "094d67b891a80a1d9371053e69e6f017b83f75996b771eb70a93bec79cd7a6d0",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 15 Radioactivity - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 95414,
+     "sha256": "bd67b54db7d5ce07e9725aac981babb9ec08aa1c580a38b9424afc53464a77ac",
+     "offset": 3875092
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 15 Radioactivity - Sources and Mark Scheme.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38623,
+     "sha256": "093fc08cc992b11da1713928978c2f98426ae0b01571cc187cfb071d61f6bcc8",
+     "offset": 3970506
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 15 Radioactivity - Sources and Mark Scheme.pdf",
+     "contentType": "application/pdf",
+     "size": 43001,
+     "sha256": "181e666b1295c21a29162d284e0492c60f06fee3d80da782cc0a764b8ea81c01",
+     "offset": 4009129
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Space Physics",
+   "grade": 9,
+   "marks": 40,
+   "blob": "ready-papers-u16.bin",
+   "iv": "w8FVUtqGZTb4njh6VoewTg==",
+   "tag": "TchgTwqYT90puwfU6PZ1gv6Es4zBtSRDMngXDMCkobM=",
+   "bytes": 4050284,
+   "files": [
+    {
+     "slot": "paper-docx",
+     "name": "Unit 16 Space Physics - Generated Variant B.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 3875028,
+     "sha256": "b52426498f02d5134f4934441585601fbc10286ff75e6a9c5bd9ddf106d5ff21",
+     "offset": 0
+    },
+    {
+     "slot": "paper-pdf",
+     "name": "Unit 16 Space Physics - Generated Variant B.pdf",
+     "contentType": "application/pdf",
+     "size": 94269,
+     "sha256": "b07be12a9f15caeb1444f6406fb0b3aecbf8660388901323cb6ffc28286477ef",
+     "offset": 3875028
+    },
+    {
+     "slot": "sheet-docx",
+     "name": "Unit 16 Space Physics - Sources and Mark Scheme - superscripts corrected.docx",
+     "contentType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+     "size": 38528,
+     "sha256": "fa6f34c1cd99009f00e3e8ca3e2f0b7e320b088b0cfa1eb72223acb873510943",
+     "offset": 3969297
+    },
+    {
+     "slot": "sheet-pdf",
+     "name": "Unit 16 Space Physics - Sources and Mark Scheme - superscripts corrected.pdf",
+     "contentType": "application/pdf",
+     "size": 42459,
+     "sha256": "f854cc3424d37505fa4c7be7cb0e78b145e6a78b04bc040e3ed4e674faa261a5",
+     "offset": 4007825
+    }
+   ]
+  }
+ ]
+}
