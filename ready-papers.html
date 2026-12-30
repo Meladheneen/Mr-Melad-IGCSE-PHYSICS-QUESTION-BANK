@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src https://melad.independentschoolmelad.workers.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>Ready Papers | Mr. Melad Physics Lab</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://melad.independentschoolmelad.workers.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>Ready Papers | Mr. Melad Physics Lab</title>
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -10,32 +10,75 @@ p{color:#c8d7e8}
 .card{margin-top:18px;border:1px solid #3b516b;border-radius:16px;padding:18px;background:#17263a}
 a.button{display:inline-block;margin-top:10px;padding:12px 18px;border-radius:10px;background:#97ebff;color:#08131f;font-weight:800;text-decoration:none}
 a.button:focus-visible{outline:3px solid #ffd073;outline-offset:2px}
+a.small{color:#97ebff}
 .note{font-size:14px;color:#b2c4d8}
-.denied{margin-top:16px;padding:14px 16px;border:1px solid #ff6b7d66;border-radius:12px;background:#3a0f16;color:#ffd8de}
+#status{margin:0}
+#status[data-state="denied"],#status[data-state="error"]{color:#ffd8de}
+#status[data-state="owner"]{color:#b9f7cd}
 footer{margin-top:26px;font-size:13px;color:#93a7bd}
 footer a{color:#97ebff}
 </style></head><body><main>
 <p class="eyebrow">Mr. Melad Physics Lab · Owner only</p>
 <h1>Ready Papers</h1>
 <p>Every unit's generated Variant B paper and its teacher sheet, Word and PDF. The files now live in a private folder in your own Drive, so the question text is not stored on this site.</p>
-<div class="card" id="ownerCard" hidden>
-<p style="margin:0">Open the folder with the Google account <strong>Independentschoolmelad@gmail.com</strong>.</p>
-<a class="button" id="driveLink" href="https://drive.google.com/drive/folders/1Psg6aNy0XAVDf9W-QoWPF40OknqR84Uw?authuser=independentschoolmelad%40gmail.com" target="_blank" rel="noopener noreferrer">Open Ready Papers in Drive ↗</a>
-<p class="note" style="margin-top:12px">The folder is private and not shared with anyone. If Drive asks you to switch account, pick the school account.</p>
+<div class="card" id="ownerCard">
+<p id="status" role="status">Checking owner access…</p>
+<a class="button" id="driveLink" href="https://drive.google.com/drive/folders/1Psg6aNy0XAVDf9W-QoWPF40OknqR84Uw?authuser=independentschoolmelad%40gmail.com" target="_blank" rel="noopener noreferrer" hidden>Open Ready Papers in Drive ↗</a>
+<p class="note" id="note" hidden>Open it with the Google account <strong>Independentschoolmelad@gmail.com</strong>. The folder is private and not shared with anyone. If Drive asks you to switch account, pick the school account.</p>
 </div>
-<div class="denied" id="denied" hidden>Open this section on your approved owner device. Student access does not open this section.</div>
 <footer>Teacher material. Mark schemes are for Mr. Melad only. · <a href="./">Back to Physics Lab</a></footer>
 </main>
+<noscript><p class="card">Open this section on your approved owner device. If the button does not appear, open the private Drive folder directly: <a href="https://drive.google.com/drive/folders/1Psg6aNy0XAVDf9W-QoWPF40OknqR84Uw?authuser=independentschoolmelad%40gmail.com" target="_blank" rel="noopener noreferrer">Ready Papers in Drive</a></p></noscript>
 <script>
 (function(){
  'use strict';
- var T='milad_lab_token', C='https://melad.independentschoolmelad.workers.dev/owner/paper-sources?access=1';
- var card=document.getElementById('ownerCard'), denied=document.getElementById('denied');
- function show(ok){card.hidden=!ok;denied.hidden=ok;}
- var token=null;try{token=localStorage.getItem(T);}catch(e){}
- if(!token){show(false);return;}
- fetch(C,{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)})
-  .then(function(r){show(r.ok);}).catch(function(){show(false);});
+ var T='milad_lab_token';
+ var C='https://melad.independentschoolmelad.workers.dev/owner/paper-sources?access=1';
+ var status=document.getElementById('status'),link=document.getElementById('driveLink'),note=document.getElementById('note');
+ function owner(){
+  status.dataset.state='owner';
+  status.textContent='Owner access confirmed.';
+  link.hidden=false; note.hidden=false;
+ }
+ function denied(msg){
+  status.dataset.state='denied';
+  status.textContent=msg+' If this is your own device, open the folder directly: ';
+  var a=document.createElement('a'); a.className='small';
+  a.href=link.getAttribute('href'); a.target='_blank'; a.rel='noopener noreferrer';
+  a.textContent='Ready Papers in Drive ↗';
+  status.appendChild(a);
+  status.appendChild(document.createTextNode('. Drive will only let your school account in.'));
+  note.hidden=true;
+ }
+ function error(){
+  status.dataset.state='error';
+  status.textContent='Could not check your access just now (connection problem). Try reloading, or open the folder directly: ';
+  var a=document.createElement('a'); a.className='small';
+  a.href=link.getAttribute('href'); a.target='_blank'; a.rel='noopener noreferrer';
+  a.textContent='Ready Papers in Drive ↗';
+  status.appendChild(a);
+  status.appendChild(document.createTextNode('.'));
+  note.hidden=true;
+ }
+ var token=null;
+ try{ token=localStorage.getItem(T); }catch(e){}
+ if(!token){ denied('This device is not signed in as the owner.'); return; }
+ var ctrl=null, timer=null;
+ try{ if(typeof AbortController==='function') ctrl=new AbortController(); }catch(e){}
+ if(ctrl){ timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} },12000); }
+ fetch(C,{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl?ctrl.signal:undefined})
+  .then(function(r){
+    return r.json().then(function(d){ return !!(r.ok&&d&&d.owner===true); },function(){ return false; });
+  })
+  .then(function(ok){
+    if(timer)clearTimeout(timer);
+    if(ok){ owner(); }
+    else { denied('This device is not signed in as the owner.'); }
+  })
+  .catch(function(){
+    if(timer)clearTimeout(timer);
+    error();
+  });
 })();
 </script>
 </body></html>
