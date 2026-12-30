@@ -1,29 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ready Papers | Mr. Melad Physics Lab</title>
-<meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' https://ready-papers.independentschoolmelad.workers.dev https://melad.independentschoolmelad.workers.dev; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
-<link rel="stylesheet" href="ready-papers.css">
-</head>
-<body>
-<header class="top">
-  <div class="eyebrow">MR. MELAD PHYSICS LAB <span>OWNER ONLY</span></div>
-  <h1>Ready Papers</h1>
-  <p class="lede">Every unit's generated Variant&nbsp;B paper and its teacher sheet, Word and PDF. Files are held encrypted and open only on your approved devices.</p>
-  <p id="status" class="status" role="status">Checking owner access…</p>
-</header>
-<main id="list" hidden>
-  <p class="hint">Tap a unit to unlock its four files, then download the one you want. Unlocking a unit downloads about 4&nbsp;MB.</p>
-  <div id="units"></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; connect-src https://melad.independentschoolmelad.workers.dev; img-src 'self' data:; base-uri 'none'; form-action 'none'"><title>Ready Papers | Mr. Melad Physics Lab</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#101a2b;color:#f1f5fc;font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:28px clamp(14px,4vw,30px) 48px}
+.eyebrow{margin:0;color:#97ebff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+h1{margin:8px 0 6px;font-size:clamp(26px,4vw,36px);line-height:1.1}
+p{color:#c8d7e8}
+.card{margin-top:18px;border:1px solid #3b516b;border-radius:16px;padding:18px;background:#17263a}
+a.button{display:inline-block;margin-top:10px;padding:12px 18px;border-radius:10px;background:#97ebff;color:#08131f;font-weight:800;text-decoration:none}
+a.button:focus-visible{outline:3px solid #ffd073;outline-offset:2px}
+.note{font-size:14px;color:#b2c4d8}
+.denied{margin-top:16px;padding:14px 16px;border:1px solid #ff6b7d66;border-radius:12px;background:#3a0f16;color:#ffd8de}
+footer{margin-top:26px;font-size:13px;color:#93a7bd}
+footer a{color:#97ebff}
+</style></head><body><main>
+<p class="eyebrow">Mr. Melad Physics Lab · Owner only</p>
+<h1>Ready Papers</h1>
+<p>Every unit's generated Variant B paper and its teacher sheet, Word and PDF. The files now live in a private folder in your own Drive, so the question text is not stored on this site.</p>
+<div class="card" id="ownerCard" hidden>
+<p style="margin:0">Open the folder with the Google account <strong>Independentschoolmelad@gmail.com</strong>.</p>
+<a class="button" id="driveLink" href="https://drive.google.com/drive/folders/1Psg6aNy0XAVDf9W-QoWPF40OknqR84Uw?authuser=independentschoolmelad%40gmail.com" target="_blank" rel="noopener noreferrer">Open Ready Papers in Drive ↗</a>
+<p class="note" style="margin-top:12px">The folder is private and not shared with anyone. If Drive asks you to switch account, pick the school account.</p>
+</div>
+<div class="denied" id="denied" hidden>Open this section on your approved owner device. Student access does not open this section.</div>
+<footer>Teacher material. Mark schemes are for Mr. Melad only. · <a href="./">Back to Physics Lab</a></footer>
 </main>
-<footer class="foot">
-  <a href="./">Back to Physics Lab</a>
-  <span>Teacher material. Mark schemes are for Mr. Melad only.</span>
-</footer>
-<noscript><p class="status">Enable JavaScript to check owner access.</p></noscript>
-<script src="ready-papers.js"></script>
-</body>
-</html>
+<script>
+(function(){
+ 'use strict';
+ var T='milad_lab_token', C='https://melad.independentschoolmelad.workers.dev/owner/paper-sources?access=1';
+ var card=document.getElementById('ownerCard'), denied=document.getElementById('denied');
+ function show(ok){card.hidden=!ok;denied.hidden=ok;}
+ var token=null;try{token=localStorage.getItem(T);}catch(e){}
+ if(!token){show(false);return;}
+ fetch(C,{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)})
+  .then(function(r){show(r.ok);}).catch(function(){show(false);});
+})();
+</script>
+</body></html>
