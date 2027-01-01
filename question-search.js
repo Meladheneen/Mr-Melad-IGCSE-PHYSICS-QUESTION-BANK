@@ -88,7 +88,7 @@ const SYL={"t":{"1.1":"Physical quantities and measurement techniques","1.2":"Mo
   return (!qm||(r.q===+qm[3]&&part(...qm.slice(4))))&&every([...r.paperNames,`${r.year}`,r.session,`Q${r.q}`,`Question ${r.q}`,r.tier,...r.aliases],flat(ctx));
  }
  function textRank(r,q,mode){const s=flat(q);if(!s)return 1;
-  const topics=r.topics,lessons=r.lessons,papers=[...r.paperNames,`${r.year}`,r.session,r.tier,`Paper ${r.paper}`];if(mode==='topic')return match(topics,s)?5:0;if(mode==='word')return s.split(' ').every(x=>topics.some(t=>flat(t).split(' ').includes(x)))?5:0;if(mode==='lesson')return match([...lessons,...(r.lessonCodes||[])],s)?5:0;
+  const topics=r.topics,lessons=r.lessons,papers=[...r.paperNames,`${r.year}`,r.session,r.tier,`Paper ${r.paper}`];if(mode==='topic')return match(topics,s)?5:0;if(mode==='word'){const _wf=w=>{const a=new Set([w]);if(w.endsWith('s'))a.add(w.slice(0,-1));if(w.endsWith('es'))a.add(w.slice(0,-2));return a;},_hit=(w,x)=>{const B=_wf(x);for(const v of _wf(w))if(B.has(v))return true;return false;};const ws=s.split(' ').filter(Boolean);return ws.length&&ws.every(x=>topics.some(t=>flat(t).split(' ').some(w=>_hit(w,x))))?5:0;}if(mode==='lesson')return match([...lessons,...(r.lessonCodes||[])],s)?5:0;
   if(mode==='ref')return refMatch(r,q)?5:0;if(mode==='year')return /^\d{4}$/.test(s)&&String(r.year)===s?5:0;if(mode==='paper')return match(papers,s)||every(papers,s)?5:0;
   return (match(topics,s)?12:0)+(match(lessons,s)?10:0)+(match(papers,s)?9:0)+(refMatch(r,q)?8:0)+(every([...topics,...lessons,...papers,...r.labels],s)?3:0);
  }
