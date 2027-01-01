@@ -38,7 +38,7 @@
   let coverageLoad='loading';
  const isCambridgeScope=()=>$('#section').value?$('#section').value==='0625':!$('#board').value||$('#board').value===boards['0625']?.[0];
  const clearExact=()=>{for(const id of advancedIds)$(id).value='';};
- const coarse=()=>{const board=$('#board').value,sec=$('#section').value,yr=$('#year').value;return bank.filter(r=>(!board||boards[r.section][0]===board)&&(!sec||r.section===sec)&&(!yr||String(r.year)===yr));};
+ const currentOnly=()=>!!$('#current-syllabus')?.checked;const coarse=()=>{const board=$('#board').value,sec=$('#section').value,yr=$('#year').value;return bank.filter(r=>(!board||boards[r.section][0]===board)&&(!sec||r.section===sec)&&(!yr||String(r.year)===yr)&&(!currentOnly()||r.year>=2023));};
  const programTiers=r=>/^(Core|Extended)(?:\s|$)/.exec(r.tier||'')?.[1]??(/^(Foundation|Higher)$/.test(r.tier||'')?r.tier:null);
  const paperCount=rows=>new Set(rows.map(r=>`${r.section}/${r.session}/${r.paper}`)).size;
  const plural=(n,s,p=s+'s')=>`${num(n)} ${n===1?s:p}`;
@@ -209,7 +209,7 @@
  let scanGeneration=0;
  function clearImage(){scanGeneration++;image=null;$('#file').value='';$('#ocr-status').textContent='';$('#close-img').hidden=true;}
  $('#filters').addEventListener('submit',e=>{e.preventDefault();limit=18;render();});
- $('#board').addEventListener('change',()=>{fillSections();if(!isCambridgeScope())clearExact();limit=18;render();});$('#section').addEventListener('change',()=>{if(!isCambridgeScope())clearExact();limit=18;render();});$('#year').addEventListener('change',()=>{limit=18;render();});$('#mode').addEventListener('change',()=>{$('#query').placeholder=modes[$('#mode').value];limit=18;render();});
+ $('#board').addEventListener('change',()=>{fillSections();if(!isCambridgeScope())clearExact();limit=18;render();});$('#section').addEventListener('change',()=>{if(!isCambridgeScope())clearExact();limit=18;render();});$('#year').addEventListener('change',()=>{limit=18;render();});$('#current-syllabus').addEventListener('change',()=>{limit=18;render();});$('#mode').addEventListener('change',()=>{$('#query').placeholder=modes[$('#mode').value];limit=18;render();});
  $('#clear').addEventListener('click',()=>{$('#filters').reset();for(const id of advancedIds)$(id).value='';fillSections();clearImage();limit=18;render();$('#query').focus();});$('#close-img').addEventListener('click',()=>{clearImage();limit=18;render();});$('#next').addEventListener('click',()=>{limit+=18;render();});
  async function getWordLinks(){try{const token=localStorage.getItem('milad_lab_token');if(!token)throw new Error();const resp=await fetch('https://melad.independentschoolmelad.workers.dev/owner/paper-sources?questionSearch=word-links-v1',{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(20000)});if(!resp.ok||!resp.headers.get('content-type')?.startsWith('application/json'))throw new Error();const x=await resp.json();if(!x||typeof x.links!=='object'||!x.links||typeof x.parts!=='object'||!x.parts)throw new Error();wordLinks=x;wordLinkStatus='ready';}catch{wordLinkStatus='failed';}render();}
  async function loader(){if(window.Tesseract)return;await new Promise((yes,no)=>{const s=document.createElement('script');s.src='./question-search-tesseract.min.js';s.onload=yes;s.onerror=no;document.head.append(s);});}
